@@ -202,64 +202,116 @@ def get_xetu_engine():
             return None
 
 
+INDICTRANS_HTTP_URL = os.getenv("INDICTRANS_URL", "http://127.0.0.1:8765")
+
+
+def _call_http_xetu_service(texts):
+    """Calls the local high-speed IndicTrans2 microservice (port 8765)."""
+    if not texts:
+        return []
+    try:
+        import urllib.request
+        import json
+        payload = json.dumps({"texts": texts}).encode("utf-8")
+        req = urllib.request.Request(
+            f"{INDICTRANS_HTTP_URL}/translate",
+            data=payload,
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            out = data.get("translations") or []
+            # Purify script: ensure authentic Assamese ৰ (U+09F0)
+            return [t.replace('\u09b0', '\u09f0') for t in out]
+    except Exception as e:
+        logger.warning(f"IndicTrans HTTP microservice translation error: {e}")
+        return []
+
+
 def xetu_translate_en_to_as(text: str) -> str:
     """
     Public entrypoint for English -> Assamese text translation.
-    Handles paragraphs by translating sentence-by-sentence to maintain high quality.
+    Uses in-process engine if loaded, or HTTP microservice at 127.0.0.1:8765.
+    Preserves formatting, code blocks, and markdown.
     """
     if not text or not text.strip():
         return text
 
     engine = get_xetu_engine()
-    if not engine:
-        return text
+    if engine:
+        try:
+            # Split into paragraphs to preserve layout/markdown
+            paragraphs = text.split("\n")
+            translated_paragraphs = []
 
+            for p in paragraphs:
+                if not p.strip() or p.strip().startswith("```") or p.strip().startswith("---"):
+                    translated_paragraphs.append(p)
+                    continue
+
+                # Split paragraph into sentences (. / ? / !)
+                sentences = re.split(r'(?<=[.?!])\s+', p)
+                translated_sentences = []
+                for s in sentences:
+                    if s.strip():
+                        translated_sentences.append(engine.translate_sentence(s))
+                    else:
+                        translated_sentences.append(s)
+
+                translated_paragraphs.append(" ".join(translated_sentences))
+
+            return "\n".join(translated_paragraphs)
+        except Exception as e:
+            logger.warning(f"In-process Xetu translation error: {e}")
+
+    # Fallback: Call dedicated IndicTrans2 microservice (127.0.0.1:8765)
     try:
-        # Split into paragraphs to preserve layout/markdown
         paragraphs = text.split("\n")
-        translated_paragraphs = []
-
-        for p in paragraphs:
-            if not p.strip():
-                translated_paragraphs.append("")
+        to_translate = []
+        sentence_map = []
+        for p_idx, p in enumerate(paragraphs):
+            if not p.strip() or p.strip().startswith("```") or p.strip().startswith("---"):
                 continue
-
-            # If line is code block or pure markdown header/separator, preserve
-            if p.strip().startswith("```") or p.strip().startswith("---"):
-                translated_paragraphs.append(p)
-                continue
-
-            # Split paragraph into sentences (. / ? / !)
             sentences = re.split(r'(?<=[.?!])\s+', p)
-            translated_sentences = []
-            for s in sentences:
+            for s_idx, s in enumerate(sentences):
                 if s.strip():
-                    translated_sentences.append(engine.translate_sentence(s))
-                else:
-                    translated_sentences.append(s)
+                    sentence_map.append((p_idx, s_idx, s))
+                    to_translate.append(s.strip())
 
-            translated_paragraphs.append(" ".join(translated_sentences))
+        if to_translate:
+            translations = _call_http_xetu_service(to_translate)
+            if len(translations) == len(to_translate):
+                trans_map = {}
+                for (p_idx, s_idx, _), t_str in zip(sentence_map, translations):
+                    trans_map[(p_idx, s_idx)] = t_str
 
-        return "\n".join(translated_paragraphs)
+                new_paragraphs = []
+                for p_idx, p in enumerate(paragraphs):
+                    if not p.strip() or p.strip().startswith("```") or p.strip().startswith("---"):
+                        new_paragraphs.append(p)
+                        continue
+                    sentences = re.split(r'(?<=[.?!])\s+', p)
+                    new_s = [
+                        trans_map.get((p_idx, s_idx), s)
+                        for s_idx, s in enumerate(sentences)
+                    ]
+                    new_paragraphs.append(" ".join(new_s))
+                return "\n".join(new_paragraphs)
+            elif len(translations) == 1 and len(paragraphs) == 1:
+                return translations[0]
     except Exception as e:
-        logger.warning(f"Xetu translation fallback: {e}")
-        return text
+        logger.warning(f"HTTP Xetu translation fallback error: {e}")
+
+    return text
 
 
 def xetu_stream_sentence_buffer(chunk_generator):
     """
-    Real-time sentence buffering streamer for live chat:
+    Real-time sentence buffering streamer:
     Accumulates incoming English LLM chunks into complete sentences.
-    As soon as a sentence is complete (. ? ! or newline), it translates it via Xetu
+    As soon as a sentence is complete (. ? ! or newline), it translates it via Xetu (in-process or HTTP 8765)
     and yields the pure Assamese sentence immediately!
     """
-    engine = get_xetu_engine()
-    if not engine:
-        # If Xetu is unavailable, pass-through generator
-        for chunk in chunk_generator:
-            yield chunk
-        return
-
     buffer = ""
     in_code_block = False
 
@@ -289,7 +341,7 @@ def xetu_stream_sentence_buffer(chunk_generator):
             # Translate the completed sentence segment
             try:
                 translated = xetu_translate_en_to_as(ready_part)
-                yield translated
+                yield translated.replace('\u09b0', '\u09f0')
             except Exception as e:
                 logger.warning(f"Sentence translation error: {e}")
                 yield ready_part
@@ -297,6 +349,6 @@ def xetu_stream_sentence_buffer(chunk_generator):
     # Flush any remaining text in buffer
     if buffer.strip():
         try:
-            yield xetu_translate_en_to_as(buffer)
+            yield xetu_translate_en_to_as(buffer).replace('\u09b0', '\u09f0')
         except Exception:
             yield buffer

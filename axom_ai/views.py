@@ -1175,12 +1175,12 @@ def _indic_translate(text):
     """English -> Assamese via sovereign axomai-trans-xetu with pure Assamese orthography and zero Bengali contamination."""
     if not text or not text.strip():
         return None
-    # Tier 1: Proprietary Sovereign Xetu Engine
+    # Tier 1: Proprietary Sovereign Xetu Engine (in-process or via 8765 microservice)
     try:
         from axom_ai.xetu_trans import xetu_translate_en_to_as
         xetu_res = xetu_translate_en_to_as(text)
-        if xetu_res and xetu_res.strip():
-            return xetu_res.strip()
+        if xetu_res and xetu_res.strip() and xetu_res.strip() != text.strip():
+            return xetu_res.strip().replace('\u09b0', '\u09f0')
     except Exception as e:
         logger.warning(f"Xetu translation error: {e}")
 
@@ -1192,7 +1192,7 @@ def _indic_translate(text):
             if r.status_code == 200:
                 arr = r.json().get('translations') or []
                 if arr and arr[0].strip():
-                    return arr[0].strip()
+                    return arr[0].strip().replace('\u09b0', '\u09f0')
         except requests.RequestException:
             pass
     return None
@@ -2667,6 +2667,10 @@ def chat_api_view(request):
             "- Use blank lines between sections for clean readability.\n"
             "- Use '।' (Assamese danda) at the end of sentences.\n"
             "11. Never invent specific facts. If unsure, say so honestly in polite Assamese.\n"
+            "12. IDENTITY & MODEL QUERIES IN AUTHENTIC ASSAMESE:\n"
+            "   - If asked who you are, who created you, or which models power you:\n"
+            "     'মই অসম এআই (Axom AI)। মোক অসম এআইৰ দলটিয়ে অসমত নিৰ্মাণ কৰিছে। মই আমাৰ নিজস্ব নিউৰেল মডেল ‘জুনা’ (Xuna), ‘পোহৰ’ (Puhor) আৰু ‘সেতু’ (Xetu) ৰ সহায়ত কাম কৰোঁ। আপোনাক কিবা সহায় কৰিব পাৰোঁনে?'\n"
+            "   - NEVER use broken machine-translated sentences like 'মই অসম এআইৰ দলৰ দ্বাৰা উন্নীত আৰু বিকাশ কৰা হৈছে' or 'মডেলসমূহত আৰম্ভ কৰা আগ্ৰাসী নিউৰাল মডেলৰ ওপৰত চলি থকা হৈছে'. ALWAYS use pure, natural conversational Assamese phrasing as given above.\n"
         )
 
     system_instruction = base_intro + lang_instruction
@@ -2796,35 +2800,14 @@ def chat_api_view(request):
     # -------------------------------------------------------------------------
 
     # -------------------------------------------------------------------------
-    # Tier 1 (Streaming): OpenAI model cascade (gpt-4o -> o3-mini -> gpt-4o-mini)
+    # Streaming Engines: OpenAI, Google Gemini, and Groq Cloud
+    # For Assamese: Hybrid strategy prioritizing Gemini (native Indic context) + Xetu
+    # For English / Hinglish: OpenAI flagship first (GEMINI.md strict priority)
     # -------------------------------------------------------------------------
-    if not web_search:
-        try:
-            from model_router.router import openai_stream
-            def _on_done_save(txt):
-                saved = _assamese_final(txt) if language == 'assamese' else txt
-                _save_chat(request, client_id, prompt, saved)
-            oai_gen, oai_model = openai_stream(
-                system_instruction, final_prompt,
-                image_b64=attached_img_b64, image_mime=attached_img_mime,
-                on_done=_on_done_save)
-            if oai_gen is not None:
-                sresp = StreamingHttpResponse(_purify_stream(oai_gen), content_type='text/plain; charset=utf-8')
-                sresp['X-Engine'] = f'openai:{oai_model}'
-                sresp['X-From-Database'] = 'true' if custom_context else 'false'
-                sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
-                sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
-                sresp['Cache-Control'] = 'no-cache, no-transform'
-                sresp['X-Accel-Buffering'] = 'no'
-                sresp['Connection'] = 'close'
-                return sresp
-        except Exception:
-            pass
 
-    # -------------------------------------------------------------------------
-    # Tier 2 (Streaming): Google Gemini Fallback
-    # -------------------------------------------------------------------------
-    if not web_search and api_key:
+    def _execute_gemini_stream():
+        if not api_key:
+            return None
         for model_id in candidate_models:
             try:
                 s_url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -2848,10 +2831,7 @@ def chat_api_view(request):
             except Exception:
                 continue
             if g_res.status_code == 200:
-                def gemini_stream(resp=g_res):
-                    from axom_ai import number_words as nw
-                    acc = []
-                    numbers = nw.NumberWordStream() if language == 'assamese' else None
+                def gemini_raw_stream(resp=g_res):
                     try:
                         for raw in resp.iter_lines():
                             if not raw:
@@ -2869,27 +2849,26 @@ def chat_api_view(request):
                             for cand in obj.get('candidates', []):
                                 for part in cand.get('content', {}).get('parts', []):
                                     if part.get('text'):
-                                        chunk = part['text']
-                                        if language == 'assamese':
-                                            chunk = numbers.feed(_purify_assamese_with_grammar(chunk))
-                                        else:
-                                            chunk = _sanitize_brand_mentions(chunk)
-                                        if chunk:
-                                            acc.append(chunk)
-                                            yield chunk
-                        if numbers is not None:
-                            tail = numbers.flush()
-                            if tail:
-                                acc.append(tail)
-                                yield tail
+                                        yield part['text']
                     finally:
-                        resp.close()
+                        try:
+                            resp.close()
+                        except Exception:
+                            pass
+
+                def gemini_stream(raw_gen):
+                    acc = []
+                    try:
+                        for chunk in _purify_stream(raw_gen):
+                            acc.append(chunk)
+                            yield chunk
+                    finally:
                         try:
                             _save_chat(request, client_id, prompt, ''.join(acc))
                         except Exception:
                             pass
 
-                sresp = StreamingHttpResponse(gemini_stream(), content_type='text/plain; charset=utf-8')
+                sresp = StreamingHttpResponse(gemini_stream(gemini_raw_stream()), content_type='text/plain; charset=utf-8')
                 sresp['X-Engine'] = f'gemini:{model_id}'
                 sresp['X-From-Database'] = 'true' if custom_context else 'false'
                 sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
@@ -2898,35 +2877,95 @@ def chat_api_view(request):
                 sresp['X-Accel-Buffering'] = 'no'
                 sresp['Connection'] = 'close'
                 return sresp
-            g_res.close()
+            try:
+                g_res.close()
+            except Exception:
+                pass
+        return None
 
-    # -------------------------------------------------------------------------
-    # Tier 3 (Streaming): Groq Cloud Ultra-Fast Safety Net
-    # -------------------------------------------------------------------------
-    if GROQ_API_KEY and not web_search:
-        def _on_groq_save(txt):
-            saved = _assamese_final(txt) if language == 'assamese' else txt
-            _save_chat(request, client_id, prompt, saved)
-        gstream = _groq_stream_response(system_instruction, final_prompt, _on_groq_save)
-        if gstream is not None:
-            sresp = StreamingHttpResponse(_purify_stream(gstream), content_type='text/plain; charset=utf-8')
-            sresp['X-Engine'] = 'groq'
-            sresp['X-From-Database'] = 'true' if custom_context else 'false'
-            sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
-            sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
-            sresp['Cache-Control'] = 'no-cache, no-transform'
-            sresp['X-Accel-Buffering'] = 'no'
-            sresp['Connection'] = 'close'
-            return sresp
+    def _execute_openai_stream():
+        try:
+            from model_router.router import openai_stream
+            def _on_done_save(txt):
+                saved = _assamese_final(txt) if language == 'assamese' else txt
+                _save_chat(request, client_id, prompt, saved)
+            oai_gen, oai_model = openai_stream(
+                system_instruction, final_prompt,
+                image_b64=attached_img_b64, image_mime=attached_img_mime,
+                on_done=_on_done_save)
+            if oai_gen is not None:
+                sresp = StreamingHttpResponse(_purify_stream(oai_gen), content_type='text/plain; charset=utf-8')
+                sresp['X-Engine'] = f'openai:{oai_model}'
+                sresp['X-From-Database'] = 'true' if custom_context else 'false'
+                sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
+                sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
+                sresp['Cache-Control'] = 'no-cache, no-transform'
+                sresp['X-Accel-Buffering'] = 'no'
+                sresp['Connection'] = 'close'
+                return sresp
+        except Exception:
+            pass
+        return None
+
+    def _execute_groq_stream():
+        if GROQ_API_KEY:
+            def _on_groq_save(txt):
+                saved = _assamese_final(txt) if language == 'assamese' else txt
+                _save_chat(request, client_id, prompt, saved)
+            gstream = _groq_stream_response(system_instruction, final_prompt, _on_groq_save)
+            if gstream is not None:
+                sresp = StreamingHttpResponse(_purify_stream(gstream), content_type='text/plain; charset=utf-8')
+                sresp['X-Engine'] = 'groq'
+                sresp['X-From-Database'] = 'true' if custom_context else 'false'
+                sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
+                sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
+                sresp['Cache-Control'] = 'no-cache, no-transform'
+                sresp['X-Accel-Buffering'] = 'no'
+                sresp['Connection'] = 'close'
+                return sresp
+        return None
+
+    if not web_search:
+        if language == 'assamese':
+            # Assamese Hybrid Strategy:
+            # 1. Google Gemini (primary: native Indic reasoning & regional fluency)
+            # 2. OpenAI cascade (fallback)
+            # 3. Groq safety net (tertiary)
+            s_res = _execute_gemini_stream()
+            if s_res is not None:
+                return s_res
+            s_res = _execute_openai_stream()
+            if s_res is not None:
+                return s_res
+            s_res = _execute_groq_stream()
+            if s_res is not None:
+                return s_res
+        else:
+            # Standard Strategy (English / Hinglish):
+            # Tier 1: OpenAI (primary)
+            # Tier 2: Google Gemini (secondary)
+            # Tier 3: Groq (tertiary)
+            s_res = _execute_openai_stream()
+            if s_res is not None:
+                return s_res
+            s_res = _execute_gemini_stream()
+            if s_res is not None:
+                return s_res
+            s_res = _execute_groq_stream()
+            if s_res is not None:
+                return s_res
 
     last_error = ""
 
     # -------------------------------------------------------------------------
-    # NON-STREAMING CASCADE: Tier 1 OpenAI -> Tier 2 Gemini -> Tier 3 Groq
+    # NON-STREAMING CASCADE:
+    # Assamese: Gemini (Tier 1) -> OpenAI (Tier 2) -> Groq (Tier 3)
+    # English / Hinglish: OpenAI (Tier 1) -> Gemini (Tier 2) -> Groq (Tier 3)
     # -------------------------------------------------------------------------
 
-    # 1. Non-streaming OpenAI (Tier 1)
-    if not web_search:
+    def _execute_openai_nonstreaming():
+        if web_search:
+            return None
         try:
             from model_router.router import openai_generate
             oai_text, oai_model = openai_generate(
@@ -2948,110 +2987,129 @@ def chat_api_view(request):
                     'source': kb_source,
                 })
         except Exception as err:
+            nonlocal last_error
             last_error = str(err)
+        return None
 
-    # 2. Non-streaming Gemini fallback (Tier 2 - also handles web_search grounding)
-    for model_id in candidate_models:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
-            headers = {'Content-Type': 'application/json'}
-            g_parts_ns = [{"text": final_prompt}]
-            if attached_img_b64:
-                g_parts_ns.append({
-                    "inlineData": {
-                        "mimeType": attached_img_mime,
-                        "data": attached_img_b64
-                    }
-                })
-            payload = {
-                "contents": [
-                    {
-                        "parts": g_parts_ns
-                    }
-                ],
-                "systemInstruction": {
-                    "parts": [
-                        {"text": system_instruction}
-                    ]
-                }
-            }
-            if web_search and 'gemma' not in model_id:
-                payload["tools"] = [{"googleSearch": {}}]
-
-            res = http_session.post(url, headers=headers, json=payload, timeout=8)
-            res_data = res.json()
-
-            if res.status_code == 200 and 'candidates' in res_data and len(res_data['candidates']) > 0:
-                candidate = res_data['candidates'][0]
-                parts = candidate.get('content', {}).get('parts', [])
-                if parts and 'text' in parts[0]:
-                    response_text = parts[0]['text']
-
-                    sources = []
-                    seen_uris = set()
-                    if web_search:
-                        metadata = candidate.get('groundingMetadata', {})
-                        chunks = metadata.get('groundingChunks', [])
-                        for chunk in chunks:
-                            web = chunk.get('web', {})
-                            uri = web.get('uri')
-                            title = web.get('title')
-                            if uri and uri not in seen_uris:
-                                seen_uris.add(uri)
-                                sources.append({'title': title or uri, 'uri': uri})
-
-                        md_links = re.findall(r'\[([^\]]+)\]\((https?://[^\)]+)\)', response_text)
-                        for title, uri in md_links:
-                            if uri not in seen_uris:
-                                seen_uris.add(uri)
-                                sources.append({'title': title, 'uri': uri})
-
-                        raw_links = re.findall(r'(https?://[^\s\)\`]+)', response_text)
-                        for uri in raw_links:
-                            uri_clean = uri.rstrip('.,;)*`')
-                            if uri_clean not in seen_uris:
-                                seen_uris.add(uri_clean)
-                                sources.append({'title': uri_clean, 'uri': uri_clean})
-
-                    if web_search and language == 'assamese':
-                        indic_chars = sum(
-                            1 for ch in response_text
-                            if 'ঀ' <= ch <= '৿'
-                        )
-                        if indic_chars < max(20, len(response_text) * 0.15):
-                            rewrite_sys = (
-                                "Rewrite the following text in clear, natural, "
-                                "everyday Assamese (অসমীয়া) using the correct "
-                                "Assamese script. Preserve every fact, name, "
-                                "date and number exactly. Keep any URLs "
-                                "unchanged. Output plain prose only — no "
-                                "Markdown, no bullets, no HTML."
-                            ) + _get_language_rules_block()
-                            asm = _groq_generate(rewrite_sys, response_text,
-                                                 timeout=30)
-                            if asm and asm.strip():
-                                response_text = asm.strip()
-
-                    if language == 'assamese':
-                        response_text = _assamese_final(response_text)
-                    else:
-                        response_text = _sanitize_brand_mentions(response_text)
-                    _save_chat(request, client_id, prompt, response_text)
-                    return JsonResponse({
-                        'response': response_text,
-                        'from_database': bool(custom_context),
-                        'source_docs': source_docs,
-                        'web_search': web_search,
-                        'sources': sources,
-                        'engine': f'gemini:{model_id}',
-                        'source': kb_source,
+    def _execute_gemini_nonstreaming():
+        nonlocal last_error
+        for model_id in candidate_models:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+                headers = {'Content-Type': 'application/json'}
+                g_parts_ns = [{"text": final_prompt}]
+                if attached_img_b64:
+                    g_parts_ns.append({
+                        "inlineData": {
+                            "mimeType": attached_img_mime,
+                            "data": attached_img_b64
+                        }
                     })
+                payload = {
+                    "contents": [
+                        {
+                            "parts": g_parts_ns
+                        }
+                    ],
+                    "systemInstruction": {
+                        "parts": [
+                            {"text": system_instruction}
+                        ]
+                    }
+                }
+                if web_search and 'gemma' not in model_id:
+                    payload["tools"] = [{"googleSearch": {}}]
 
-            if 'error' in res_data and 'message' in res_data['error']:
-                last_error = res_data['error']['message']
-        except Exception as err:
-            last_error = str(err)
-            continue
+                res = http_session.post(url, headers=headers, json=payload, timeout=12)
+                res_data = res.json()
+
+                if res.status_code == 200 and 'candidates' in res_data and len(res_data['candidates']) > 0:
+                    candidate = res_data['candidates'][0]
+                    parts = candidate.get('content', {}).get('parts', [])
+                    if parts and 'text' in parts[0]:
+                        response_text = parts[0]['text']
+
+                        sources = []
+                        seen_uris = set()
+                        if web_search:
+                            metadata = candidate.get('groundingMetadata', {})
+                            chunks = metadata.get('groundingChunks', [])
+                            for chunk in chunks:
+                                web = chunk.get('web', {})
+                                uri = web.get('uri')
+                                title = web.get('title')
+                                if uri and uri not in seen_uris:
+                                    seen_uris.add(uri)
+                                    sources.append({'title': title or uri, 'uri': uri})
+
+                            md_links = re.findall(r'\[([^\]]+)\]\((https?://[^\)]+)\)', response_text)
+                            for title, uri in md_links:
+                                if uri not in seen_uris:
+                                    seen_uris.add(uri)
+                                    sources.append({'title': title, 'uri': uri})
+
+                            raw_links = re.findall(r'(https?://[^\s\)\`]+)', response_text)
+                            for uri in raw_links:
+                                uri_clean = uri.rstrip('.,;)*`')
+                                if uri_clean not in seen_uris:
+                                    seen_uris.add(uri_clean)
+                                    sources.append({'title': uri_clean, 'uri': uri_clean})
+
+                        if web_search and language == 'assamese':
+                            indic_chars = sum(
+                                1 for ch in response_text
+                                if 'ঀ' <= ch <= '৿'
+                            )
+                            if indic_chars < max(20, len(response_text) * 0.15):
+                                rewrite_sys = (
+                                    "Rewrite the following text in clear, natural, "
+                                    "everyday Assamese (অসমীয়া) using the correct "
+                                    "Assamese script. Preserve every fact, name, "
+                                    "date and number exactly. Keep any URLs "
+                                    "unchanged. Output plain prose only — no "
+                                    "Markdown, no bullets, no HTML."
+                                ) + _get_language_rules_block()
+                                asm = _groq_generate(rewrite_sys, response_text,
+                                                     timeout=30)
+                                if asm and asm.strip():
+                                    response_text = asm.strip()
+
+                        if language == 'assamese':
+                            response_text = _assamese_final(response_text)
+                        else:
+                            response_text = _sanitize_brand_mentions(response_text)
+                        _save_chat(request, client_id, prompt, response_text)
+                        return JsonResponse({
+                            'response': response_text,
+                            'from_database': bool(custom_context),
+                            'source_docs': source_docs,
+                            'web_search': web_search,
+                            'sources': sources,
+                            'engine': f'gemini:{model_id}',
+                            'source': kb_source,
+                        })
+
+                if 'error' in res_data and 'message' in res_data['error']:
+                    last_error = res_data['error']['message']
+            except Exception as err:
+                last_error = str(err)
+                continue
+        return None
+
+    if language == 'assamese':
+        ns_res = _execute_gemini_nonstreaming()
+        if ns_res is not None:
+            return ns_res
+        ns_res = _execute_openai_nonstreaming()
+        if ns_res is not None:
+            return ns_res
+    else:
+        ns_res = _execute_openai_nonstreaming()
+        if ns_res is not None:
+            return ns_res
+        ns_res = _execute_gemini_nonstreaming()
+        if ns_res is not None:
+            return ns_res
 
     # 3. Non-streaming Groq fallback (Tier 3 - Safety Net)
     if GROQ_API_KEY and not web_search:
