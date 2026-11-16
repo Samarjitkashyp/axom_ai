@@ -276,7 +276,7 @@ export default function ChatWindow({
         }),
       });
 
-      // --- Streaming path (local Ollama or Gemini): tokens arrive live ---
+      // --- Streaming path (local Ollama, OpenAI, or Gemini): tokens arrive live ---
       if (res.ok && res.headers.get('X-Engine') && res.body) {
         const fromDb = res.headers.get('X-From-Database') === 'true';
         let kbSource = null;
@@ -288,14 +288,42 @@ export default function ChatWindow({
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let full = '';
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          const chunk = decoder.decode(value, { stream: true });
-          if (chunk) {
-            full += chunk;
-            setStreamingText(full); // pehla token aate hi dots hat kar text dikhne lagta hai
+        let streamDone = false;
+
+        try {
+          while (!streamDone) {
+            const timeoutMs = full.length > 0 ? 3500 : 35000;
+            let timeoutId = null;
+            const timeoutPromise = new Promise((resolve) => {
+              timeoutId = setTimeout(() => resolve({ isTimeout: true }), timeoutMs);
+            });
+
+            const result = await Promise.race([reader.read(), timeoutPromise]);
+            if (timeoutId) clearTimeout(timeoutId);
+
+            if (result.isTimeout) {
+              console.warn('[Stream] Chunk idle timeout after', timeoutMs, 'ms. Auto-finalizing response.');
+              break;
+            }
+
+            const { done, value } = result;
+            if (done) {
+              streamDone = true;
+              break;
+            }
+
+            const chunk = decoder.decode(value, { stream: true });
+            if (chunk) {
+              full += chunk;
+              setStreamingText(full);
+            }
           }
+        } catch (streamErr) {
+          console.warn('[Stream] Stream read error:', streamErr);
+        } finally {
+          try {
+            reader.cancel().catch(() => {});
+          } catch (e) { /* ignore */ }
         }
 
         if (full.trim().length === 0) {
@@ -361,6 +389,8 @@ export default function ChatWindow({
         setIsLoading(false);
       }
     } catch (err) {
+      setStreamingText(null);
+      setStreamingSources([]);
       if (err.name !== 'AbortError') {
         setErrorMsg(err.message || 'Connection error.');
         setIsLoading(false);

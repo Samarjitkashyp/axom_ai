@@ -2814,8 +2814,9 @@ def chat_api_view(request):
                 sresp['X-From-Database'] = 'true' if custom_context else 'false'
                 sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
                 sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
-                sresp['Cache-Control'] = 'no-cache'
+                sresp['Cache-Control'] = 'no-cache, no-transform'
                 sresp['X-Accel-Buffering'] = 'no'
+                sresp['Connection'] = 'close'
                 return sresp
         except Exception:
             pass
@@ -2893,8 +2894,9 @@ def chat_api_view(request):
                 sresp['X-From-Database'] = 'true' if custom_context else 'false'
                 sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
                 sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
-                sresp['Cache-Control'] = 'no-cache'
+                sresp['Cache-Control'] = 'no-cache, no-transform'
                 sresp['X-Accel-Buffering'] = 'no'
+                sresp['Connection'] = 'close'
                 return sresp
             g_res.close()
 
@@ -2912,8 +2914,9 @@ def chat_api_view(request):
             sresp['X-From-Database'] = 'true' if custom_context else 'false'
             sresp['X-Source-Docs'] = json.dumps(source_docs, ensure_ascii=True)
             sresp['X-Source'] = json.dumps(kb_source) if kb_source else ''
-            sresp['Cache-Control'] = 'no-cache'
+            sresp['Cache-Control'] = 'no-cache, no-transform'
             sresp['X-Accel-Buffering'] = 'no'
+            sresp['Connection'] = 'close'
             return sresp
 
     last_error = ""
