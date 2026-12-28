@@ -183,7 +183,7 @@ export default function SidebarLeft({
         </button>
         <a
           className="sidebar-tools-btn"
-          href="https://aiaxom.co.in/tools"
+          href="https://axomai.co.in/tools"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {

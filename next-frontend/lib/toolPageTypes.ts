@@ -128,7 +128,7 @@ export interface ToolPageData {
 
 /** Helper to build Next.js Metadata from ToolPageData */
 export function buildToolMetadata(data: ToolPageData): Metadata {
-  const ogImage = data.ogImageUrl || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const ogImage = data.ogImageUrl || 'https://axomai.co.in/static/dist/hero/assam.avif';
   return {
     title: pageTitle(data.metaTitle),
     description: data.metaDescription,

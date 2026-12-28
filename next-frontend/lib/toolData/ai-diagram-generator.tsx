@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'AI Diagram Generator — Free Flowchart, Sequence Diagram & Mindmap Maker | Axom AI',
   metaDescription:
     'Generate flowcharts, sequence diagrams, ER diagrams, architecture diagrams & mindmaps with AI using Mermaid syntax. Free, no signup. Powered by Axom AI — India\'s sovereign AI platform.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/ai-diagram-generator',
+  canonicalUrl: 'https://axomai.co.in/tools/ai-diagram-generator',
   keywords: [
     'ai diagram generator', 'flowchart generator', 'sequence diagram generator', 'mermaid diagram',
     'er diagram generator', 'mindmap generator', 'architecture diagram tool', 'free diagram maker',

@@ -15,32 +15,37 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://aiaxom.co.in'),
+  metadataBase: new URL('https://axomai.co.in/'),
   title: {
-    default: "Axom AI — The Power of AI for Everyone | Assam's Native AI Platform",
+    default: "Axom AI — Assam's AI Company & Assamese LLM Platform",
     template: '%s | Axom AI',
   },
-  description: "Axom AI is Assam's first indigenous AI platform. Chat in native Assamese, generate AI images, summarize PDFs, and search live web with world-class AI.",
+  description: "Axom AI is Guwahati's Assam AI company leading AI in Assam with Assamese LLM & in-house model development—chat, FuelCheck, Notes & 20+ sovereign AI tools.",
   keywords: [
-    'Axom AI',
-    'Assamese AI',
-    'Assam AI Assistant',
-    'Assamese ChatGPT',
-    'AI in Assam',
-    'Assam AI startup',
-    'Northeast India AI',
-    'ai in assam',
-    'assam ai',
     'axom ai',
-    'NE india ai',
-    'northeast india ai',
+    'ai axom',
+    'assam ai',
+    'ai in assam',
+    'artificial intelligence company in assam',
+    'assam ai startups',
+    'assamese llm',
+    'large language models',
+    'indigenous model development',
     'guwahati ai',
-    'assam',
-    'guwahati',
-    'assam chat',
-    'artificial inteligence in assam'
+    'in-house ai model development',
+    'northeast india ai',
+    'axom fuelcheck',
+    'axom ai notes generator',
   ],
-  authors: [{ name: 'Axom AI', url: 'https://aiaxom.co.in' }],
+  alternates: {
+    canonical: 'https://axomai.co.in/',
+    languages: {
+      'en-IN': 'https://axomai.co.in/',
+      'as-IN': 'https://axomai.co.in/',
+      'x-default': 'https://axomai.co.in/',
+    },
+  },
+  authors: [{ name: 'Axom AI', url: 'https://axomai.co.in/' }],
   creator: 'Axom AI',
   publisher: 'Axom AI',
   robots: {
@@ -57,13 +62,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://aiaxom.co.in',
+    url: 'https://axomai.co.in/',
     siteName: 'Axom AI',
-    title: "Axom AI — Assam's Own AI Platform",
-    description: 'Native Assamese intelligence, ChatGPT-grade reasoning, image generation, and document tools built for Assam.',
+    title: "Axom AI — Assam's AI Company & Assamese LLM Platform",
+    description: "Axom AI is Guwahati's Assam AI company leading AI in Assam with Assamese LLM & in-house model development—chat, FuelCheck, Notes & 20+ sovereign AI tools.",
     images: [
       {
-        url: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in/static/dist/hero/assam.avif',
         width: 1200,
         height: 630,
         alt: 'Axom AI Platform',
@@ -83,9 +88,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Axom AI — Assam's Own AI Platform",
-    description: 'Native Assamese intelligence, ChatGPT-grade reasoning, image generation, and document tools built for Assam.',
-    images: ['https://aiaxom.co.in/static/dist/hero/assam.avif'],
+    title: "Axom AI — Assam's AI Company & Assamese LLM Platform",
+    description: "Axom AI is Guwahati's Assam AI company leading AI in Assam with Assamese LLM & in-house model development—chat, FuelCheck, Notes & 20+ sovereign AI tools.",
+    images: ['https://axomai.co.in/static/dist/hero/assam.avif'],
   },
   other: {
     'msvalidate.01': 'CB3FFAB9260C37F10E027874F5FA9326',
@@ -120,23 +125,6 @@ export default function RootLayout({
         <script src="https://accounts.google.com/gsi/client" async defer></script>
       </head>
       <body className="antialiased min-h-screen flex flex-col justify-between">
-        {/* Schema.org Organization Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Axom AI',
-              url: 'https://aiaxom.co.in',
-              logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
-              sameAs: [
-                'https://twitter.com/aiaxom',
-                'https://linkedin.com/company/axom-ai',
-              ],
-            }),
-          }}
-        />
         {children}
         <CookieConsent />
       </body>

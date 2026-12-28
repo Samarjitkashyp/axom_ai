@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'AI Video Finder — Free 4K & HD Stock Video Search & Download | Axom AI',
   metaDescription:
     'Search and download free 4K & HD stock videos powered by Pexels. No watermark, no signup. Find royalty-free video clips for social media, YouTube, ads & presentations. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/ai-video-finder',
+  canonicalUrl: 'https://axomai.co.in/tools/ai-video-finder',
   keywords: [
     'ai video finder', 'free stock video', 'stock video download', '4k stock video free',
     'hd stock video', 'pexels video search', 'royalty free video', 'free video clips',

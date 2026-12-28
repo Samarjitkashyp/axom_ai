@@ -57,8 +57,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Blog & Research — AI in Assam, Large Language Models & Tutorials';
   const description =
     "Official Axom AI publication covering foundation large language models, Assamese NLP research, AI tutorials, developer guides, and regional digital innovation from Assam's premier AI company in Guwahati.";
-  const canonicalUrl = 'https://aiaxom.co.in/blog/';
-  const ogImage = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/blog/';
+  const ogImage = 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: pageTitle(title),
@@ -133,12 +133,12 @@ export default async function BlogPage() {
     name: 'Axom AI Blog & Research',
     description:
       "Official publication of Axom AI, Assam's premier artificial intelligence enterprise documenting sovereign foundation models, Assamese NLP, and developer guides.",
-    url: 'https://aiaxom.co.in/blog/',
+    url: 'https://axomai.co.in/blog/',
     publisher: {
       '@type': 'Organization',
       name: 'Axom AI',
-      url: 'https://aiaxom.co.in',
-      logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+      url: 'https://axomai.co.in',
+      logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Guwahati',
@@ -151,13 +151,13 @@ export default async function BlogPage() {
       '@type': 'BlogPosting',
       headline: a.title,
       description: a.excerpt,
-      url: a.link || `https://aiaxom.co.in/blog/${a.slug}/`,
+      url: a.link || `https://axomai.co.in/blog/${a.slug}/`,
       datePublished: a.published_at,
       author: {
         '@type': 'Person',
         name: a.author_name || 'Axom AI Team',
       },
-      image: a.cover_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+      image: a.cover_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif',
     })),
   };
 
@@ -170,13 +170,13 @@ export default async function BlogPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://aiaxom.co.in/blog/',
+        item: 'https://axomai.co.in/blog/',
       },
     ],
   };
@@ -186,8 +186,8 @@ export default async function BlogPage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Axom AI',
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
     founder: {
       '@type': 'Person',
       name: 'Samarjit Kashyap',

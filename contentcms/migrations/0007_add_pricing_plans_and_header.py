@@ -56,7 +56,7 @@ class Migration(migrations.Migration):
                 ('yearly_price', models.IntegerField(default=0)),
                 ('monthly_words', models.CharField(default='5,000 words', max_length=100)),
                 ('cta_text', models.CharField(default='Get Started Free', max_length=100)),
-                ('cta_url', models.CharField(default='https://chat.aiaxom.co.in', max_length=255)),
+                ('cta_url', models.CharField(default='https://chat.axomai.co.in', max_length=255)),
                 ('is_featured', models.BooleanField(default=False)),
                 ('features_list', models.TextField(default='5,000 words per month\nStandard Assamese generation\nLlama 3 8B (Fast Basic AI)\nBasic document conversions (5/day)\nWeb chat history (30 days)\nCommunity support', help_text='One bullet per line')),
                 ('order', models.PositiveIntegerField(default=0)),

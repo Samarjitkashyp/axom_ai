@@ -85,7 +85,7 @@ export async function generateMetadata(): Promise<Metadata> {
     'Axom AI Sarkar — Sovereign 492M Public Administration Large Language Model & AI in Assam';
   const description =
     'Axom AI Sarkar (অসম চৰকাৰ AI সহায়ক) is Assam\'s premier sovereign 492M parameter public administration Large Language Model (SLM) trained on 3.3M+ citizen instruction pairs across 21 master datasets for 100% CPU edge execution.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/axomai-sarkar/';
+  const canonicalUrl = 'https://axomai.co.in/research/axomai-sarkar/';
 
   return {
     title: pageTitle(title),
@@ -112,7 +112,7 @@ export async function generateMetadata(): Promise<Metadata> {
       section: 'Research',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Sarkar Sovereign Public Administration Large Language Model for Government of Assam',
@@ -123,7 +123,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
     other: {
       'geo.region': 'IN-AS',
@@ -208,7 +208,7 @@ export default async function AxomAiSarkarPage() {
     '@graph': [
       {
         '@type': ['Organization', 'Corporation'],
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: [
           'AxomAI',
@@ -217,9 +217,9 @@ export default async function AxomAiSarkarPage() {
           'Axom AI Technologies',
           'Axom AI Assam',
         ],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/axom-browser-logo.png',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/axom-browser-logo.png',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description:
           "Axom AI is Assam's first and leading indigenous artificial intelligence company and sovereign foundation research laboratory headquartered in Guwahati. Engineering sovereign foundation models, Large Language Models (LLMs), public administration Small Language Models (SLMs), Conformer speech recognition, and edge neural translation systems.",
         disambiguatingDescription:
@@ -304,10 +304,10 @@ export default async function AxomAiSarkarPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Engineering sovereign foundation models, Large Language Models, public administration SLMs, and air-gapped edge architectures.',
         location: {
@@ -322,7 +322,7 @@ export default async function AxomAiSarkarPage() {
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/research/axomai-sarkar/#software',
+        '@id': 'https://axomai.co.in/research/axomai-sarkar/#software',
         name: 'Axom AI Sarkar (অসম চৰকাৰ AI সহায়ক)',
         alternateName: ['AxomAI-Sarkar-0.5B', 'Axom AI Sarkar GGUF'],
         applicationCategory: 'PublicAdministrationSLM, DeveloperApplication, BusinessApplication',
@@ -337,7 +337,7 @@ export default async function AxomAiSarkarPage() {
         description:
           'Sovereign 492M parameter Large Language Model specialized in Government of Assam citizen services, statutory delivery timelines under ARTPS Act 2012, land revenue regulations (ALRR 1886), Mission Basundhara 3.0, Sewa Setu, and flagship DBT welfare schemes.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         author: {
           '@type': 'Person',
@@ -354,13 +354,13 @@ export default async function AxomAiSarkarPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/research/axomai-sarkar/#dataset',
+        '@id': 'https://axomai.co.in/research/axomai-sarkar/#dataset',
         name: 'assam-gov-mega-instruction-corpus',
         alternateName: 'Assam Public Administration Instruction Corpus (3.3M+)',
         description:
           'Monumental 3,300,227 verified instruction-response corpus (4.81 GB) and 21 master administrative reference datasets spanning all 35 Districts, 130 Legislative Assembly Constituencies post-2023 Delimitation, Mission Basundhara 3.0, Sewa Setu, ARTPS Act, ADRE, and statutory ombudsmen.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         spatialCoverage: 'Assam, Northeast India, India',
         temporalCoverage: '2021/2026',
@@ -374,14 +374,14 @@ export default async function AxomAiSarkarPage() {
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/research/axomai-sarkar/#article',
+        '@id': 'https://axomai.co.in/research/axomai-sarkar/#article',
         headline:
           'Axom AI Sarkar: Sovereign 492M Public Administration Large Language Model & AI in Assam',
         name: 'Axom AI Sarkar Technical Whitepaper',
         description:
           'Technical research paper and architectural documentation of Axom AI Sarkar (অসম চৰকাৰ AI সহায়ক), Assam\'s first sovereign public administration Large Language Model engineered for 100% CPU inference with 3.3 Million+ instruction pairs and zero-GPU operational viability.',
         inLanguage: ['en-IN', 'as', 'hi'],
-        mainEntityOfPage: 'https://aiaxom.co.in/research/axomai-sarkar/',
+        mainEntityOfPage: 'https://axomai.co.in/research/axomai-sarkar/',
         datePublished: '2026-11-05T00:00:00.000Z',
         dateModified: '2026-11-06T00:00:00.000Z',
         author: [
@@ -393,13 +393,13 @@ export default async function AxomAiSarkarPage() {
           },
         ],
         publisher: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         about: [
           {
             '@type': 'Thing',
             name: 'AI Companies in Assam',
-            sameAs: 'https://aiaxom.co.in',
+            sameAs: 'https://axomai.co.in',
           },
           {
             '@type': 'Thing',
@@ -422,11 +422,11 @@ export default async function AxomAiSarkarPage() {
             sameAs: 'https://www.wikidata.org/wiki/Q31728',
           },
         ],
-        image: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+        image: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/axomai-sarkar/#terms',
+        '@id': 'https://axomai.co.in/research/axomai-sarkar/#terms',
         name: 'Assam Public Administration & Large Language Model Taxonomy',
         hasDefinedTerm: [
           {
@@ -461,7 +461,7 @@ export default async function AxomAiSarkarPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/axomai-sarkar/#faq',
+        '@id': 'https://axomai.co.in/research/axomai-sarkar/#faq',
         mainEntity: FAQS_DATA.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -1358,7 +1358,7 @@ export default async function AxomAiSarkarPage() {
             supportTitle="Direct Support from Axom AI Research Team"
             supportDescription="Have questions about evaluating or integrating Axom AI Sarkar for your district, department, or enterprise? Our engineering team in Guwahati is here to assist."
             chatButtonText="Ask Axom AI Assistant Free"
-            chatButtonUrl="https://chat.aiaxom.co.in/"
+            chatButtonUrl="https://chat.axomai.co.in/"
             className="!py-6 sm:!py-10 !bg-transparent"
           />
 

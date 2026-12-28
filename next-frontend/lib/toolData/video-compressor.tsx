@@ -10,7 +10,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Compress Video Online Free — WhatsApp, Instagram, YouTube | Axom AI',
   metaDescription:
     'Compress videos online for free with H.264 presets for WhatsApp, Instagram, and YouTube HD. Reduce video file size without losing quality. No watermark, no sign-up.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/video-compressor',
+  canonicalUrl: 'https://axomai.co.in/tools/video-compressor',
   keywords: [
     'video compressor', 'compress video online', 'video compressor free', 'reduce video size',
     'compress video for whatsapp', 'compress video for instagram', 'compress video for youtube',

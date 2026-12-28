@@ -1272,7 +1272,7 @@ def refresh_sitemap_api(request):
     """Trigger Next.js sitemap regeneration by touching the sitemap route and purging Cloudflare cache."""
     results = {}
     try:
-        r = requests.get('https://aiaxom.co.in/sitemap.xml', timeout=10,
+        r = requests.get('https://axomai.co.in/sitemap.xml', timeout=10,
                          headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
         results['sitemap_status'] = r.status_code
         results['url_count'] = r.text.count('<loc>') if r.ok else 0
@@ -1286,7 +1286,7 @@ def refresh_sitemap_api(request):
             cr = requests.post(
                 f'https://api.cloudflare.com/client/v4/zones/{cf_zone}/purge_cache',
                 headers={'Authorization': f'Bearer {cf_token}', 'Content-Type': 'application/json'},
-                json={'files': ['https://aiaxom.co.in/sitemap.xml']},
+                json={'files': ['https://axomai.co.in/sitemap.xml']},
                 timeout=10,
             )
             results['cf_purge'] = 'success' if cr.ok else cr.text[:200]

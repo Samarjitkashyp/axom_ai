@@ -73,8 +73,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Models — #1 AI Models & Artificial Intelligence Company in Assam';
   const description =
     'Axom AI is Assam\'s premier sovereign artificial intelligence company and foundation models developer in Guwahati. Discover our indigenous models: Progya 2B (Assamese LLM), XUWOR (Multimodal AI), Puhor (24kHz Voice), Xuna (Conformer ASR), Xetu (Translation), Garima (Vision), and Axom AI Sarkar (Governance SLM). 100% CPU edge execution, 99.4% Assamese script purity, and DPDP Act 2023 compliance.';
-  const canonicalUrl = 'https://aiaxom.co.in/our-models/';
-  const ogImage = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/our-models/';
+  const ogImage = 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: pageTitle(title),
@@ -128,7 +128,7 @@ export default async function OurModelsPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: [
           'অসম এআই',
@@ -139,10 +139,10 @@ export default async function OurModelsPage() {
           'Axom AI Company Assam',
           'Axom AI Research Laboratory',
         ],
-        url: 'https://aiaxom.co.in',
+        url: 'https://axomai.co.in',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://aiaxom.co.in/axom-browser-logo.png',
+          url: 'https://axomai.co.in/axom-browser-logo.png',
           caption: 'Axom AI Sovereign Artificial Intelligence Company',
         },
         slogan: 'Building the Next Generation of AI, From Assam to the World',
@@ -196,15 +196,15 @@ export default async function OurModelsPage() {
       },
       {
         '@type': 'CollectionPage',
-        '@id': 'https://aiaxom.co.in/our-models/#webpage',
-        url: 'https://aiaxom.co.in/our-models/',
+        '@id': 'https://axomai.co.in/our-models/#webpage',
+        url: 'https://axomai.co.in/our-models/',
         name: 'Axom AI Models — #1 Sovereign AI Models & Artificial Intelligence Company in Assam',
         description:
           'Official model registry and technical directory of Axom AI sovereign foundation models: Progya 2B, XUWOR, Puhor, Xuna, Xetu, and Axom AI Sarkar.',
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
-          url: 'https://aiaxom.co.in',
+          '@id': 'https://axomai.co.in/#website',
+          url: 'https://axomai.co.in',
           name: 'Axom AI',
         },
         about: [
@@ -217,7 +217,7 @@ export default async function OurModelsPage() {
       },
       {
         '@type': 'ItemList',
-        '@id': 'https://aiaxom.co.in/our-models/#models-list',
+        '@id': 'https://axomai.co.in/our-models/#models-list',
         name: 'Axom AI Sovereign Foundation Models Ecosystem',
         description: 'Family of 7 sovereign artificial intelligence models engineered in Assam.',
         itemListElement: [
@@ -274,7 +274,7 @@ export default async function OurModelsPage() {
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/our-models/#terms',
+        '@id': 'https://axomai.co.in/our-models/#terms',
         name: 'Assam Sovereign AI & Foundation Model Terminology',
         hasDefinedTerm: [
           {
@@ -316,25 +316,25 @@ export default async function OurModelsPage() {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://aiaxom.co.in/our-models/#breadcrumb',
+        '@id': 'https://axomai.co.in/our-models/#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Our Models',
-            item: 'https://aiaxom.co.in/our-models/',
+            item: 'https://axomai.co.in/our-models/',
           },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/our-models/#faq-schema',
+        '@id': 'https://axomai.co.in/our-models/#faq-schema',
         mainEntity: [
           {
             '@type': 'Question',

@@ -5,7 +5,7 @@ const toolData: ToolPageData = {
   metaTitle: 'PPT to PDF Converter Online Free — Convert PPTX, PPT, ODP to PDF | Axom AI',
   metaDescription:
     'Convert PowerPoint PPTX, PPT, and ODP presentations to PDF online for free. No watermark, no sign-up. Fast, secure, and privacy-first conversion powered by Axom AI — India\'s sovereign AI platform.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/ppt-to-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/ppt-to-pdf',
   keywords: [
     'ppt to pdf', 'pptx to pdf', 'convert ppt to pdf', 'powerpoint to pdf', 'ppt to pdf converter',
     'pptx to pdf converter online', 'ppt to pdf online free', 'convert powerpoint to pdf free',

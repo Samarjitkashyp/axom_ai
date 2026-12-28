@@ -283,7 +283,7 @@ def voice_notes_export_docx_api(request):
         footer_p = doc.add_paragraph()
         footer_p.paragraph_format.space_before = Pt(24)
         footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        footer_run = footer_p.add_run("Created with Axom AI • Northeast India's Sovereign AI Ecosystem • https://aiaxom.co.in")
+        footer_run = footer_p.add_run("Created with Axom AI • Northeast India's Sovereign AI Ecosystem • https://axomai.co.in")
         footer_run.font.name = "Segoe UI"
         footer_run.font.size = Pt(8)
         footer_run.font.color.rgb = RGBColor(148, 163, 184)

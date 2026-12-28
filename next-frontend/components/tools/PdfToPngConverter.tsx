@@ -310,7 +310,7 @@ export default function PdfToPngConverter({
                   </span>
                   <span className="text-slate-500">•</span>
                   <a
-                    href="https://chat.aiaxom.co.in/subscription"
+                    href="https://chat.axomai.co.in/subscription"
                     className="text-fuchsia-400 hover:text-fuchsia-300 underline font-medium flex items-center gap-1 transition"
                   >
                     <span>Upgrade for Unlimited</span>
@@ -383,7 +383,7 @@ export default function PdfToPngConverter({
                 </div>
               </div>
               <a
-                href="https://chat.aiaxom.co.in/subscription"
+                href="https://chat.axomai.co.in/subscription"
                 className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-fuchsia-600 text-white font-bold text-xs whitespace-nowrap shadow-md shadow-amber-500/20 hover:scale-105 transition"
               >
                 Upgrade to Premium
@@ -688,7 +688,7 @@ export default function PdfToPngConverter({
 
             <div className="flex flex-col gap-2.5">
               <a
-                href="https://chat.aiaxom.co.in/subscription"
+                href="https://chat.axomai.co.in/subscription"
                 className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-fuchsia-600 to-purple-600 text-white font-bold text-sm shadow-xl shadow-fuchsia-600/30 hover:scale-[1.02] transition flex items-center justify-center gap-2"
               >
                 <Crown size={16} />

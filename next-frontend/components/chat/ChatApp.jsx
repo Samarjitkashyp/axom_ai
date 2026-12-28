@@ -60,14 +60,14 @@ export default function ChatApp() {
         }
       }
 
-      // If not authenticated and we are on chat.aiaxom.co.in, sync from apex domain
+      // If not authenticated and we are on chat.axomai.co.in, sync from apex domain
       if (
         typeof window !== 'undefined' &&
-        window.location.hostname.endsWith('aiaxom.co.in') &&
-        window.location.hostname !== 'aiaxom.co.in'
+        window.location.hostname.endsWith('axomai.co.in') &&
+        window.location.hostname !== 'axomai.co.in'
       ) {
         try {
-          const syncRes = await fetch('https://aiaxom.co.in/api/user-status/', {
+          const syncRes = await fetch('https://axomai.co.in/api/user-status/', {
             credentials: 'include',
           });
           if (syncRes.ok) {
@@ -144,10 +144,10 @@ export default function ChatApp() {
       });
       if (
         typeof window !== 'undefined' &&
-        window.location.hostname !== 'aiaxom.co.in' &&
-        window.location.hostname.endsWith('aiaxom.co.in')
+        window.location.hostname !== 'axomai.co.in' &&
+        window.location.hostname.endsWith('axomai.co.in')
       ) {
-        fetch('https://aiaxom.co.in/api/logout/', {
+        fetch('https://axomai.co.in/api/logout/', {
           method: 'POST',
           credentials: 'include',
         }).catch(() => {});
@@ -175,7 +175,7 @@ export default function ChatApp() {
     if (path.startsWith('/admin-panel')) return 'admin';
     if (path.startsWith('/settings')) return 'settings';
     if (path.startsWith('/upgrade') || path.startsWith('/subscription')) {
-      window.location.href = 'https://aiaxom.co.in/pricing';
+      window.location.href = 'https://axomai.co.in/pricing';
       return 'chat';
     }
     return 'chat';
@@ -262,7 +262,7 @@ export default function ChatApp() {
       if (path.startsWith('/admin-panel')) {
         setCurrentView('admin');
       } else if (path.startsWith('/upgrade') || path.startsWith('/subscription')) {
-        window.location.href = 'https://aiaxom.co.in/pricing';
+        window.location.href = 'https://axomai.co.in/pricing';
       } else if (path.startsWith('/settings')) {
         setCurrentView('settings');
       } else {
@@ -354,11 +354,11 @@ export default function ChatApp() {
   };
 
   const navigateToTools = () => {
-    if (typeof window !== 'undefined') window.open('https://aiaxom.co.in/tools', '_blank');
+    if (typeof window !== 'undefined') window.open('https://axomai.co.in/tools', '_blank');
   };
 
   const navigateToUpgrade = () => {
-    if (typeof window !== 'undefined') window.location.href = 'https://aiaxom.co.in/pricing';
+    if (typeof window !== 'undefined') window.location.href = 'https://axomai.co.in/pricing';
   };
 
   const navigateToSettings = () => {

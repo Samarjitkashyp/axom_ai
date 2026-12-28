@@ -34,7 +34,7 @@ function cookieValue(cookieString: string, name: string): string | null {
   return null;
 }
 
-/** The newest valid choice of the cookie (shared by all aiaxom.co.in sites) and of this browser's storage. */
+/** The newest valid choice of the cookie (shared by all axomai.co.in sites) and of this browser's storage. */
 export function readConsent(cookieString: string, storedValue: string | null, now: number = Date.now()): Consent | null {
   const a = parseConsent(cookieValue(cookieString, CONSENT_COOKIE), now);
   const b = parseConsent(storedValue, now);
@@ -42,9 +42,9 @@ export function readConsent(cookieString: string, storedValue: string | null, no
   return a || b;
 }
 
-/** ".aiaxom.co.in" for every aiaxom.co.in site (so the chat and the main site share one choice), else no Domain attribute. */
+/** ".axomai.co.in" for every axomai.co.in site (so the chat and the main site share one choice), else no Domain attribute. */
 export function cookieDomain(hostname: string): string {
-  return /(^|\.)aiaxom\.co\.in$/.test(hostname || '') ? '.aiaxom.co.in' : '';
+  return /(^|\.)axomai\.co\.in$/.test(hostname || '') ? '.axomai.co.in' : '';
 }
 
 export function consentCookieString(value: string, hostname: string, secure: boolean): string {
@@ -65,8 +65,8 @@ export function analyticsCookieNames(cookieString: string): string[] {
 /** One expiring Set-Cookie string per name, for the host and for the parent domain (the tag manager sets them on the parent domain). */
 export function expireCookieStrings(names: string[], hostname: string): string[] {
   const out: string[] = [];
-  // our own sites: the host, and .aiaxom.co.in (never ".co.in": that is a public suffix a site cannot set cookies on)
-  const domains = cookieDomain(hostname) ? ['', hostname, '.' + hostname, '.aiaxom.co.in'] : ['', hostname, '.' + (hostname || '')];
+  // our own sites: the host, and .axomai.co.in (never ".co.in": that is a public suffix a site cannot set cookies on)
+  const domains = cookieDomain(hostname) ? ['', hostname, '.' + hostname, '.axomai.co.in'] : ['', hostname, '.' + (hostname || '')];
   for (const name of names) {
     for (const d of domains) out.push(`${name}=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/${d ? `; Domain=${d}` : ''}`);
   }

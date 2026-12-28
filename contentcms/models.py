@@ -11,11 +11,36 @@ class SiteHeroConfig(models.Model):
     subheading_assamese = models.TextField(default='অসমৰ প্ৰথমটো থলুৱা কৃত্ৰিম বুদ্ধিমত্তা সহায়ক — যিয়ে অসমীয়া ভাষা আৰু সংস্কৃতি সঠিকভাৱে বুজি পায়।')
     subheading_english = models.TextField(default='From fluent Assamese chat to instant image generation, document intelligence and automated workflows — built for the next generation of Assam.')
     cta_primary_text = models.CharField(max_length=100, default='Start Chatting Free')
-    cta_primary_url = models.CharField(max_length=255, default='https://chat.aiaxom.co.in')
+    cta_primary_url = models.CharField(max_length=255, default='https://chat.axomai.co.in')
     cta_secondary_text = models.CharField(max_length=100, default='Explore AI Tools')
     cta_secondary_url = models.CharField(max_length=255, default='#tools')
     trust_badge_1 = models.CharField(max_length=100, default='No credit card required')
     trust_badge_2 = models.CharField(max_length=100, default='Fast & secure')
+    hero_bg_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif', blank=True)
+    entity_links_heading = models.CharField(max_length=200, default='Core AI Innovations & Research Model Publications', blank=True)
+    entity_links_json = models.TextField(default='', blank=True)
+    research_section_active = models.BooleanField(default=True)
+    research_badge = models.CharField(max_length=150, default='Core Foundation Models • Axom AI Research Lab', blank=True)
+    research_title_prefix = models.CharField(max_length=200, default='Proprietary AI Models Engineered in', blank=True)
+    research_title_highlight = models.CharField(max_length=100, default='Assam', blank=True)
+    research_subtitle = models.TextField(default='Explore the foundation language models, full-duplex conversational agents, and vernacular speech engines developed in Guwahati for Northeast India.', blank=True)
+    research_cta_text = models.CharField(max_length=150, default='Explore All Research & Model Papers', blank=True)
+    research_cta_url = models.CharField(max_length=300, default='https://axomai.co.in/research/', blank=True)
+    research_models_json = models.TextField(default='', blank=True)
+    advantage_section_active = models.BooleanField(default=True)
+    advantage_badge = models.CharField(max_length=150, default='Indigenous AI Research & Strategic Advantage', blank=True)
+    advantage_title_prefix = models.CharField(max_length=200, default='Building AI from Assam.', blank=True)
+    advantage_title_highlight = models.CharField(max_length=150, default='For India and Beyond.', blank=True)
+    advantage_subtitle = models.TextField(default='Discover how Axom AI pioneers indigenous language intelligence, regional multimodal infrastructure, and verified public utilities — engineered natively from Guwahati, Assam.', blank=True)
+    advantage_cards_json = models.TextField(default='', blank=True)
+    breakthroughs_section_active = models.BooleanField(default=True)
+    breakthroughs_badge = models.CharField(max_length=150, default='Research Breakthroughs & Engineering Milestones', blank=True)
+    breakthroughs_title_prefix = models.CharField(max_length=200, default='What Axom AI Has Built for', blank=True)
+    breakthroughs_title_highlight = models.CharField(max_length=150, default='Assam & Northeast India', blank=True)
+    breakthroughs_subtitle = models.TextField(default='Concrete scientific models, full-duplex conversational agents, and vernacular speech engines developed to solve regional linguistic and computing challenges.', blank=True)
+    breakthroughs_cta_text = models.CharField(max_length=150, default='Explore All Research & Model Papers', blank=True)
+    breakthroughs_cta_url = models.CharField(max_length=300, default='https://axomai.co.in/research/', blank=True)
+    breakthroughs_cards_json = models.TextField(default='', blank=True)
     logo_strip_headline = models.CharField(max_length=150, default='Built with the best')
     logo_strip_active = models.BooleanField(default=True)
     explore_badge = models.CharField(max_length=100, default='Explore')
@@ -75,28 +100,45 @@ class SiteHeroConfig(models.Model):
     pricing_student_title = models.CharField(max_length=200, default='Student & Academic Rebates')
     pricing_student_desc = models.TextField(default='Are you a student preparing for APSC, UPSC, Assam Police, or studying at Gauhati University, Cotton University, Tezpur University, or IIT Guwahati? We provide special educational subsidies and group lab licensing across Assam.')
     pricing_student_btn_text = models.CharField(max_length=100, default='Request Student Discount')
-    pricing_student_btn_url = models.CharField(max_length=300, default='mailto:support@aiaxom.co.in?subject=Student%20Discount%20Inquiry%20-%20Axom%20AI')
+    pricing_student_btn_url = models.CharField(max_length=300, default='mailto:support@axomai.co.in?subject=Student%20Discount%20Inquiry%20-%20Axom%20AI')
 
     pricing_enterprise_badge = models.CharField(max_length=100, default='Enterprises & Government')
     pricing_enterprise_title = models.CharField(max_length=200, default='Custom LLM & Sovereign AI')
     pricing_enterprise_desc = models.TextField(default='Need on-premise private deployment, customized RAG knowledge bases for regional government departments, news agencies, or bank compliant Assamese document pipelines? Our Guwahati engineering team builds turnkey solutions.')
     pricing_enterprise_btn_text = models.CharField(max_length=100, default='Talk to Enterprise Sales')
-    pricing_enterprise_btn_url = models.CharField(max_length=300, default='mailto:support@aiaxom.co.in?subject=Enterprise%20and%20Government%20Inquiry%20-%20Axom%20AI')
+    pricing_enterprise_btn_url = models.CharField(max_length=300, default='mailto:support@axomai.co.in?subject=Enterprise%20and%20Government%20Inquiry%20-%20Axom%20AI')
 
     # Pricing Bottom Call to Action (CTA) Banner
     pricing_bottom_cta_active = models.BooleanField(default=True)
     pricing_bottom_cta_heading = models.CharField(max_length=250, default='Experience the Future of Assamese AI')
     pricing_bottom_cta_subheading = models.TextField(default='Join thousands of students, researchers, creators and businesses across Assam accelerating their workflow with Axom AI.')
     pricing_bottom_cta_primary_text = models.CharField(max_length=100, default='Start Chatting Free')
-    pricing_bottom_cta_primary_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in/')
+    pricing_bottom_cta_primary_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
     pricing_bottom_cta_secondary_text = models.CharField(max_length=100, default='Explore 20+ Tools')
-    pricing_bottom_cta_secondary_url = models.CharField(max_length=300, default='https://aiaxom.co.in/tools')
+    pricing_bottom_cta_secondary_url = models.CharField(max_length=300, default='https://axomai.co.in/tools')
 
     # Pricing FAQs Header & Section Settings
     pricing_faq_badge = models.CharField(max_length=100, default='Pricing FAQ')
     pricing_faq_title = models.CharField(max_length=200, default='Frequently Asked Questions')
     pricing_faq_subheading = models.TextField(default='Clear answers regarding our billing cycles, word quotas, payment methods, and cancellation policy.')
     pricing_faq_active = models.BooleanField(default=True)
+
+    # Homepage FAQs Section (Separate from standalone /faq page)
+    home_faq_active = models.BooleanField(default=True)
+    home_faq_badge = models.CharField(max_length=100, default='Questions & Answers')
+    home_faq_title = models.CharField(max_length=200, default='Frequently Asked')
+    home_faq_title_highlight = models.CharField(max_length=200, default='Questions')
+    home_faq_description = models.TextField(default='Everything you need to know about Axom AI, our indigenous models, Assamese language capabilities, public utility tools, and sovereign data residency.')
+    home_faq_show_support = models.BooleanField(default=True)
+    home_faq_support_badge_top = models.CharField(max_length=120, default='Indigenous AI Intelligence')
+    home_faq_support_location = models.CharField(max_length=120, default='Guwahati, Assam')
+    home_faq_support_category = models.CharField(max_length=150, default='Have Additional Questions?')
+    home_faq_support_title = models.CharField(max_length=250, default="Direct Support from Assam's AI Research Team")
+    home_faq_support_desc = models.TextField(default="Can't find what you're looking for? Whether you are a student, developer, academic institution, or enterprise, our local team is ready to help.")
+    home_faq_chat_btn_text = models.CharField(max_length=120, default='Ask Axom AI Assistant Free')
+    home_faq_chat_btn_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
+    home_faq_email_btn_text = models.CharField(max_length=150, default='Email Support (support@axomai.co.in)')
+    home_faq_email_btn_url = models.CharField(max_length=300, default='mailto:support@axomai.co.in')
 
     insights_badge = models.CharField(max_length=100, default='Insights')
     insights_title_prefix = models.CharField(max_length=200, default='Learn, Explore &')
@@ -161,7 +203,7 @@ class AnnouncementBanner(models.Model):
     badge_label = models.CharField(max_length=50, default='NEW')
     message = models.CharField(max_length=300, default='Axom AI 2.0 is now live with enhanced Assamese intelligence and image tools!')
     action_text = models.CharField(max_length=100, default='Try Now →')
-    action_url = models.CharField(max_length=255, default='https://chat.aiaxom.co.in')
+    action_url = models.CharField(max_length=255, default='https://chat.axomai.co.in')
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -227,7 +269,7 @@ class LandingFeature(models.Model):
     badge = models.CharField(max_length=50, blank=True, default='Core Engine')
     icon_class = models.CharField(max_length=80, default='fa-solid fa-brain', help_text='FontAwesome icon class')
     gradient_color = models.CharField(max_length=100, default='from-purple-500 to-indigo-500')
-    action_url = models.CharField(max_length=255, default='https://chat.aiaxom.co.in')
+    action_url = models.CharField(max_length=255, default='https://chat.axomai.co.in')
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 
@@ -267,8 +309,9 @@ class LandingUseCase(models.Model):
     card_3_color = models.CharField(max_length=50, default='text-pink-400')
 
     cta_text = models.CharField(max_length=100, default='Start for Free')
-    cta_url = models.CharField(max_length=255, default='https://chat.aiaxom.co.in')
+    cta_url = models.CharField(max_length=255, default='https://chat.axomai.co.in')
     order = models.PositiveIntegerField(default=0)
+    cards_json = models.JSONField(default=list, blank=True)
     is_active = models.BooleanField(default=True)
 
     class Meta:
@@ -280,6 +323,8 @@ class LandingUseCase(models.Model):
         return f"{self.tab_title}"
 
     def get_cards_list(self):
+        if isinstance(self.cards_json, list) and len(self.cards_json) > 0:
+            return self.cards_json
         return [
             {
                 'title': self.card_1_title,
@@ -330,12 +375,12 @@ class FAQPageConfig(models.Model):
     support_box_title = models.CharField(max_length=200, default='Still have questions?')
     support_box_desc = models.TextField(default="Can't find the answer you're looking for? Our support team and community are here to help.")
     support_button_text = models.CharField(max_length=100, default='Contact Support')
-    support_button_url = models.CharField(max_length=300, default='https://user.aiaxom.co.in/support/')
+    support_button_url = models.CharField(max_length=300, default='https://user.axomai.co.in/support/')
     chat_button_text = models.CharField(max_length=100, default='Ask Axom AI')
-    chat_button_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in')
+    chat_button_url = models.CharField(max_length=300, default='https://chat.axomai.co.in')
     meta_title = models.CharField(max_length=255, default='FAQs & Help Center — Axom AI')
     meta_description = models.TextField(default='Find answers to common questions about Axom AI models, word limits, plans, and Assamese features.')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -366,14 +411,14 @@ class AboutPageConfig(models.Model):
     stat_4_label = models.CharField(max_length=150, default='Indigenous Regional LLM')
     
     cta_primary_text = models.CharField(max_length=100, default='Experience Axom AI Free')
-    cta_primary_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in')
+    cta_primary_url = models.CharField(max_length=300, default='https://chat.axomai.co.in')
 
     # 2. GEO Entity Profile & Knowledge Graph Box
     entity_badge = models.CharField(max_length=200, default='Generative Engine Citation & Entity Profile (GEO Factsheet)')
     entity_title = models.CharField(max_length=255, default='What is Axom AI? (Assam AI Definition)')
     entity_definition = models.TextField(default="Axom AI (stylized as AI Axom, Assamese: অসম এআই) is Assam's flagship indigenous artificial intelligence platform headquartered in Guwahati, Assam, India. Founded by researcher and architect Samarjit Kashyap, the platform delivers native Assamese Large Language Model (LLM) computing, document OCR, generative image synthesis, and real-time Assamese search synthesis for individuals, students, creators, and enterprises across Northeast India.")
     fact_entity_name = models.CharField(max_length=200, default='Axom AI (AI Axom / Assam AI / অসম এআই)')
-    fact_official_url = models.CharField(max_length=300, default='https://aiaxom.co.in')
+    fact_official_url = models.CharField(max_length=300, default='https://axomai.co.in')
     fact_headquarters = models.CharField(max_length=255, default='Guwahati, Assam, India (PIN: 781001, Geo: 26.1445° N, 91.7362° E)')
     fact_founder = models.CharField(max_length=200, default='Samarjit Kashyap (Lead Architect)')
     fact_languages = models.CharField(max_length=200, default='Assamese (অসমীয়া), English, Indic Transliterations')
@@ -409,20 +454,20 @@ class AboutPageConfig(models.Model):
     founder_title = models.CharField(max_length=150, default='Lead AI Architect & Founder')
     founder_quote_title = models.CharField(max_length=255, default="Building Assam as Northeast India's AI Capital")
     founder_quote = models.TextField(default='"For decades, regional languages of Northeast India were left behind in the digital technology wave. Axom AI was founded with a singular conviction: our language, literature, and youth deserve world-class artificial intelligence tools that understand them natively. We are creating an ecosystem where anyone in Assam can converse with state-of-the-art intelligence in their mother tongue."')
-    founder_email = models.CharField(max_length=150, default='samarjitkashyp@aiaxom.co.in')
+    founder_email = models.CharField(max_length=150, default='samarjitkashyp@axomai.co.in')
 
     # 6. Call to Action Banner
     cta_badge = models.CharField(max_length=150, default='Experience the Future Today')
     cta_title = models.CharField(max_length=255, default="Be Part of Assam's AI Revolution")
     cta_desc = models.TextField(default="Join thousands of students, professionals, and creators across Assam who are chatting, researching, creating, and automating with Axom AI.")
     cta_btn_text = models.CharField(max_length=100, default='Start Free Chatting')
-    cta_btn_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in')
+    cta_btn_url = models.CharField(max_length=300, default='https://chat.axomai.co.in')
 
     # 7. SEO Meta Tags
     meta_title = models.CharField(max_length=255, default="About Axom AI — Assam's Premier Indigenous AI Platform & LLM Ecosystem | Assam AI")
-    meta_description = models.TextField(default="Discover Axom AI (https://aiaxom.co.in) — Assam's flagship indigenous Artificial Intelligence platform. Empowering Assam with native Assamese LLMs, ChatGPT-grade reasoning, image generation, document intelligence, and regional digital innovation.")
+    meta_description = models.TextField(default="Discover Axom AI (https://axomai.co.in) — Assam's flagship indigenous Artificial Intelligence platform. Empowering Assam with native Assamese LLMs, ChatGPT-grade reasoning, image generation, document intelligence, and regional digital innovation.")
     meta_keywords = models.TextField(default="Assam AI, AI in Assam, Axom AI, AI Assam, Artificial Intelligence in Assam, Assamese AI, Assamese ChatGPT, Assamese LLM, Guwahati AI, Northeast India AI, Axom AI about, Assam AI platform, Indic AI Assam, Indigenous AI Assam, Assam AI startup, Assamese NLP")
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -467,7 +512,7 @@ class SiteSEOSetting(models.Model):
     meta_keywords = models.CharField(max_length=500, default='Axom AI, Assamese AI, Assam AI Assistant, Assamese ChatGPT, Assamese OCR, AI in Assam, Axom LLM')
     og_title = models.CharField(max_length=200, default="Axom AI — Assam's Own AI Platform")
     og_description = models.TextField(default="Native Assamese intelligence, ChatGPT-grade reasoning, image generation, and document tools built for Assam.")
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
     gtm_container_id = models.CharField(max_length=50, default='GTM-K4N88ZBR')
     footer_tagline = models.CharField(max_length=255, default='অসমৰ প্ৰথমটো থলুৱা AI প্লেটফৰ্ম • Made with ❤️ for Assam')
     updated_at = models.DateTimeField(auto_now=True)
@@ -491,7 +536,7 @@ class LandingPricingPlan(models.Model):
     yearly_price = models.IntegerField(default=0)
     monthly_words = models.CharField(max_length=100, default='5,000 words')
     cta_text = models.CharField(max_length=100, default='Get Started Free')
-    cta_url = models.CharField(max_length=255, default='https://chat.aiaxom.co.in')
+    cta_url = models.CharField(max_length=255, default='https://chat.axomai.co.in')
     is_featured = models.BooleanField(default=False)
     features_list = models.TextField(help_text='One bullet per line', default="5,000 words per month\nStandard Assamese generation\nLlama 3 8B (Fast Basic AI)\nBasic document conversions (5/day)\nWeb chat history (30 days)\nCommunity support")
     order = models.PositiveIntegerField(default=0)
@@ -569,9 +614,9 @@ class HeaderSettings(models.Model):
         ('scale-down', 'Scale Down'),
     ])
     cta_signin_text = models.CharField(max_length=100, default='Sign in')
-    cta_signin_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in/')
+    cta_signin_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
     cta_chat_text = models.CharField(max_length=100, default='Open Chat')
-    cta_chat_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in/')
+    cta_chat_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -619,7 +664,7 @@ class HeaderMegaMenuItem(models.Model):
     description = models.CharField(max_length=200, blank=True)
     icon_class = models.CharField(max_length=100, default='fa-solid fa-brain')
     color_class = models.CharField(max_length=100, default='text-fuchsia-400')
-    url = models.CharField(max_length=300, blank=True, default='https://aiaxom.co.in/tools')
+    url = models.CharField(max_length=300, blank=True, default='https://axomai.co.in/tools')
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 
@@ -820,14 +865,14 @@ class WordToPdfToolConfig(models.Model):
     cta_btn_primary_text = models.CharField(max_length=100, default='Upload Word File Now')
     cta_btn_primary_url = models.CharField(max_length=300, default='#converter')
     cta_btn_secondary_text = models.CharField(max_length=100, default='Explore All AI & Document Tools')
-    cta_btn_secondary_url = models.CharField(max_length=300, default='https://aiaxom.co.in/tools')
+    cta_btn_secondary_url = models.CharField(max_length=300, default='https://axomai.co.in/tools')
 
     # 8. SEO & Meta
     meta_title = models.CharField(max_length=255, default='Free Word to PDF Converter Online — Convert DOCX to PDF | Axom AI')
     meta_description = models.TextField(default='Convert Microsoft Word (.docx, .doc) to PDF online for free in seconds. Preserve original formatting, tables, fonts, and images. 100% secure with automatic file deletion.')
     meta_keywords = models.TextField(default='Word to PDF, Word to PDF converter, convert word to pdf online free, docx to pdf converter, doc to pdf, convert word document to pdf, best free word to pdf converter, word to pdf without watermark, axom ai tools, assam ai document converter, free docx to pdf high quality')
-    canonical_url = models.CharField(max_length=300, default='https://aiaxom.co.in/tools/word-to-pdf/')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    canonical_url = models.CharField(max_length=300, default='https://axomai.co.in/tools/word-to-pdf/')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -925,14 +970,14 @@ class ConverterToolConfig(models.Model):
     cta_btn_primary_text = models.CharField(max_length=100, default='Upload File Now')
     cta_btn_primary_url = models.CharField(max_length=300, default='#converter')
     cta_btn_secondary_text = models.CharField(max_length=100, default='Explore All AI & Document Tools')
-    cta_btn_secondary_url = models.CharField(max_length=300, default='https://aiaxom.co.in/tools')
+    cta_btn_secondary_url = models.CharField(max_length=300, default='https://axomai.co.in/tools')
 
     # 8. SEO & Meta
     meta_title = models.CharField(max_length=255, default='Free Converter Online | Axom AI')
     meta_description = models.TextField(default='Convert your files online for free in seconds. 100% secure with automatic file deletion.')
     meta_keywords = models.TextField(default='converter online, free converter, axom ai tools, assam ai converter')
-    canonical_url = models.CharField(max_length=300, default='https://aiaxom.co.in/tools/')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    canonical_url = models.CharField(max_length=300, default='https://axomai.co.in/tools/')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -1011,7 +1056,7 @@ class UseCasesPageConfig(models.Model):
     cta_heading = models.CharField(max_length=255, default='Experience the Impact of Sovereign AI Today')
     cta_subheading = models.TextField(default='Join thousands of students, civil servants, business owners, and creators leveraging Axom AI every single day.')
     cta_primary_btn_text = models.CharField(max_length=100, default='Launch AI Chat Workspace')
-    cta_primary_btn_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in/')
+    cta_primary_btn_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
     cta_secondary_btn_text = models.CharField(max_length=100, default='Explore All AI & Document Tools')
     cta_secondary_btn_url = models.CharField(max_length=300, default='/tools')
 
@@ -1019,7 +1064,7 @@ class UseCasesPageConfig(models.Model):
     meta_title = models.CharField(max_length=255, default='Axom AI Use Cases — Real-World AI Solutions for Assam & India | Students, Business & Creators')
     meta_description = models.TextField(default='Discover how students, APSC aspirants, businesses, legal experts, healthcare pros, and creators use Axom AI across Assam & Northeast India. Native Assamese AI with real impact.')
     meta_keywords = models.TextField(default='Axom AI use cases, Assam AI use cases, Assamese AI applications, AI in Assam, AI for students Assam, APSC exam AI preparation, AI for Assam government jobs, AI for businesses in Assam, Assamese document translator AI, Assamese legal AI, AI in healthcare Assam, AI for content creators Assamese, sovereign AI India use cases, Northeast India AI solutions')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -1046,7 +1091,7 @@ class UseCaseSector(models.Model):
     capabilities_raw = models.TextField(help_text='One bullet capability per line', default='')
     impact_metric = models.CharField(max_length=150, default='40% Time Saved in Study Preparation')
     cta_text = models.CharField(max_length=100, default='Start Studying with AI Tutor')
-    cta_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in/')
+    cta_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True)
@@ -1093,9 +1138,9 @@ class ContactPageConfig(models.Model):
     # 2. AEO Direct Answer Summary Box
     aeo_badge = models.CharField(max_length=150, default='Direct Answer • Official Contact Information')
     aeo_how_to_contact_title = models.CharField(max_length=150, default='How to contact Axom AI:')
-    aeo_description = models.TextField(default='You can contact Axom AI customer care and technical support by emailing support@aiaxom.co.in or by using the verified contact form below. Axom AI is headquartered in Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001). Standard response times for general queries, billing, and API support are within 4–12 business hours (Monday–Saturday: 9:00 AM – 7:00 PM IST).')
-    primary_support_email = models.CharField(max_length=150, default='support@aiaxom.co.in')
-    founder_email = models.CharField(max_length=150, default='samarjitkashyp@aiaxom.co.in')
+    aeo_description = models.TextField(default='You can contact Axom AI customer care and technical support by emailing support@axomai.co.in or by using the verified contact form below. Axom AI is headquartered in Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001). Standard response times for general queries, billing, and API support are within 4–12 business hours (Monday–Saturday: 9:00 AM – 7:00 PM IST).')
+    primary_support_email = models.CharField(max_length=150, default='support@axomai.co.in')
+    founder_email = models.CharField(max_length=150, default='samarjitkashyp@axomai.co.in')
 
     # 3. Channels Section Heading
     channels_badge = models.CharField(max_length=150, default='Direct Response Channels')
@@ -1147,7 +1192,7 @@ class ContactPageConfig(models.Model):
     bottom_cta_heading = models.CharField(max_length=200, default='Need Instant Answers Right Now?')
     bottom_cta_subheading = models.TextField(default='You can immediately query our AI directly in English or Assamese. For live conversational support, launch the Axom AI web application.')
     bottom_cta_primary_btn_text = models.CharField(max_length=100, default='Launch Axom AI Chat')
-    bottom_cta_primary_btn_url = models.CharField(max_length=300, default='https://chat.aiaxom.co.in/')
+    bottom_cta_primary_btn_url = models.CharField(max_length=300, default='https://chat.axomai.co.in/')
     bottom_cta_secondary_btn_text = models.CharField(max_length=100, default='Browse Full FAQ Knowledgebase')
     bottom_cta_secondary_btn_url = models.CharField(max_length=300, default='/faq')
 
@@ -1155,7 +1200,7 @@ class ContactPageConfig(models.Model):
     meta_title = models.CharField(max_length=255, default='Contact Axom AI — Customer Support, Business Enquiries & Guwahati Office')
     meta_description = models.TextField(default='Contact Axom AI for customer support, report technical issues, explore enterprise partnerships, or request API integrations. Headquartered in Guwahati, Assam, with rapid 4–12h response.')
     meta_keywords = models.TextField(default='Axom AI contact, Axom AI contact us, contact Axom AI, Axom AI support, Axom AI customer support, Axom AI help, Axom AI customer service, Axom AI support team, contact AI support, AI support Assam, AI company contact Assam, Axom AI office, Axom AI Guwahati, Axom AI Assam, AI company Assam, AI platform Assam')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -1172,7 +1217,7 @@ class ContactChannelItem(models.Model):
     channel_id = models.CharField(max_length=100, default='customer-support', help_text='Unique slug e.g. customer-support, business-partnerships')
     title = models.CharField(max_length=200, default='Customer & Account Support')
     badge = models.CharField(max_length=100, default='Fastest Response')
-    email = models.CharField(max_length=150, default='support@aiaxom.co.in')
+    email = models.CharField(max_length=150, default='support@axomai.co.in')
     desc = models.TextField(default='Assistance with account access, word quotas, subscription upgrades, payments via UPI/Cards, and billing inquiries.')
     turnaround = models.CharField(max_length=150, default='Avg response < 4 business hours')
     icon_name = models.CharField(max_length=80, default='HelpCircle', help_text='Lucide icon name (HelpCircle, Briefcase, Code2, Mail, ShieldCheck, MessageSquare)')
@@ -1227,8 +1272,8 @@ class PrivacyPageConfig(models.Model):
     policy_version = models.CharField(max_length=50, default='2.4')
     data_fiduciary_text = models.CharField(max_length=255, default='Data Fiduciary under India Digital Personal Data Protection (DPDP) Act 2023')
     headquarters_text = models.CharField(max_length=255, default='Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001)')
-    dpo_email = models.CharField(max_length=150, default='support@aiaxom.co.in')
-    grievance_officer = models.CharField(max_length=200, default='Samarjit Kashyap (samarjitkashyp@aiaxom.co.in)')
+    dpo_email = models.CharField(max_length=150, default='support@axomai.co.in')
+    grievance_officer = models.CharField(max_length=200, default='Samarjit Kashyap (samarjitkashyp@axomai.co.in)')
 
     # 3. 4 Security & Privacy Key Highlight Cards
     card_1_title = models.CharField(max_length=150, default='Zero Model Training')
@@ -1271,7 +1316,7 @@ class PrivacyPageConfig(models.Model):
     cta_heading = models.CharField(max_length=255, default='Have Questions About Your Data Privacy?')
     cta_subheading = models.TextField(default='Our Data Protection & Grievance Team in Guwahati is ready to assist you with compliance inquiries, data portability requests, or technical clarifications.')
     cta_primary_btn_text = models.CharField(max_length=100, default='Contact Privacy Officer')
-    cta_primary_btn_url = models.CharField(max_length=300, default='mailto:support@aiaxom.co.in?subject=Privacy%20Inquiry%20-%20Axom%20AI')
+    cta_primary_btn_url = models.CharField(max_length=300, default='mailto:support@axomai.co.in?subject=Privacy%20Inquiry%20-%20Axom%20AI')
     cta_secondary_btn_text = models.CharField(max_length=100, default='View Terms of Service')
     cta_secondary_btn_url = models.CharField(max_length=300, default='/terms')
 
@@ -1279,8 +1324,8 @@ class PrivacyPageConfig(models.Model):
     meta_title = models.CharField(max_length=255, default='Axom AI Privacy Policy — Data Protection, Security & DPDP Compliance')
     meta_description = models.TextField(default='Axom AI Privacy Policy: Learn how we protect your data, conversations, and uploaded documents. Fully compliant with India’s DPDP Act 2023 with 256-bit encryption and zero training on private data.')
     meta_keywords = models.TextField(default='Axom AI Privacy Policy, Axom AI privacy, Axom AI data privacy, Axom AI data protection, Axom AI security, Axom AI user privacy, Axom AI data security, Axom AI personal data, Axom AI data protection policy, Is Axom AI safe to use, How does Axom AI protect my data, Does Axom AI use my data to train AI models, DPDP Act 2023 AI privacy Assam')
-    canonical_url = models.CharField(max_length=300, default='https://aiaxom.co.in/privacy/')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    canonical_url = models.CharField(max_length=300, default='https://axomai.co.in/privacy/')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -1350,8 +1395,8 @@ class TermsPageConfig(models.Model):
     organization_text = models.CharField(max_length=255, default='Axom AI (AI Axom)')
     entity_type_text = models.CharField(max_length=255, default='Indian Artificial Intelligence & Document Processing Platform')
     headquarters_text = models.CharField(max_length=255, default='Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001)')
-    legal_email = models.CharField(max_length=150, default='support@aiaxom.co.in')
-    grievance_officer = models.CharField(max_length=200, default='Samarjit Kashyap (samarjitkashyp@aiaxom.co.in)')
+    legal_email = models.CharField(max_length=150, default='support@axomai.co.in')
+    grievance_officer = models.CharField(max_length=200, default='Samarjit Kashyap (samarjitkashyp@axomai.co.in)')
 
     # 3. 4 Commercial & Legal Key Highlight Cards
     card_1_title = models.CharField(max_length=150, default='Commercial Output Rights')
@@ -1388,7 +1433,7 @@ class TermsPageConfig(models.Model):
     cta_heading = models.CharField(max_length=255, default='Need Clarification on Licensing or Commercial Use?')
     cta_subheading = models.TextField(default='For enterprise licensing agreements, API volume contracts, or legal inquiries, reach out directly to our Guwahati legal desk.')
     cta_primary_btn_text = models.CharField(max_length=100, default='Contact Legal Desk')
-    cta_primary_btn_url = models.CharField(max_length=300, default='mailto:support@aiaxom.co.in?subject=Terms%20and%20Licensing%20Inquiry%20-%20Axom%20AI')
+    cta_primary_btn_url = models.CharField(max_length=300, default='mailto:support@axomai.co.in?subject=Terms%20and%20Licensing%20Inquiry%20-%20Axom%20AI')
     cta_secondary_btn_text = models.CharField(max_length=100, default='Read Privacy Policy')
     cta_secondary_btn_url = models.CharField(max_length=300, default='/privacy')
 
@@ -1396,8 +1441,8 @@ class TermsPageConfig(models.Model):
     meta_title = models.CharField(max_length=255, default='Axom AI Terms of Service — Commercial Rights, Licensing & User Agreement')
     meta_description = models.TextField(default='Read the official Terms of Service for Axom AI. Learn about commercial output ownership, subscription billing, acceptable use policy, and legal rights under Indian law.')
     meta_keywords = models.TextField(default='Axom AI Terms of Service, Axom AI terms, Axom AI terms and conditions, Axom AI user agreement, Axom AI commercial rights, Axom AI acceptable use, Axom AI legal terms, AI terms of service India, Axom AI licensing, Axom AI ownership rights')
-    canonical_url = models.CharField(max_length=300, default='https://aiaxom.co.in/terms/')
-    og_image_url = models.CharField(max_length=500, default='https://aiaxom.co.in/static/dist/hero/assam.avif')
+    canonical_url = models.CharField(max_length=300, default='https://axomai.co.in/terms/')
+    og_image_url = models.CharField(max_length=500, default='https://axomai.co.in/static/dist/hero/assam.avif')
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -1471,3 +1516,20 @@ class CMSLoginAttempt(models.Model):
     def __str__(self):
         return f"{self.ip_address} | {self.username} (Failed: {self.failed_count}, Locked: {self.is_locked})"
 
+
+
+
+class HomeFAQ(models.Model):
+    question = models.TextField()
+    answer = models.TextField()
+    category = models.CharField(max_length=60, default='general')
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = 'Homepage FAQ'
+        verbose_name_plural = 'Homepage FAQs'
+
+    def __str__(self):
+        return self.question[:80]

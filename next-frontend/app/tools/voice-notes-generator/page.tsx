@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: 'https://aiaxom.co.in/tools/voice-notes-generator',
+      url: 'https://axomai.co.in/tools/voice-notes-generator',
       siteName: 'Axom AI',
       type: 'website',
       locale: 'en_IN',
@@ -60,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
     },
     alternates: {
-      canonical: 'https://aiaxom.co.in/tools/voice-notes-generator',
+      canonical: 'https://axomai.co.in/tools/voice-notes-generator',
     },
     robots: {
       index: true,
@@ -188,26 +188,26 @@ export default async function VoiceNotesGeneratorPage() {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Tools',
-            item: 'https://aiaxom.co.in/tools',
+            item: 'https://axomai.co.in/tools',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: 'Voice Notes Generator',
-            item: 'https://aiaxom.co.in/tools/voice-notes-generator',
+            item: 'https://axomai.co.in/tools/voice-notes-generator',
           },
         ],
       },
       {
         '@type': 'WebPage',
         name: 'Voice Notes Generator Online Free | Axom AI',
-        url: 'https://aiaxom.co.in/tools/voice-notes-generator',
+        url: 'https://axomai.co.in/tools/voice-notes-generator',
         speakable: {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '.direct-answer-summary'],

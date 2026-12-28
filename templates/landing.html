@@ -262,7 +262,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     "subheading_assamese": "{{ cms.hero.subheading_assamese|default:'অসমীয়াত কথা কওক · অসমীয়াতে উত্তৰ পাওক'|escapejs }}",
     "subheading_english": "{{ cms.hero.subheading_english|default:'Chat, create, analyze, automate and build — all in one place. Axom AI brings world-class AI tools to students, creators, businesses and communities, rooted in Assam and built for the world.'|escapejs }}",
     "cta_primary_text": "{{ cms.hero.cta_primary_text|default:'Start for Free'|escapejs }}",
-    "cta_primary_url": "{{ cms.hero.cta_primary_url|default:'https://chat.aiaxom.co.in/'|escapejs }}",
+    "cta_primary_url": "{{ cms.hero.cta_primary_url|default:'https://chat.axomai.co.in/'|escapejs }}",
     "cta_secondary_text": "{{ cms.hero.cta_secondary_text|default:'Watch Demo'|escapejs }}",
     "cta_secondary_url": "{{ cms.hero.cta_secondary_url|default:'#tools'|escapejs }}",
     "trust_badge_1": "{{ cms.hero.trust_badge_1|default:'No credit card required'|escapejs }}",
@@ -298,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "badge": "{{ f.badge|default:''|escapejs }}",
       "icon_class": "{{ f.icon_class|default:'fa-solid fa-wand-magic-sparkles'|escapejs }}",
       "gradient_color": "{{ f.gradient_color|default:'from-purple-500 to-indigo-500'|escapejs }}",
-      "action_url": "{{ f.action_url|default:'https://aiaxom.co.in/tools'|escapejs }}",
+      "action_url": "{{ f.action_url|default:'https://axomai.co.in/tools'|escapejs }}",
       "order": {{ f.order|default:0 }}
     }{% if not forloop.last %},{% endif %}
     {% endfor %}
@@ -402,7 +402,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "yearlyPrice": {{ p.yearlyPrice|default:0 }},
       "monthlyWords": "{{ p.monthlyWords|default:''|escapejs }}",
       "cta": "{{ p.cta|default:'Upgrade'|escapejs }}",
-      "href": "{{ p.href|default:'https://chat.aiaxom.co.in/'|escapejs }}",
+      "href": "{{ p.href|default:'https://chat.axomai.co.in/'|escapejs }}",
       "featured": {{ p.featured|yesno:"true,false" }},
       "features": [
         {% for f in p.features %}
@@ -439,8 +439,8 @@ try {
   cms = {};
 }
 
-const CHAT_URL = "https://chat.aiaxom.co.in/";
-const UPGRADE_URL = "https://chat.aiaxom.co.in/";
+const CHAT_URL = "https://chat.axomai.co.in/";
+const UPGRADE_URL = "https://chat.axomai.co.in/";
 
 // ─────── ICONS ───────
 const I = ({ p, c = "w-5 h-5" }) => (
@@ -1239,7 +1239,7 @@ function FAQ() {
     { q: "Can I switch or cancel my plan anytime?", a: "Yes. Upgrade, downgrade, or cancel in a click. If you cancel, your paid benefits stay active until the end of the billing period." },
     { q: "What payment methods are supported?", a: "All major Indian methods via Razorpay: UPI (GPay, PhonePe, Paytm), Credit/Debit (Visa, MasterCard, RuPay), Netbanking, and Wallets. GST invoices are provided automatically." },
     { q: "What happens if I exhaust my word limit?", a: "You can upgrade to a higher tier, or wait for the monthly reset. Your chats, files and history stay completely intact." },
-    { q: "Is my data safe?", a: "Yes — HTTPS end-to-end, CSRF-protected payments, all files encrypted at rest. You can export or delete all your data anytime from user.aiaxom.co.in." },
+    { q: "Is my data safe?", a: "Yes — HTTPS end-to-end, CSRF-protected payments, all files encrypted at rest. You can export or delete all your data anytime from user.axomai.co.in." },
     { q: "How is Axom AI different from ChatGPT or Gemini?", a: "Axom AI is Assamese-first: every reply is naturally in অসমীয়া (unless you ask otherwise), backed by a curated knowledge base of 25,000+ Assamese Wikipedia articles for accurate, non-hallucinated answers." },
   ];
   const rawFaqs = (cms?.faqs && cms.faqs.length > 0) ? cms.faqs : defaultFaqs;
@@ -1299,7 +1299,7 @@ function Footer() {
   const cols = [
     { t:"Product",  l:[["AI Tools", CHAT_URL + "tools"], ["Pricing", "#pricing"], ["What's New", "#"], ["Roadmap", "#"]] },
     { t:"Solutions",l:[["For Students", "#usecases"], ["For Businesses", "#usecases"], ["For Educators", "#usecases"], ["For Developers", "#usecases"]] },
-    { t:"Resources",l:[["Blog", "/blog/"], ["Help Center", "https://user.aiaxom.co.in/support/"], ["Community", "#"], ["API Docs", "#"]] },
+    { t:"Resources",l:[["Blog", "/blog/"], ["Help Center", "https://user.axomai.co.in/support/"], ["Community", "#"], ["API Docs", "#"]] },
     { t:"Company",  l:[["About", "/about/"], ["Careers", "#"], ["Contact", "mailto:samarjitkashyp@gmail.com"], ["Press", "#"]] },
   ];
 

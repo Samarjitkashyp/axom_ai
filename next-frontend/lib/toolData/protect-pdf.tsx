@@ -10,7 +10,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Protect PDF with Password Online Free — Encrypt PDF | Axom AI',
   metaDescription:
     'Password-protect and encrypt PDF files online for free. Add open password and permission restrictions. AES-256 encryption. No watermark, no sign-up. Made in India.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/protect-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/protect-pdf',
   keywords: [
     'protect pdf', 'password protect pdf', 'encrypt pdf', 'lock pdf', 'pdf password protection',
     'protect pdf online', 'protect pdf free', 'encrypt pdf online', 'lock pdf with password',

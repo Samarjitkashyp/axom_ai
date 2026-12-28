@@ -76,7 +76,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     # WhiteNoise serves static files directly from the app (no nginx needed).
     'whitenoise.middleware.WhiteNoiseMiddleware',
-    # Route admin.aiaxom.co.in and user.aiaxom.co.in to their sub-apps.
+    # Route admin.axomai.co.in and user.axomai.co.in to their sub-apps.
     'axom_ai.subdomain_middleware.SubdomainMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -179,8 +179,8 @@ if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     USE_X_FORWARDED_HOST = True
 
-SESSION_COOKIE_DOMAIN = os.getenv('SESSION_COOKIE_DOMAIN', '.aiaxom.co.in' if not DEBUG else None)
-CSRF_COOKIE_DOMAIN = os.getenv('CSRF_COOKIE_DOMAIN', '.aiaxom.co.in' if not DEBUG else None)
+SESSION_COOKIE_DOMAIN = os.getenv('SESSION_COOKIE_DOMAIN', '.axomai.co.in' if not DEBUG else None)
+CSRF_COOKIE_DOMAIN = os.getenv('CSRF_COOKIE_DOMAIN', '.axomai.co.in' if not DEBUG else None)
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_SAMESITE = 'Lax'
@@ -213,9 +213,9 @@ CELERY_TASK_TIME_LIMIT = 600  # 10 min hard limit
 DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
 
-# --- Cross-Subdomain Auth & Session Cookies (*.aiaxom.co.in) ---
-SESSION_COOKIE_DOMAIN = '.aiaxom.co.in' if not DEBUG else None
-CSRF_COOKIE_DOMAIN = '.aiaxom.co.in' if not DEBUG else None
+# --- Cross-Subdomain Auth & Session Cookies (from env, default .axomai.co.in) ---
+SESSION_COOKIE_DOMAIN = os.getenv('SESSION_COOKIE_DOMAIN', '.axomai.co.in' if not DEBUG else None)
+CSRF_COOKIE_DOMAIN = os.getenv('CSRF_COOKIE_DOMAIN', '.axomai.co.in' if not DEBUG else None)
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SECURE = not DEBUG
@@ -234,9 +234,9 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_SSL = EMAIL_PORT == 465
 EMAIL_USE_TLS = not EMAIL_USE_SSL
 EMAIL_TIMEOUT = 10
-DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'Axom AI <support@aiaxom.co.in>').strip()
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'Axom AI <support@axomai.co.in>').strip()
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
-CONTACT_TO_EMAIL = os.getenv('CONTACT_TO_EMAIL', 'support@aiaxom.co.in').strip()
+CONTACT_TO_EMAIL = os.getenv('CONTACT_TO_EMAIL', 'support@axomai.co.in').strip()
 
 # --- Cloudflare Turnstile (the human check on the contact form; both empty = off) ---
 TURNSTILE_SITE_KEY = os.getenv('TURNSTILE_SITE_KEY', '').strip()

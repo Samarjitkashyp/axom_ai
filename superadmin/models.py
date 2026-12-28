@@ -316,7 +316,7 @@ CONTACT_CATEGORIES = {
 
 
 class ContactMessage(models.Model):
-    """A message sent through the public contact form (aiaxom.co.in/contact)."""
+    """A message sent through the public contact form (axomai.co.in/contact)."""
     STATUS_CHOICES = [('new', 'New'), ('read', 'Read'), ('replied', 'Replied'), ('spam', 'Spam')]
     ticket = models.CharField(max_length=16, blank=True, default='', db_index=True)
     name = models.CharField(max_length=120)

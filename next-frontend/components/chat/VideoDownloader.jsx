@@ -16,7 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_BASE || 'https://aiaxom.co.in';
+const API = process.env.NEXT_PUBLIC_API_BASE || 'https://axomai.co.in';
 
 const SUPPORTED_SITES = [
   { name: 'Facebook', color: '#1877F2' },

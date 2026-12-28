@@ -2,13 +2,13 @@
 
 {% block title %}Word to PDF Tool Management — Axom AI CMS{% endblock %}
 {% block page_title %}Word to PDF Converter Editor{% endblock %}
-{% block page_subtitle %}Live configuration, limits, guide, FAQs, and SEO for aiaxom.co.in/tools/word-to-pdf{% endblock %}
+{% block page_subtitle %}Live configuration, limits, guide, FAQs, and SEO for axomai.co.in/tools/word-to-pdf{% endblock %}
 
 {% block extra_head %}
 <style>
   .focus-ring:focus {
-    border-color: #d946ef !important;
-    box-shadow: 0 0 15px rgba(217, 70, 239, 0.25) !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.20) !important;
   }
 </style>
 {% endblock %}
@@ -17,39 +17,39 @@
 <div class="max-w-6xl mx-auto space-y-8 pb-16">
 
   <!-- Top Action & Navigation Card -->
-  <div class="glass-card rounded-2xl border border-slate-800/90 p-5 sm:p-6 bg-slate-900/60 backdrop-blur-xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+  <div class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6 bg-slate-50 backdrop-blur-xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5">
     <div class="flex items-center gap-4">
-      <a href="/axomai-content/" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-slate-300 hover:text-white grid place-items-center transition shadow-sm shrink-0" title="Back to CMS Dashboard">
+      <a href="/axomai-content/" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 grid place-items-center transition shadow-sm shrink-0" title="Back to CMS Dashboard">
         <i class="fa-solid fa-arrow-left text-sm"></i>
       </a>
       <div>
         <div class="flex items-center gap-2.5 flex-wrap">
-          <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">Word to PDF Tool Management</h2>
-          <span class="text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-300 px-2.5 py-0.5 rounded-full border border-fuchsia-500/30 flex items-center gap-1.5">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Word to PDF Tool Management</h2>
+          <span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200 flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             Dynamic Live Tool
           </span>
         </div>
-        <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
           <span>Target Page:</span>
-          <a href="https://aiaxom.co.in/tools/word-to-pdf" target="_blank" rel="noopener noreferrer" class="text-fuchsia-400 hover:text-fuchsia-300 hover:underline flex items-center gap-1 font-mono text-[11px]">
-            <span>aiaxom.co.in/tools/word-to-pdf</span>
+          <a href="https://axomai.co.in/tools/word-to-pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-700 hover:underline flex items-center gap-1 font-mono text-[11px]">
+            <span>axomai.co.in/tools/word-to-pdf</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
           </a>
         </p>
       </div>
     </div>
 
-    <div class="flex items-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/80 shrink-0">
-      <a href="https://aiaxom.co.in/tools/word-to-pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800/70 hover:bg-slate-700 border border-slate-700/80 text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-2 transition shadow-sm">
-        <i class="fa-solid fa-eye text-fuchsia-400 text-xs"></i>
+    <div class="flex items-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200 shrink-0">
+      <a href="https://axomai.co.in/tools/word-to-pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 hover:text-slate-900 flex items-center gap-2 transition shadow-sm">
+        <i class="fa-solid fa-eye text-indigo-600 text-xs"></i>
         <span>Live Preview</span>
       </a>
 
-      <button id="saveTopBtn" onclick="saveWordToPdfConfig()" class="px-6 py-2.5 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-2.5 shadow-lg shadow-purple-600/30 transition hover:scale-[1.02] active:scale-[0.98]">
+      <button id="saveTopBtn" onclick="saveWordToPdfConfig()" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-indigo-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold rounded-xl text-xs flex items-center gap-2.5 shadow-lg shadow-indigo-500/25 transition hover:scale-[1.02] active:scale-[0.98]">
         <i class="fa-solid fa-floppy-disk text-xs"></i>
         <span>Save Changes</span>
-        <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[9px] bg-black/40 rounded border border-white/20 text-purple-200 font-mono">Ctrl+S</kbd>
+        <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[9px] bg-white/20 rounded border border-slate-300 text-indigo-700 font-mono">Ctrl+S</kbd>
       </button>
     </div>
   </div>
@@ -58,70 +58,70 @@
     {% csrf_token %}
 
     <!-- 1. HERO & LIMITS SECTION -->
-    <div id="sec-hero" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-hero" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 grid place-items-center text-purple-400">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 grid place-items-center text-indigo-600">
             <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">1. Hero Section & Conversion Limits</h2>
-            <p class="text-xs text-slate-400">Controls top badge, primary title parts, intro description, and conversion limits</p>
+            <h2 class="text-base font-bold text-slate-900">1. Hero Section & Conversion Limits</h2>
+            <p class="text-xs text-slate-500">Controls top badge, primary title parts, intro description, and conversion limits</p>
           </div>
         </div>
-        <span class="text-[11px] font-medium text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/20">Above-the-fold</span>
+        <span class="text-[11px] font-medium text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">Above-the-fold</span>
       </div>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Top Eyebrow Badge Text</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Top Eyebrow Badge Text</label>
           <input type="text" id="hero_badge_text" value="{{ config.hero_badge_text }}" placeholder="⚡ Free: 20 Files / Day • 👑 Pro: Batch Convert 20 Files at Once"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <!-- H1 Headline 3-Part Generator -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading Prefix</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Prefix</label>
             <input type="text" id="hero_heading_prefix" value="{{ config.hero_heading_prefix }}" placeholder="Free"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Highlighted Keyword (Gradient)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Highlighted Keyword (Gradient)</label>
             <input type="text" id="hero_heading_highlight" value="{{ config.hero_heading_highlight }}" placeholder="Word to PDF"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-purple-500/40 rounded-xl text-xs text-purple-300 font-semibold focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs text-indigo-700 font-semibold focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading Suffix</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Suffix</label>
             <input type="text" id="hero_heading_suffix" value="{{ config.hero_heading_suffix }}" placeholder="Converter Online"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Hero Intro Description</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hero Intro Description</label>
           <textarea id="hero_description" rows="3" placeholder="Description paragraph..."
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.hero_description }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.hero_description }}</textarea>
         </div>
 
         <!-- Conversion Limits -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800/60">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-200">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Free Daily Limit (Files/Day)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Free Daily Limit (Files/Day)</label>
             <input type="number" id="free_daily_limit" value="{{ config.free_daily_limit }}" min="1" max="500"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-emerald-400 font-bold focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-emerald-700 font-bold focus:outline-none focus-ring">
             <span class="text-[10px] text-slate-500 mt-1 block">Daily limit for non-premium users</span>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Pro Batch Limit (Files at Once)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pro Batch Limit (Files at Once)</label>
             <input type="number" id="pro_batch_limit" value="{{ config.pro_batch_limit }}" min="1" max="100"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-fuchsia-400 font-bold focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-indigo-600 font-bold focus:outline-none focus-ring">
             <span class="text-[10px] text-slate-500 mt-1 block">Maximum batch files for Pro members</span>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Max Single File Size (MB)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Max Single File Size (MB)</label>
             <input type="number" id="max_file_size_mb" value="{{ config.max_file_size_mb }}" min="1" max="200"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-cyan-400 font-bold focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-cyan-700 font-bold focus:outline-none focus-ring">
             <span class="text-[10px] text-slate-500 mt-1 block">Maximum upload file size limit</span>
           </div>
         </div>
@@ -129,15 +129,15 @@
     </div>
 
     <!-- 2. HOW IT WORKS (3 STEPS) -->
-    <div id="sec-steps" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-steps" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 grid place-items-center text-indigo-400">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 grid place-items-center text-indigo-600">
             <i class="fa-solid fa-list-ol text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">2. How It Works (3-Step Guide)</h2>
-            <p class="text-xs text-slate-400">Feeds HowTo structured schema for Google search rich snippets and user guide</p>
+            <h2 class="text-base font-bold text-slate-900">2. How It Works (3-Step Guide)</h2>
+            <p class="text-xs text-slate-500">Feeds HowTo structured schema for Google search rich snippets and user guide</p>
           </div>
         </div>
       </div>
@@ -145,63 +145,63 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Heading</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Heading</label>
             <input type="text" id="how_it_works_title" value="{{ config.how_it_works_title }}" placeholder="How to Convert Word to PDF in 3 Easy Steps"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Subheading</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Subheading</label>
             <input type="text" id="how_it_works_subheading" value="{{ config.how_it_works_subheading }}" placeholder="No complex software installation required..."
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <!-- Step 1 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-            <div class="flex items-center gap-2 text-purple-400 font-bold text-xs">
-              <span class="w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 grid place-items-center">1</span>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center gap-2 text-indigo-600 font-bold text-xs">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 border border-indigo-200 grid place-items-center">1</span>
               <span>Step 1</span>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1">Title</label>
-              <input type="text" id="step_1_title" value="{{ config.step_1_title }}" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white focus:outline-none focus-ring">
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Title</label>
+              <input type="text" id="step_1_title" value="{{ config.step_1_title }}" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus-ring">
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1">Description</label>
-              <textarea id="step_1_desc" rows="3" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.step_1_desc }}</textarea>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Description</label>
+              <textarea id="step_1_desc" rows="3" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.step_1_desc }}</textarea>
             </div>
           </div>
 
           <!-- Step 2 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-            <div class="flex items-center gap-2 text-fuchsia-400 font-bold text-xs">
-              <span class="w-6 h-6 rounded-full bg-fuchsia-500/20 border border-fuchsia-500/30 grid place-items-center">2</span>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center gap-2 text-indigo-600 font-bold text-xs">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 border border-indigo-200 grid place-items-center">2</span>
               <span>Step 2</span>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1">Title</label>
-              <input type="text" id="step_2_title" value="{{ config.step_2_title }}" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white focus:outline-none focus-ring">
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Title</label>
+              <input type="text" id="step_2_title" value="{{ config.step_2_title }}" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus-ring">
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1">Description</label>
-              <textarea id="step_2_desc" rows="3" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.step_2_desc }}</textarea>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Description</label>
+              <textarea id="step_2_desc" rows="3" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.step_2_desc }}</textarea>
             </div>
           </div>
 
           <!-- Step 3 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-            <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
-              <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 grid place-items-center">3</span>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 border border-emerald-200 grid place-items-center">3</span>
               <span>Step 3</span>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1">Title</label>
-              <input type="text" id="step_3_title" value="{{ config.step_3_title }}" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white focus:outline-none focus-ring">
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Title</label>
+              <input type="text" id="step_3_title" value="{{ config.step_3_title }}" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus-ring">
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1">Description</label>
-              <textarea id="step_3_desc" rows="3" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.step_3_desc }}</textarea>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Description</label>
+              <textarea id="step_3_desc" rows="3" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.step_3_desc }}</textarea>
             </div>
           </div>
         </div>
@@ -209,15 +209,15 @@
     </div>
 
     <!-- 3. WHY AXOM AI (6 SUPERIOR BENEFITS) -->
-    <div id="sec-why" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-why" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 grid place-items-center text-emerald-400">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 grid place-items-center text-emerald-700">
             <i class="fa-solid fa-shield-halved text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">3. Why Axom AI (6 Feature & Superiority Cards)</h2>
-            <p class="text-xs text-slate-400">Highlights privacy, watermark-free guarantee, speed, and format versatility</p>
+            <h2 class="text-base font-bold text-slate-900">3. Why Axom AI (6 Feature & Superiority Cards)</h2>
+            <p class="text-xs text-slate-500">Highlights privacy, watermark-free guarantee, speed, and format versatility</p>
           </div>
         </div>
       </div>
@@ -225,71 +225,71 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title</label>
-            <input type="text" id="why_title" value="{{ config.why_title }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Title</label>
+            <input type="text" id="why_title" value="{{ config.why_title }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Subheading</label>
-            <input type="text" id="why_subheading" value="{{ config.why_subheading }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Subheading</label>
+            <input type="text" id="why_subheading" value="{{ config.why_subheading }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           <!-- Benefit 1 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400">Card 1 • Typography & Layout</span>
-            <input type="text" id="benefit_1_title" value="{{ config.benefit_1_title }}" placeholder="Title" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white font-semibold focus:outline-none focus-ring">
-            <textarea id="benefit_1_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_1_desc }}</textarea>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Card 1 • Typography & Layout</span>
+            <input type="text" id="benefit_1_title" value="{{ config.benefit_1_title }}" placeholder="Title" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 font-semibold focus:outline-none focus-ring">
+            <textarea id="benefit_1_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_1_desc }}</textarea>
           </div>
 
           <!-- Benefit 2 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Card 2 • Zero Watermarks</span>
-            <input type="text" id="benefit_2_title" value="{{ config.benefit_2_title }}" placeholder="Title" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white font-semibold focus:outline-none focus-ring">
-            <textarea id="benefit_2_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_2_desc }}</textarea>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Card 2 • Zero Watermarks</span>
+            <input type="text" id="benefit_2_title" value="{{ config.benefit_2_title }}" placeholder="Title" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 font-semibold focus:outline-none focus-ring">
+            <textarea id="benefit_2_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_2_desc }}</textarea>
           </div>
 
           <!-- Benefit 3 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400">Card 3 • Automatic Purging</span>
-            <input type="text" id="benefit_3_title" value="{{ config.benefit_3_title }}" placeholder="Title" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white font-semibold focus:outline-none focus-ring">
-            <textarea id="benefit_3_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_3_desc }}</textarea>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Card 3 • Automatic Purging</span>
+            <input type="text" id="benefit_3_title" value="{{ config.benefit_3_title }}" placeholder="Title" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 font-semibold focus:outline-none focus-ring">
+            <textarea id="benefit_3_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_3_desc }}</textarea>
           </div>
 
           <!-- Benefit 4 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">Card 4 • Device Support</span>
-            <input type="text" id="benefit_4_title" value="{{ config.benefit_4_title }}" placeholder="Title" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white font-semibold focus:outline-none focus-ring">
-            <textarea id="benefit_4_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_4_desc }}</textarea>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Card 4 • Device Support</span>
+            <input type="text" id="benefit_4_title" value="{{ config.benefit_4_title }}" placeholder="Title" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 font-semibold focus:outline-none focus-ring">
+            <textarea id="benefit_4_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_4_desc }}</textarea>
           </div>
 
           <!-- Benefit 5 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Card 5 • Speed & Efficiency</span>
-            <input type="text" id="benefit_5_title" value="{{ config.benefit_5_title }}" placeholder="Title" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white font-semibold focus:outline-none focus-ring">
-            <textarea id="benefit_5_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_5_desc }}</textarea>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Card 5 • Speed & Efficiency</span>
+            <input type="text" id="benefit_5_title" value="{{ config.benefit_5_title }}" placeholder="Title" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 font-semibold focus:outline-none focus-ring">
+            <textarea id="benefit_5_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_5_desc }}</textarea>
           </div>
 
           <!-- Benefit 6 -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Card 6 • Multi-Format</span>
-            <input type="text" id="benefit_6_title" value="{{ config.benefit_6_title }}" placeholder="Title" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white font-semibold focus:outline-none focus-ring">
-            <textarea id="benefit_6_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-300 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_6_desc }}</textarea>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-700">Card 6 • Multi-Format</span>
+            <input type="text" id="benefit_6_title" value="{{ config.benefit_6_title }}" placeholder="Title" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 font-semibold focus:outline-none focus-ring">
+            <textarea id="benefit_6_desc" rows="3" placeholder="Description" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus-ring leading-relaxed">{{ config.benefit_6_desc }}</textarea>
           </div>
         </div>
       </div>
     </div>
 
     <!-- 4. COMPARISON MATRIX -->
-    <div id="sec-comparison" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-comparison" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 grid place-items-center text-amber-700">
             <i class="fa-solid fa-table-columns text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">4. Comparison Matrix (GEO & Search LLM Visibility)</h2>
-            <p class="text-xs text-slate-400">Direct tabular comparison between Axom AI, free converters, and commercial competitors</p>
+            <h2 class="text-base font-bold text-slate-900">4. Comparison Matrix (GEO & Search LLM Visibility)</h2>
+            <p class="text-xs text-slate-500">Direct tabular comparison between Axom AI, free converters, and commercial competitors</p>
           </div>
         </div>
       </div>
@@ -297,83 +297,83 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Comparison Badge</label>
-            <input type="text" id="comparison_badge" value="{{ config.comparison_badge }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Comparison Badge</label>
+            <input type="text" id="comparison_badge" value="{{ config.comparison_badge }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title</label>
-            <input type="text" id="comparison_title" value="{{ config.comparison_title }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Title</label>
+            <input type="text" id="comparison_title" value="{{ config.comparison_title }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Subheading</label>
-            <input type="text" id="comparison_subheading" value="{{ config.comparison_subheading }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Subheading</label>
+            <input type="text" id="comparison_subheading" value="{{ config.comparison_subheading }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
             <span>Comparison Rows (Structured JSON)</span>
             <span class="text-[10px] text-slate-500">6 rows: Feature, Axom AI, Other Free, Paid Commercial</span>
           </label>
-          <textarea id="comparison_matrix_json" rows="8" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-mono text-amber-300 focus:outline-none focus-ring leading-relaxed">{{ config.comparison_matrix_json }}</textarea>
+          <textarea id="comparison_matrix_json" rows="8" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-mono text-amber-700 focus:outline-none focus-ring leading-relaxed">{{ config.comparison_matrix_json }}</textarea>
         </div>
       </div>
     </div>
 
     <!-- 5. TECHNICAL SPECIFICATIONS -->
-    <div id="sec-specs" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-specs" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 grid place-items-center text-cyan-400">
+          <div class="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-200 grid place-items-center text-cyan-700">
             <i class="fa-solid fa-microchip text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">5. Technical Specifications & Supported Standards</h2>
-            <p class="text-xs text-slate-400">Published standards cited by AI engines and technical users</p>
+            <h2 class="text-base font-bold text-slate-900">5. Technical Specifications & Supported Standards</h2>
+            <p class="text-xs text-slate-500">Published standards cited by AI engines and technical users</p>
           </div>
         </div>
       </div>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title</label>
-          <input type="text" id="tech_spec_title" value="{{ config.tech_spec_title }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Title</label>
+          <input type="text" id="tech_spec_title" value="{{ config.tech_spec_title }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Supported Inputs</label>
-            <input type="text" id="tech_spec_inputs" value="{{ config.tech_spec_inputs }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Supported Inputs</label>
+            <input type="text" id="tech_spec_inputs" value="{{ config.tech_spec_inputs }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Output Standard</label>
-            <input type="text" id="tech_spec_output" value="{{ config.tech_spec_output }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Output Standard</label>
+            <input type="text" id="tech_spec_output" value="{{ config.tech_spec_output }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Maximum File Size</label>
-            <input type="text" id="tech_spec_max_size" value="{{ config.tech_spec_max_size }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Maximum File Size</label>
+            <input type="text" id="tech_spec_max_size" value="{{ config.tech_spec_max_size }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Security Protocol</label>
-            <input type="text" id="tech_spec_security" value="{{ config.tech_spec_security }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Security Protocol</label>
+            <input type="text" id="tech_spec_security" value="{{ config.tech_spec_security }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
       </div>
     </div>
 
     <!-- 6. FREQUENTLY ASKED QUESTIONS (FAQS MANAGER) -->
-    <div id="sec-faqs" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div id="sec-faqs" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 grid place-items-center text-fuchsia-400">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 grid place-items-center text-indigo-600">
             <i class="fa-solid fa-circle-question text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">6. Frequently Asked Questions (FAQs)</h2>
-            <p class="text-xs text-slate-400">Directly populates the accordion on the live tool and Google's FAQPage JSON-LD schema</p>
+            <h2 class="text-base font-bold text-slate-900">6. Frequently Asked Questions (FAQs)</h2>
+            <p class="text-xs text-slate-500">Directly populates the accordion on the live tool and Google's FAQPage JSON-LD schema</p>
           </div>
         </div>
-        <button type="button" onclick="openFaqModal()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 transition self-start sm:self-auto">
+        <button type="button" onclick="openFaqModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition self-start sm:self-auto">
           <i class="fa-solid fa-plus text-xs"></i>
           <span>Add New FAQ</span>
         </button>
@@ -381,38 +381,38 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">FAQ Section Title</label>
-          <input type="text" id="faq_section_title" value="{{ config.faq_section_title }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">FAQ Section Title</label>
+          <input type="text" id="faq_section_title" value="{{ config.faq_section_title }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">FAQ Section Subheading</label>
-          <input type="text" id="faq_section_subheading" value="{{ config.faq_section_subheading }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">FAQ Section Subheading</label>
+          <input type="text" id="faq_section_subheading" value="{{ config.faq_section_subheading }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
       </div>
 
       <!-- FAQs Table / List -->
       <div class="space-y-3 pt-2" id="faqsListContainer">
         {% for faq in faqs %}
-        <div id="faq-row-{{ faq.id }}" class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 flex flex-col sm:flex-row sm:items-start justify-between gap-4 transition">
+        <div id="faq-row-{{ faq.id }}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 flex flex-col sm:flex-row sm:items-start justify-between gap-4 transition">
           <div class="space-y-1.5 flex-1 min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-bold grid place-items-center shrink-0">#{{ faq.order }}</span>
-              <h4 class="text-xs font-bold text-white truncate">{{ faq.question }}</h4>
+              <span class="w-5 h-5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold grid place-items-center shrink-0">#{{ faq.order }}</span>
+              <h4 class="text-xs font-bold text-slate-900 truncate">{{ faq.question }}</h4>
               {% if faq.is_active %}
-              <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30">Active</span>
+              <span class="text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Active</span>
               {% else %}
-              <span class="text-[9px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700">Inactive</span>
+              <span class="text-[9px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full border border-slate-300">Inactive</span>
               {% endif %}
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2 pl-7">{{ faq.answer }}</p>
+            <p class="text-xs text-slate-500 leading-relaxed line-clamp-2 pl-7">{{ faq.answer }}</p>
           </div>
 
           <div class="flex items-center gap-2 shrink-0 self-end sm:self-center pl-7 sm:pl-0">
-            <button type="button" onclick="editFaq({{ faq.id }}, '{{ faq.question|escapejs }}', '{{ faq.answer|escapejs }}', {{ faq.order }}, {{ faq.is_active|yesno:'true,false' }})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs flex items-center gap-1 transition">
+            <button type="button" onclick="editFaq({{ faq.id }}, '{{ faq.question|escapejs }}', '{{ faq.answer|escapejs }}', {{ faq.order }}, {{ faq.is_active|yesno:'true,false' }})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 text-xs flex items-center gap-1 transition">
               <i class="fa-solid fa-pen-to-square text-[11px]"></i>
               <span>Edit</span>
             </button>
-            <button type="button" onclick="deleteFaq({{ faq.id }})" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 hover:text-rose-300 grid place-items-center transition">
+            <button type="button" onclick="deleteFaq({{ faq.id }})" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 hover:text-rose-800 grid place-items-center transition">
               <i class="fa-solid fa-trash text-xs"></i>
             </button>
           </div>
@@ -426,15 +426,15 @@
     </div>
 
     <!-- 7. BOTTOM CALL TO ACTION -->
-    <div id="sec-cta" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-cta" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 grid place-items-center text-fuchsia-400">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 grid place-items-center text-indigo-600">
             <i class="fa-solid fa-bullhorn text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">7. Bottom Call-to-Action Banner</h2>
-            <p class="text-xs text-slate-400">Conversion booster card positioned at the very bottom of the page</p>
+            <h2 class="text-base font-bold text-slate-900">7. Bottom Call-to-Action Banner</h2>
+            <p class="text-xs text-slate-500">Conversion booster card positioned at the very bottom of the page</p>
           </div>
         </div>
       </div>
@@ -442,41 +442,41 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">CTA Headline</label>
-            <input type="text" id="cta_title" value="{{ config.cta_title }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">CTA Headline</label>
+            <input type="text" id="cta_title" value="{{ config.cta_title }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">CTA Description</label>
-            <input type="text" id="cta_desc" value="{{ config.cta_desc }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">CTA Description</label>
+            <input type="text" id="cta_desc" value="{{ config.cta_desc }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <span class="text-[10px] font-bold text-fuchsia-400 uppercase tracking-wider">Primary Button (Gradient)</span>
-            <input type="text" id="cta_btn_primary_text" value="{{ config.cta_btn_primary_text }}" placeholder="Button Text" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white focus:outline-none focus-ring">
-            <input type="text" id="cta_btn_primary_url" value="{{ config.cta_btn_primary_url }}" placeholder="URL (e.g. #converter)" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-400 focus:outline-none focus-ring">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">Primary Button (Gradient)</span>
+            <input type="text" id="cta_btn_primary_text" value="{{ config.cta_btn_primary_text }}" placeholder="Button Text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus-ring">
+            <input type="text" id="cta_btn_primary_url" value="{{ config.cta_btn_primary_url }}" placeholder="URL (e.g. #converter)" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-500 focus:outline-none focus-ring">
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Secondary Button (Ghost)</span>
-            <input type="text" id="cta_btn_secondary_text" value="{{ config.cta_btn_secondary_text }}" placeholder="Button Text" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-white focus:outline-none focus-ring">
-            <input type="text" id="cta_btn_secondary_url" value="{{ config.cta_btn_secondary_url }}" placeholder="URL" class="w-full px-3 py-2 bg-slate-900 border border-slate-700/70 rounded-lg text-xs text-slate-400 focus:outline-none focus-ring">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Secondary Button (Ghost)</span>
+            <input type="text" id="cta_btn_secondary_text" value="{{ config.cta_btn_secondary_text }}" placeholder="Button Text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus-ring">
+            <input type="text" id="cta_btn_secondary_url" value="{{ config.cta_btn_secondary_url }}" placeholder="URL" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-500 focus:outline-none focus-ring">
           </div>
         </div>
       </div>
     </div>
 
     <!-- 8. SEO & SOCIAL METADATA -->
-    <div id="sec-seo" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-seo" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 grid place-items-center text-blue-400">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 grid place-items-center text-blue-700">
             <i class="fa-solid fa-magnifying-glass-chart text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">8. SEO & Social Sharing Metadata</h2>
-            <p class="text-xs text-slate-400">Title, description, keywords, OpenGraph card, and canonical URL</p>
+            <h2 class="text-base font-bold text-slate-900">8. SEO & Social Sharing Metadata</h2>
+            <p class="text-xs text-slate-500">Title, description, keywords, OpenGraph card, and canonical URL</p>
           </div>
         </div>
       </div>
@@ -484,45 +484,45 @@
       <div class="space-y-5">
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-semibold text-slate-300">Meta Title (Browser Tab & Google SERP)</label>
+            <label class="block text-xs font-semibold text-slate-700">Meta Title (Browser Tab & Google SERP)</label>
             <span id="meta_title_count" class="text-[10px] text-slate-500">0 / 65</span>
           </div>
-          <input type="text" id="meta_title" value="{{ config.meta_title }}" oninput="updateCharCount('meta_title', 'meta_title_count', 65); syncSocialPreview();" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <input type="text" id="meta_title" value="{{ config.meta_title }}" oninput="updateCharCount('meta_title', 'meta_title_count', 65); syncSocialPreview();" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-semibold text-slate-300">Meta Description</label>
+            <label class="block text-xs font-semibold text-slate-700">Meta Description</label>
             <span id="meta_desc_count" class="text-[10px] text-slate-500">0 / 160</span>
           </div>
-          <textarea id="meta_description" rows="3" oninput="updateCharCount('meta_description', 'meta_desc_count', 160); syncSocialPreview();" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.meta_description }}</textarea>
+          <textarea id="meta_description" rows="3" oninput="updateCharCount('meta_description', 'meta_desc_count', 160); syncSocialPreview();" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.meta_description }}</textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Meta Keywords (Comma separated)</label>
-          <textarea id="meta_keywords" rows="2" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.meta_keywords }}</textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Meta Keywords (Comma separated)</label>
+          <textarea id="meta_keywords" rows="2" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.meta_keywords }}</textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Canonical URL</label>
-          <input type="text" id="canonical_url" value="{{ config.canonical_url }}" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Canonical URL</label>
+          <input type="text" id="canonical_url" value="{{ config.canonical_url }}" class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <!-- OPENGRAPH / TWITTER SOCIAL CARD IMAGE (AUTO-CONVERT 1200x630) -->
-        <div class="pt-5 border-t border-slate-800/90 space-y-4">
+        <div class="pt-5 border-t border-slate-200 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-fuchsia-500/10 border border-fuchsia-500/20 grid place-items-center text-fuchsia-400">
+              <div class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200 grid place-items-center text-indigo-600">
                 <i class="fa-solid fa-share-nodes text-xs"></i>
               </div>
-              <h3 class="text-xs font-bold text-white uppercase tracking-wider">Social Share & OpenGraph Image (1200 × 630 px)</h3>
+              <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Social Share & OpenGraph Image (1200 × 630 px)</h3>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+              <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
                 <i class="fa-solid fa-wand-magic-sparkles text-[9px]"></i>
                 Auto-Converts to 1200×630
               </span>
-              <span class="text-[10px] font-semibold bg-purple-500/15 text-purple-300 px-2.5 py-0.5 rounded-full border border-purple-500/30 font-mono">
+              <span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200 font-mono">
                 1.91:1 SEO Standard
               </span>
             </div>
@@ -533,64 +533,64 @@
             <div class="lg:col-span-6 space-y-4">
               <!-- Drag & Drop Upload Zone -->
               <div id="og_dropzone" onclick="document.getElementById('og_image_file_input').click()"
-                ondragover="event.preventDefault(); this.classList.add('border-fuchsia-500', 'bg-fuchsia-950/20')"
-                ondragleave="this.classList.remove('border-fuchsia-500', 'bg-fuchsia-950/20')"
-                ondrop="event.preventDefault(); this.classList.remove('border-fuchsia-500', 'bg-fuchsia-950/20'); handleOgDrop(event);"
-                class="relative cursor-pointer rounded-2xl border-2 border-dashed border-slate-700 hover:border-fuchsia-500/80 bg-slate-900/80 hover:bg-slate-900 p-6 text-center transition group shadow-inner">
+                ondragover="event.preventDefault(); this.classList.add('border-indigo-500', 'bg-indigo-50')"
+                ondragleave="this.classList.remove('border-indigo-500', 'bg-indigo-50')"
+                ondrop="event.preventDefault(); this.classList.remove('border-indigo-500', 'bg-indigo-50'); handleOgDrop(event);"
+                class="relative cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-white hover:bg-slate-100 p-6 text-center transition group shadow-inner">
                 
                 <!-- Spinner Overlay -->
-                <div id="og_upload_spinner" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2.5 z-20">
-                  <div class="w-8 h-8 rounded-full border-2 border-fuchsia-500 border-t-transparent animate-spin"></div>
-                  <p class="text-xs font-semibold text-fuchsia-300 animate-pulse">Converting & Optimizing to 1200×630...</p>
-                  <p class="text-[10px] text-slate-400">Lanczos high-DPI filter & progressive compression</p>
+                <div id="og_upload_spinner" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2.5 z-20">
+                  <div class="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin"></div>
+                  <p class="text-xs font-semibold text-indigo-700 animate-pulse">Converting & Optimizing to 1200×630...</p>
+                  <p class="text-[10px] text-slate-500">Lanczos high-DPI filter & progressive compression</p>
                 </div>
 
                 <input type="file" id="og_image_file_input" accept="image/png,image/jpeg,image/webp,image/avif,image/jfif,image/gif,image/bmp" class="hidden" onchange="handleOgImageUpload(this)">
 
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-purple-600/20 border border-fuchsia-500/30 text-fuchsia-400 grid place-items-center text-lg mb-3 group-hover:scale-110 transition shadow-lg shadow-fuchsia-500/10">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-200 text-indigo-600 grid place-items-center text-lg mb-3 group-hover:scale-110 transition shadow-lg shadow-indigo-500/10">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
                 </div>
 
                 <div class="space-y-1">
-                  <p class="text-xs font-bold text-white group-hover:text-fuchsia-300 transition">Click to Upload Image or Drag & Drop</p>
-                  <p class="text-[11px] text-slate-400">Supports PNG, JPG, WebP, AVIF, GIF (Any size up to 25MB)</p>
+                  <p class="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition">Click to Upload Image or Drag & Drop</p>
+                  <p class="text-[11px] text-slate-500">Supports PNG, JPG, WebP, AVIF, GIF (Any size up to 25MB)</p>
                 </div>
 
-                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-center gap-4 text-[10px] text-slate-400">
-                  <span class="flex items-center gap-1 text-emerald-400">
+                <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-center gap-4 text-[10px] text-slate-500">
+                  <span class="flex items-center gap-1 text-emerald-700">
                     <i class="fa-solid fa-check text-[9px]"></i> Auto-Crops & Fits
                   </span>
-                  <span class="flex items-center gap-1 text-emerald-400">
+                  <span class="flex items-center gap-1 text-emerald-700">
                     <i class="fa-solid fa-check text-[9px]"></i> 100% SEO Valid
                   </span>
-                  <span class="flex items-center gap-1 text-emerald-400">
+                  <span class="flex items-center gap-1 text-emerald-700">
                     <i class="fa-solid fa-check text-[9px]"></i> No Distortion
                   </span>
                 </div>
               </div>
 
               <!-- Fit Mode Option -->
-              <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-sliders text-fuchsia-400 text-xs"></i>
+                  <label class="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-indigo-600 text-xs"></i>
                     <span>Conversion Fit Mode:</span>
                   </label>
                   <span class="text-[10px] text-slate-500">Output: Exact 1200×630</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 cursor-pointer text-xs text-slate-200">
-                    <input type="radio" name="og_fit_mode" value="cover" checked class="accent-fuchsia-500">
+                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-200 cursor-pointer text-xs text-slate-800">
+                    <input type="radio" name="og_fit_mode" value="cover" checked class="accent-indigo-600">
                     <span class="text-[11px]">
                       <strong>Fill & Crop</strong>
-                      <span class="block text-[9px] text-slate-400">Crops cleanly to 1200×630</span>
+                      <span class="block text-[9px] text-slate-500">Crops cleanly to 1200×630</span>
                     </span>
                   </label>
-                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 cursor-pointer text-xs text-slate-200">
-                    <input type="radio" name="og_fit_mode" value="contain" class="accent-fuchsia-500">
+                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-200 cursor-pointer text-xs text-slate-800">
+                    <input type="radio" name="og_fit_mode" value="contain" class="accent-indigo-600">
                     <span class="text-[11px]">
                       <strong>Smart Contain</strong>
-                      <span class="block text-[9px] text-slate-400">Blurred backdrop (logos)</span>
+                      <span class="block text-[9px] text-slate-500">Blurred backdrop (logos)</span>
                     </span>
                   </label>
                 </div>
@@ -598,18 +598,18 @@
 
               <!-- Image URL Input (Direct / Fallback) -->
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
                   <span>Image URL (Generated or External CDN)</span>
                   <span class="text-[10px] text-slate-500 font-mono">Live in DB</span>
                 </label>
                 <div class="flex items-center gap-2">
                   <input type="text" id="og_image_url" value="{{ config.og_image_url }}" oninput="syncSocialPreview()"
-                    placeholder="https://aiaxom.co.in/media/cms/og_images/..."
-                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white font-mono focus:outline-none focus-ring">
-                  <button type="button" onclick="copyOgImageUrl()" title="Copy Image URL" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition shrink-0">
+                    placeholder="https://axomai.co.in/media/cms/og_images/..."
+                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-mono focus:outline-none focus-ring">
+                  <button type="button" onclick="copyOgImageUrl()" title="Copy Image URL" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 text-xs transition shrink-0">
                     <i class="fa-regular fa-copy"></i>
                   </button>
-                  <a id="og_view_link" href="{{ config.og_image_url|default:'#' }}" target="_blank" rel="noopener noreferrer" title="View Full Size Image" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition shrink-0">
+                  <a id="og_view_link" href="{{ config.og_image_url|default:'#' }}" target="_blank" rel="noopener noreferrer" title="View Full Size Image" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 text-xs transition shrink-0">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   </a>
                 </div>
@@ -618,44 +618,44 @@
 
             <!-- Live Social Share Card Mockup (Right 6 cols) -->
             <div class="lg:col-span-6 space-y-3">
-              <div class="flex items-center justify-between text-xs text-slate-400">
-                <span class="font-semibold text-slate-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-eye text-fuchsia-400"></i>
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span class="font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-eye text-indigo-600"></i>
                   <span>Live Card Preview (WhatsApp / Google / X)</span>
                 </span>
-                <span id="og_size_badge" class="text-[10px] font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                <span id="og_size_badge" class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
                   1200 × 630 px
                 </span>
               </div>
 
               <!-- Social Card Container -->
-              <div class="rounded-2xl border border-slate-700/90 bg-slate-950 overflow-hidden shadow-2xl">
+              <div class="rounded-2xl border border-slate-300 bg-slate-50 overflow-hidden shadow-2xl">
                 <!-- Image Box with Aspect Ratio 1200 / 630 (1.905) -->
-                <div class="relative w-full aspect-[1200/630] bg-slate-900 overflow-hidden group">
+                <div class="relative w-full aspect-[1200/630] bg-white overflow-hidden group">
                   <img id="og_image_preview_img"
-                    src="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}"
+                    src="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}"
                     alt="OpenGraph Social Preview"
-                    onerror="this.src='https://aiaxom.co.in/static/dist/hero/assam.avif'"
+                    onerror="this.src='https://axomai.co.in/static/dist/hero/assam.avif'"
                     class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
                   
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent opacity-60"></div>
                   
                   <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-                    <span class="text-[9px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-500/30">
+                    <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-900/75 backdrop-blur-md text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-200">
                       SEO Ready
                     </span>
-                    <span class="text-[9px] font-bold font-mono bg-black/70 backdrop-blur-md text-white px-2 py-0.5 rounded-md border border-white/20">
+                    <span class="text-[9px] font-bold font-mono bg-slate-900/75 backdrop-blur-md text-white px-2 py-0.5 rounded-md border border-slate-300">
                       1200×630
                     </span>
                   </div>
 
                   <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                    <span class="text-[10px] font-bold text-white/90 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded flex items-center gap-1">
-                      <i class="fa-solid fa-bolt text-fuchsia-400 text-[9px]"></i>
+                    <span class="text-[10px] font-bold text-white bg-slate-900/75 backdrop-blur-sm px-2 py-0.5 rounded flex items-center gap-1">
+                      <i class="fa-solid fa-bolt text-indigo-600 text-[9px]"></i>
                       <span>Axom AI SEO Card</span>
                     </span>
                     <button type="button" onclick="document.getElementById('og_image_file_input').click()"
-                      class="text-[10px] font-semibold text-white bg-fuchsia-600/90 hover:bg-fuchsia-500 px-2.5 py-1 rounded-lg backdrop-blur-sm transition flex items-center gap-1 shadow">
+                      class="text-[10px] font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-2.5 py-1 rounded-lg backdrop-blur-sm transition flex items-center gap-1 shadow">
                       <i class="fa-solid fa-camera text-[9px]"></i>
                       <span>Replace</span>
                     </button>
@@ -663,29 +663,29 @@
                 </div>
 
                 <!-- Simulated Link Preview Body -->
-                <div class="p-4 space-y-1.5 bg-slate-900/90 border-t border-slate-800">
-                  <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase flex items-center gap-1.5">
-                    <i class="fa-solid fa-globe text-[10px] text-fuchsia-400"></i>
-                    <span>aiaxom.co.in</span>
+                <div class="p-4 space-y-1.5 bg-white border-t border-slate-200">
+                  <div class="text-[10px] font-bold tracking-wider text-slate-500 uppercase flex items-center gap-1.5">
+                    <i class="fa-solid fa-globe text-[10px] text-indigo-600"></i>
+                    <span>axomai.co.in</span>
                     <span>•</span>
                     <span>tools/word-to-pdf</span>
                   </div>
-                  <h4 id="og_preview_title" class="text-xs sm:text-sm font-bold text-white line-clamp-1">
+                  <h4 id="og_preview_title" class="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1">
                     {{ config.meta_title|default:"Word to PDF Converter Online Free" }}
                   </h4>
-                  <p id="og_preview_desc" class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                  <p id="og_preview_desc" class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
                     {{ config.meta_description|default:"Convert documents online in seconds with 100% formatting preserved." }}
                   </p>
                 </div>
               </div>
 
               <!-- Quick action links -->
-              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                <button type="button" onclick="resetOgImageToDefault()" class="hover:text-amber-400 transition flex items-center gap-1">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                <button type="button" onclick="resetOgImageToDefault()" class="hover:text-amber-700 transition flex items-center gap-1">
                   <i class="fa-solid fa-rotate-left text-[10px]"></i>
                   <span>Reset to Default Image</span>
                 </button>
-                <button type="button" onclick="document.getElementById('og_image_file_input').click()" class="text-fuchsia-400 hover:text-fuchsia-300 font-semibold transition flex items-center gap-1">
+                <button type="button" onclick="document.getElementById('og_image_file_input').click()" class="text-indigo-600 hover:text-indigo-700 font-semibold transition flex items-center gap-1">
                   <i class="fa-solid fa-arrow-up-from-bracket text-[10px]"></i>
                   <span>Upload New Photo</span>
                 </button>
@@ -697,12 +697,12 @@
     </div>
 
     <!-- Bottom Save Floating Bar -->
-    <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl">
-      <div class="flex items-center gap-2 text-xs text-slate-400">
-        <i class="fa-solid fa-clock-rotate-left text-fuchsia-400"></i>
+    <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 shadow-2xl">
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>
         <span>Last updated: {{ config.updated_at|date:"M d, Y H:i"|default:"Never" }}</span>
       </div>
-      <button type="button" onclick="saveWordToPdfConfig()" class="px-6 py-2.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-fuchsia-600/30 hover:scale-[1.02] transition">
+      <button type="button" onclick="saveWordToPdfConfig()" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-indigo-500/25 hover:scale-[1.02] transition">
         <i class="fa-solid fa-floppy-disk text-sm"></i>
         <span>Save All Changes</span>
       </button>
@@ -712,11 +712,11 @@
 </div>
 
 <!-- FAQ Modal (Add / Edit) -->
-<div id="faqModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-  <div class="glass-card w-full max-w-xl rounded-2xl border border-slate-800 p-6 space-y-4 shadow-2xl">
-    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-      <h3 id="faqModalTitle" class="text-sm font-bold text-white">Add New FAQ</h3>
-      <button onclick="closeFaqModal()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white grid place-items-center transition">
+<div id="faqModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="glass-card w-full max-w-xl rounded-2xl border border-slate-200 p-6 space-y-4 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+      <h3 id="faqModalTitle" class="text-sm font-bold text-slate-900">Add New FAQ</h3>
+      <button onclick="closeFaqModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 grid place-items-center transition">
         <i class="fa-solid fa-xmark text-xs"></i>
       </button>
     </div>
@@ -726,35 +726,35 @@
       <input type="hidden" id="modal_faq_id" value="">
       
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Question</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Question</label>
         <input type="text" id="modal_faq_question" required placeholder="e.g., How do I convert Word to PDF?"
-          class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Answer</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Answer</label>
         <textarea id="modal_faq_answer" rows="4" required placeholder="Provide clear, direct answer..."
-          class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed"></textarea>
+          class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed"></textarea>
       </div>
 
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Display Order</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Display Order</label>
           <input type="number" id="modal_faq_order" value="1" min="0"
-            class="w-full px-4 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Status</label>
-          <select id="modal_faq_active" class="w-full px-4 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status</label>
+          <select id="modal_faq_active" class="w-full px-4 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
             <option value="true">Active (Visible)</option>
             <option value="false">Inactive (Hidden)</option>
           </select>
         </div>
       </div>
 
-      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
-        <button type="button" onclick="closeFaqModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-md shadow-purple-600/30">Save FAQ</button>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+        <button type="button" onclick="closeFaqModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700">Cancel</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-md shadow-indigo-500/25">Save FAQ</button>
       </div>
     </form>
   </div>
@@ -1089,7 +1089,7 @@ function copyOgImageUrl() {
 }
 
 function resetOgImageToDefault() {
-  const defUrl = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const defUrl = 'https://axomai.co.in/static/dist/hero/assam.avif';
   const ogInput = document.getElementById('og_image_url');
   if (ogInput) {
     ogInput.value = defUrl;

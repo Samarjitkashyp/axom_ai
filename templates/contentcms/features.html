@@ -2,54 +2,54 @@
 
 {% block title %}2. Explore Section (AI Tools) — Axom AI CMS{% endblock %}
 {% block page_title %}2. Explore Section (AI Toolkit Grid){% endblock %}
-{% block page_subtitle %}Controls Landing Page Section: "Explore — A Complete AI Toolkit for Modern Needs" & 6 Feature Capability Cards (aiaxom.co.in/#tools){% endblock %}
+{% block page_subtitle %}Controls Landing Page Section: "Explore — A Complete AI Toolkit for Modern Needs" & 6 Feature Capability Cards (axomai.co.in/#tools){% endblock %}
 
 {% block content %}
 <div class="space-y-10 max-w-6xl">
 
   <!-- Section 0: Explore Header & Visibility Settings -->
-  <div class="glass-card rounded-2xl border border-slate-800/80 p-6 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-purple-400"></i>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-indigo-600"></i>
           Explore Section Title & Settings
         </h2>
-        <p class="text-xs text-slate-400">Configure main headline, badge, and visibility of the Explore section on the landing page</p>
+        <p class="text-xs text-slate-500">Configure main headline, badge, and visibility of the Explore section on the landing page</p>
       </div>
       <label class="relative inline-flex items-center cursor-pointer">
         <input type="checkbox" id="exp_active" class="sr-only peer" {% if hero.explore_section_active %}checked{% endif %}>
-        <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
-        <span class="ml-3 text-xs font-semibold text-slate-300">Visible on Landing Page</span>
+        <div class="w-11 h-6 bg-slate-100 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+        <span class="ml-3 text-xs font-semibold text-slate-700">Visible on Landing Page</span>
       </label>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Pill Badge</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Pill Badge</label>
         <input type="text" id="exp_badge" value="{{ hero.explore_badge|default:'Explore' }}" placeholder="Explore"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-purple-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading (Prefix)</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading (Prefix)</label>
         <input type="text" id="exp_prefix" value="{{ hero.explore_title_prefix|default:'A Complete AI Toolkit' }}" placeholder="A Complete AI Toolkit"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-purple-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading (Gradient Highlight)</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading (Gradient Highlight)</label>
         <input type="text" id="exp_highlight" value="{{ hero.explore_title_highlight|default:'for Modern Needs' }}" placeholder="for Modern Needs"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-purple-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
       </div>
     </div>
 
     <div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1.5">Subheading Description</label>
+      <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subheading Description</label>
       <textarea id="exp_subheading" rows="2" placeholder="Everything you need to be more productive, creative and informed — in one powerful platform."
-        class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-purple-500">{{ hero.explore_subheading|default:'Everything you need to be more productive, creative and informed — in one powerful platform.' }}</textarea>
+        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">{{ hero.explore_subheading|default:'Everything you need to be more productive, creative and informed — in one powerful platform.' }}</textarea>
     </div>
 
-    <div class="flex flex-col sm:flex-row justify-end pt-3 border-t border-slate-800">
-      <button onclick="saveExploreHeader()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl text-xs transition shadow-lg shadow-purple-600/20 flex items-center justify-center gap-2">
+    <div class="flex flex-col sm:flex-row justify-end pt-3 border-t border-slate-200">
+      <button onclick="saveExploreHeader()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl text-xs transition shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2">
         <i class="fa-solid fa-check"></i> Save Explore Header
       </button>
     </div>
@@ -59,46 +59,46 @@
   <div class="space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-cubes text-fuchsia-400"></i>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-cubes text-fuchsia-700"></i>
           Explore Feature Cards
         </h2>
-        <p class="text-xs text-slate-400">Interactive 3-column toolkit cards shown on the landing page</p>
+        <p class="text-xs text-slate-500">Interactive 3-column toolkit cards shown on the landing page</p>
       </div>
-      <button onclick="openFeatureModal()" class="w-full sm:w-auto px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-md shadow-purple-600/20">
+      <button onclick="openFeatureModal()" class="w-full sm:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-md shadow-indigo-600/20">
         <i class="fa-solid fa-plus"></i> Add New Feature Card
       </button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {% for f in features %}
-      <div class="glass-card rounded-2xl border border-slate-800/80 p-5 flex flex-col justify-between glass-card-hover transition relative">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-500/5 transition-all relative">
         <div>
           <div class="flex items-start justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr {{ f.gradient_color|default:'from-purple-500 to-indigo-500' }} flex items-center justify-center text-white text-lg shadow-lg">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr {{ f.gradient_color|default:'from-indigo-500/20 to-purple-500/10' }} border {% if 'blue' in f.gradient_color %}border-blue-200 text-blue-600{% elif 'amber' in f.gradient_color %}border-amber-200 text-amber-600{% elif 'emerald' in f.gradient_color %}border-emerald-200 text-emerald-600{% elif 'teal' in f.gradient_color %}border-teal-200 text-teal-600{% elif 'fuchsia' in f.gradient_color or 'pink' in f.gradient_color %}border-fuchsia-200 text-fuchsia-600{% else %}border-indigo-200 text-indigo-600{% endif %} flex items-center justify-center text-lg shadow-sm">
               <i class="{{ f.icon_class|default:'fa-solid fa-wand-magic-sparkles' }}"></i>
             </div>
             <div class="flex items-center gap-1.5">
               {% if f.badge %}
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
                 {{ f.badge }}
               </span>
               {% endif %}
               {% if f.is_active %}
               <span class="w-2 h-2 rounded-full bg-emerald-400" title="Active"></span>
               {% else %}
-              <span class="w-2 h-2 rounded-full bg-slate-600" title="Disabled"></span>
+              <span class="w-2 h-2 rounded-full bg-slate-200" title="Disabled"></span>
               {% endif %}
             </div>
           </div>
-          <h3 class="text-base font-bold text-white">{{ f.title }}</h3>
+          <h3 class="text-base font-bold text-slate-900">{{ f.title }}</h3>
           {% if f.tagline %}
-          <div class="text-xs text-fuchsia-400 font-medium mt-0.5">{{ f.tagline }}</div>
+          <div class="text-xs text-fuchsia-700 font-medium mt-0.5">{{ f.tagline }}</div>
           {% endif %}
-          <p class="text-xs text-slate-400 mt-2.5 line-clamp-3 leading-relaxed">{{ f.description }}</p>
+          <p class="text-xs text-slate-500 mt-2.5 line-clamp-3 leading-relaxed">{{ f.description }}</p>
         </div>
 
-        <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+        <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
           <span class="text-slate-500 font-mono text-[11px]">Order: {{ f.order }}</span>
           <div class="flex items-center gap-2">
             <button type="button"
@@ -109,15 +109,15 @@
               data-badge="{{ f.badge|default:''|escape }}"
               data-icon="{{ f.icon_class|default:'fa-solid fa-wand-magic-sparkles'|escape }}"
               data-gradient="{{ f.gradient_color|default:'from-purple-500 to-indigo-500'|escape }}"
-              data-url="{{ f.action_url|default:'https://aiaxom.co.in/tools'|escape }}"
+              data-url="{{ f.action_url|default:'https://axomai.co.in/tools'|escape }}"
               data-order="{{ f.order }}"
               data-active="{{ f.is_active|yesno:'true,false' }}"
               onclick="onEditFeatureClick(this)"
-              class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs transition">
+              class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs transition">
               <i class="fa-solid fa-pen"></i> Edit
             </button>
             <button type="button" onclick="deleteFeature({{ f.id }})"
-              class="px-2.5 py-1 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/40 rounded-lg text-xs transition">
+              class="px-2.5 py-1 bg-rose-50 hover:bg-rose-900/60 text-rose-700 border border-rose-800/40 rounded-lg text-xs transition">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
@@ -134,105 +134,164 @@
 </div>
 
 <!-- Feature Edit Modal -->
-<div id="featureModal" onclick="onModalBackdropClick(event)" class="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm hidden p-3 md:p-6 flex items-center justify-center">
-  <div class="glass-card rounded-2xl border border-slate-700 w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
-    
+<div id="featureModal" onclick="onModalBackdropClick(event)" class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm hidden p-3 md:p-6 flex items-center justify-center">
+  <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
+
     <!-- Sticky Header -->
-    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4 shrink-0 bg-slate-950/80">
-      <h3 id="modalTitle" class="text-base font-bold text-white flex items-center gap-2">
-        <i class="fa-solid fa-cubes text-purple-400"></i>
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 shrink-0 bg-slate-50/70">
+      <h3 id="modalTitle" class="text-base font-bold text-slate-900 flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-sm">
+          <i class="fa-solid fa-cubes"></i>
+        </span>
         <span>Add Feature Card</span>
       </h3>
-      <button type="button" onclick="closeFeatureModal()" class="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition" title="Close (Esc)">
+      <button type="button" onclick="closeFeatureModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition" title="Close (Esc)">
         <i class="fa-solid fa-xmark text-sm"></i>
       </button>
     </div>
 
     <input type="hidden" id="modal_fid">
-    
+
     <!-- Scrollable Body -->
-    <div class="p-6 space-y-4 overflow-y-auto text-xs flex-1">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">Card Title <span class="text-rose-400">*</span></label>
-          <input type="text" id="modal_ftitle" placeholder="e.g. AI Chat or PDF Tools" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+    <div class="p-6 space-y-5 overflow-y-auto text-xs flex-1 bg-slate-50/40">
+
+      <!-- 1. Card Content -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-align-left text-indigo-600"></i>
+          <span>1. Card Content</span>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">Badge (Optional)</label>
-          <input type="text" id="modal_fbadge" placeholder="e.g. Core Engine, Fast" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
-        </div>
-      </div>
-
-      <div>
-        <label class="block font-semibold text-slate-300 mb-1">Tagline / Short Summary</label>
-        <input type="text" id="modal_ftagline" placeholder="e.g. ChatGPT-style Assamese chat" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
-      </div>
-
-      <div>
-        <label class="block font-semibold text-slate-300 mb-1">Description <span class="text-rose-400">*</span></label>
-        <textarea id="modal_fdesc" rows="3" placeholder="Explain what this tool/feature does..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"></textarea>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">Icon Class & Live Preview</label>
-          <div class="flex items-center gap-2">
-            <div id="iconPreviewBox" class="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/40 text-purple-300 flex items-center justify-center text-lg shadow-md shrink-0">
-              <i id="iconPreviewIcon" class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <input type="text" id="modal_ficon" value="fa-solid fa-wand-magic-sparkles" oninput="onIconInputChange(this.value)" placeholder="fa-solid fa-brain" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Card Title <span class="text-rose-600">*</span></label>
+            <input type="text" id="modal_ftitle" placeholder="e.g. Axom FuelCheck™ Engine"
+              class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Badge (Optional)</label>
+            <input type="text" id="modal_fbadge" placeholder="e.g. Automotive AI"
+              class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500 transition">
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-slate-300 mb-1">Action URL</label>
-          <input type="text" id="modal_furl" value="https://aiaxom.co.in/tools" placeholder="https://aiaxom.co.in/tools" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+          <label class="block font-semibold text-slate-700 mb-1">Tagline / Short Summary</label>
+          <input type="text" id="modal_ftagline" placeholder="e.g. MoRTH & SIAM E20 Compatibility"
+            class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500 transition">
         </div>
-      </div>
-
-      <!-- Quick Icon Selector Chips -->
-      <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800/80">
-        <span class="block text-[11px] text-slate-300 mb-2 font-semibold flex items-center justify-between">
-          <span><i class="fa-solid fa-icons text-purple-400 mr-1"></i> Quick Icon Suggestions (Click to Select):</span>
-          <span class="text-[10px] text-purple-400 font-medium">Click to select</span>
-        </span>
-        <div id="iconChipsContainer" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
-          <button type="button" data-icon="fa-solid fa-brain" onclick="selectIcon('fa-solid fa-brain')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-brain text-purple-400"></i> Brain / AI</button>
-          <button type="button" data-icon="fa-solid fa-comments" onclick="selectIcon('fa-solid fa-comments')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-comments text-cyan-400"></i> Chat</button>
-          <button type="button" data-icon="fa-solid fa-pen-nib" onclick="selectIcon('fa-solid fa-pen-nib')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-pen-nib text-fuchsia-400"></i> Writer</button>
-          <button type="button" data-icon="fa-solid fa-palette" onclick="selectIcon('fa-solid fa-palette')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-palette text-pink-400"></i> Studio / Art</button>
-          <button type="button" data-icon="fa-solid fa-file-pdf" onclick="selectIcon('fa-solid fa-file-pdf')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-file-pdf text-rose-400"></i> PDF Tools</button>
-          <button type="button" data-icon="fa-solid fa-code" onclick="selectIcon('fa-solid fa-code')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-code text-indigo-400"></i> Code Assistant</button>
-          <button type="button" data-icon="fa-solid fa-globe" onclick="selectIcon('fa-solid fa-globe')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-globe text-emerald-400"></i> Web Search</button>
-          <button type="button" data-icon="fa-solid fa-chart-simple" onclick="selectIcon('fa-solid fa-chart-simple')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-chart-simple text-blue-400"></i> Data / Chart</button>
-          <button type="button" data-icon="fa-solid fa-language" onclick="selectIcon('fa-solid fa-language')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-language text-amber-400"></i> Translator</button>
-          <button type="button" data-icon="fa-solid fa-bolt" onclick="selectIcon('fa-solid fa-bolt')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-bolt text-yellow-400"></i> Fast / Streaming</button>
-          <button type="button" data-icon="fa-solid fa-database" onclick="selectIcon('fa-solid fa-database')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-database text-violet-400"></i> RAG / Database</button>
-          <button type="button" data-icon="fa-solid fa-shield-halved" onclick="selectIcon('fa-solid fa-shield-halved')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-teal-400"></i> Security</button>
-          <button type="button" data-icon="fa-solid fa-microphone" onclick="selectIcon('fa-solid fa-microphone')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-microphone text-orange-400"></i> Voice / Audio</button>
-          <button type="button" data-icon="fa-solid fa-wand-magic-sparkles" onclick="selectIcon('fa-solid fa-wand-magic-sparkles')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-fuchsia-400"></i> Magic Sparkles</button>
-          <button type="button" data-icon="fa-solid fa-graduation-cap" onclick="selectIcon('fa-solid fa-graduation-cap')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-sky-400"></i> Education / Students</button>
-          <button type="button" data-icon="fa-solid fa-briefcase" onclick="selectIcon('fa-solid fa-briefcase')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 hover:border-purple-500 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-amber-500"></i> Business</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 items-center">
         <div>
-          <label class="block font-semibold text-slate-300 mb-1">Display Order</label>
-          <input type="number" id="modal_forder" value="0" min="0" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none">
-        </div>
-        <div class="pt-4">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="modal_factive" checked class="rounded bg-slate-900 border-slate-700 text-purple-600 focus:ring-0">
-            <span class="text-slate-300 font-medium">Active (Visible)</span>
-          </label>
+          <label class="block font-semibold text-slate-700 mb-1">Description <span class="text-rose-600">*</span></label>
+          <textarea id="modal_fdesc" rows="3" placeholder="Explain what this tool or capability does..."
+            class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500 transition"></textarea>
         </div>
       </div>
+
+      <!-- 2. Icon & Color Theme -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-palette text-indigo-600"></i>
+          <span>2. Icon &amp; Color Theme</span>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1.5">Icon Class &amp; Live Preview</label>
+          <div class="flex items-center gap-2.5">
+            <div id="iconPreviewBox" class="w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-500/20 to-indigo-500/10 border border-indigo-200 text-indigo-600 flex items-center justify-center text-lg shadow-sm shrink-0">
+              <i id="iconPreviewIcon" class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <input type="text" id="modal_ficon" value="fa-solid fa-wand-magic-sparkles" oninput="onIconInputChange(this.value)" placeholder="fa-solid fa-brain"
+              class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[11px] text-slate-600 mb-2 font-semibold">Quick Icon Picker</span>
+          <div id="iconChipsContainer" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
+            <button type="button" data-icon="fa-solid fa-gas-pump" onclick="selectIcon('fa-solid fa-gas-pump')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-gas-pump text-blue-600"></i> Fuel</button>
+            <button type="button" data-icon="fa-solid fa-book-open" onclick="selectIcon('fa-solid fa-book-open')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-book-open text-amber-600"></i> Notes</button>
+            <button type="button" data-icon="fa-solid fa-robot" onclick="selectIcon('fa-solid fa-robot')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-robot text-emerald-600"></i> LLM Bot</button>
+            <button type="button" data-icon="fa-solid fa-file-lines" onclick="selectIcon('fa-solid fa-file-lines')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-file-lines text-teal-600"></i> Docs OCR</button>
+            <button type="button" data-icon="fa-solid fa-microphone" onclick="selectIcon('fa-solid fa-microphone')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-microphone text-purple-600"></i> Voice</button>
+            <button type="button" data-icon="fa-solid fa-image" onclick="selectIcon('fa-solid fa-image')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-image text-fuchsia-600"></i> Image</button>
+            <button type="button" data-icon="fa-solid fa-brain" onclick="selectIcon('fa-solid fa-brain')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-brain text-indigo-600"></i> Brain</button>
+            <button type="button" data-icon="fa-solid fa-comments" onclick="selectIcon('fa-solid fa-comments')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-comments text-sky-600"></i> Chat</button>
+            <button type="button" data-icon="fa-solid fa-file-pdf" onclick="selectIcon('fa-solid fa-file-pdf')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-file-pdf text-rose-600"></i> PDF</button>
+            <button type="button" data-icon="fa-solid fa-code" onclick="selectIcon('fa-solid fa-code')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-code text-slate-700"></i> Code</button>
+            <button type="button" data-icon="fa-solid fa-language" onclick="selectIcon('fa-solid fa-language')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-language text-amber-600"></i> Translate</button>
+            <button type="button" data-icon="fa-solid fa-wand-magic-sparkles" onclick="selectIcon('fa-solid fa-wand-magic-sparkles')" class="icon-chip px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i> Sparkles</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-700 mb-2">Accent Color Theme</label>
+          <input type="hidden" id="modal_fgradient" value="from-purple-500/20 to-indigo-500/10">
+          <div id="colorSwatchesContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button type="button" data-grad="from-blue-500/20 to-cyan-500/10" onclick="selectGradientColor('from-blue-500/20 to-cyan-500/10')"
+              class="grad-swatch px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 shrink-0"></span>
+              <span>Blue / Cyan</span>
+            </button>
+            <button type="button" data-grad="from-amber-500/20 to-orange-500/10" onclick="selectGradientColor('from-amber-500/20 to-orange-500/10')"
+              class="grad-swatch px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 shrink-0"></span>
+              <span>Amber / Orange</span>
+            </button>
+            <button type="button" data-grad="from-emerald-500/20 to-teal-500/10" onclick="selectGradientColor('from-emerald-500/20 to-teal-500/10')"
+              class="grad-swatch px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 shrink-0"></span>
+              <span>Emerald / Teal</span>
+            </button>
+            <button type="button" data-grad="from-teal-500/20 to-emerald-500/10" onclick="selectGradientColor('from-teal-500/20 to-emerald-500/10')"
+              class="grad-swatch px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-teal-400 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-teal-600 to-emerald-500 shrink-0"></span>
+              <span>Teal / Emerald</span>
+            </button>
+            <button type="button" data-grad="from-purple-500/20 to-indigo-500/10" onclick="selectGradientColor('from-purple-500/20 to-indigo-500/10')"
+              class="grad-swatch px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 shrink-0"></span>
+              <span>Purple / Indigo</span>
+            </button>
+            <button type="button" data-grad="from-fuchsia-500/20 to-pink-500/10" onclick="selectGradientColor('from-fuchsia-500/20 to-pink-500/10')"
+              class="grad-swatch px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-fuchsia-400 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-fuchsia-600 to-pink-500 shrink-0"></span>
+              <span>Fuchsia / Pink</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Link & Visibility -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-link text-indigo-600"></i>
+          <span>3. Link &amp; Visibility</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+          <div class="md:col-span-2">
+            <label class="block font-semibold text-slate-700 mb-1">Action URL</label>
+            <input type="text" id="modal_furl" value="https://axomai.co.in/tools" placeholder="/tools/fuel-checker"
+              class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Display Order</label>
+            <input type="number" id="modal_forder" value="0" min="0"
+              class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+        </div>
+        <label class="flex items-center justify-between pt-2 border-t border-slate-100 cursor-pointer">
+          <span class="text-xs font-semibold text-slate-700">Visible on Homepage</span>
+          <input type="checkbox" id="modal_factive" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+        </label>
+      </div>
+
     </div>
 
     <!-- Sticky Footer -->
-    <div class="flex justify-end gap-3 px-6 py-4 border-t border-slate-800 shrink-0 bg-slate-950/80">
-      <button type="button" onclick="closeFeatureModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition">Cancel</button>
-      <button type="button" onclick="submitFeature()" class="px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl text-xs shadow-md shadow-purple-600/20 transition flex items-center gap-1.5"><i class="fa-solid fa-check"></i> Save Card</button>
+    <div class="flex justify-end gap-2.5 px-6 py-4 border-t border-slate-200 shrink-0 bg-white">
+      <button type="button" onclick="closeFeatureModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition">Cancel</button>
+      <button type="button" onclick="submitFeature()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs shadow-sm transition inline-flex items-center gap-1.5">
+        <i class="fa-solid fa-check"></i>
+        <span>Save Feature Card</span>
+      </button>
     </div>
   </div>
 </div>
@@ -279,11 +338,11 @@ function syncIconSelection(iconClass) {
   // Update Active Chip Highlight
   document.querySelectorAll('#iconChipsContainer .icon-chip').forEach(chip => {
     if (chip.getAttribute('data-icon') === cleanIcon) {
-      chip.classList.add('bg-purple-600/30', 'border-purple-500', 'text-purple-200', 'ring-1', 'ring-purple-500');
-      chip.classList.remove('bg-slate-900', 'border-slate-700/80', 'text-slate-300');
+      chip.classList.add('bg-indigo-50', 'border-indigo-500', 'text-indigo-700', 'ring-1', 'ring-indigo-500');
+      chip.classList.remove('bg-white', 'border-slate-200', 'text-slate-700');
     } else {
-      chip.classList.remove('bg-purple-600/30', 'border-purple-500', 'text-purple-200', 'ring-1', 'ring-purple-500');
-      chip.classList.add('bg-slate-900', 'border-slate-700/80', 'text-slate-300');
+      chip.classList.remove('bg-indigo-50', 'border-indigo-500', 'text-indigo-700', 'ring-1', 'ring-indigo-500');
+      chip.classList.add('bg-white', 'border-slate-200', 'text-slate-700');
     }
   });
 }
@@ -297,18 +356,43 @@ function onIconInputChange(val) {
 }
 
 function openFeatureModal() {
-  document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-plus text-purple-400"></i> <span>Add Feature Card</span>';
+  selectGradientColor("from-purple-500/20 to-indigo-500/10");
+  document.getElementById('modalTitle').innerHTML = '<span class="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-sm"><i class="fa-solid fa-plus"></i></span><span>Add Feature Card</span>';
   document.getElementById('modal_fid').value = '';
   document.getElementById('modal_ftitle').value = '';
   document.getElementById('modal_ftagline').value = '';
   document.getElementById('modal_fdesc').value = '';
   document.getElementById('modal_fbadge').value = '';
   syncIconSelection('fa-solid fa-wand-magic-sparkles');
-  document.getElementById('modal_furl').value = 'https://aiaxom.co.in/tools';
+  document.getElementById('modal_furl').value = 'https://axomai.co.in/tools';
   document.getElementById('modal_forder').value = '0';
   document.getElementById('modal_factive').checked = true;
   document.body.style.overflow = 'hidden';
   document.getElementById('featureModal').classList.remove('hidden');
+}
+
+
+function selectGradientColor(grad) {
+  const val = grad || 'from-purple-500/20 to-indigo-500/10';
+  const input = document.getElementById('modal_fgradient');
+  if (input) input.value = val;
+  document.querySelectorAll('#colorSwatchesContainer .grad-swatch').forEach((btn) => {
+    const active = btn.getAttribute('data-grad') === val;
+    btn.classList.toggle('ring-2', active);
+    btn.classList.toggle('ring-indigo-500', active);
+    btn.classList.toggle('border-indigo-500', active);
+    btn.classList.toggle('bg-indigo-50/50', active);
+  });
+  const box = document.getElementById('iconPreviewBox');
+  if (box) {
+    const colorCls = val.includes('blue') ? 'border-blue-200 text-blue-600'
+      : val.includes('amber') ? 'border-amber-200 text-amber-600'
+      : val.includes('emerald') ? 'border-emerald-200 text-emerald-600'
+      : val.includes('teal') ? 'border-teal-200 text-teal-600'
+      : val.includes('fuchsia') || val.includes('pink') ? 'border-fuchsia-200 text-fuchsia-600'
+      : 'border-indigo-200 text-indigo-600';
+    box.className = `w-10 h-10 rounded-xl bg-gradient-to-tr ${val} border ${colorCls} flex items-center justify-center text-lg shadow-sm shrink-0`;
+  }
 }
 
 function onEditFeatureClick(btn) {
@@ -318,11 +402,12 @@ function onEditFeatureClick(btn) {
   const desc = btn.getAttribute('data-desc') || '';
   const badge = btn.getAttribute('data-badge') || '';
   const icon = btn.getAttribute('data-icon') || 'fa-solid fa-wand-magic-sparkles';
-  const url = btn.getAttribute('data-url') || 'https://aiaxom.co.in/tools';
+  const url = btn.getAttribute('data-url') || 'https://axomai.co.in/tools';
+  const grad = btn.getAttribute('data-gradient') || 'from-purple-500/20 to-indigo-500/10';
   const order = parseInt(btn.getAttribute('data-order')) || 0;
   const active = btn.getAttribute('data-active') === 'true';
 
-  document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-purple-400"></i> <span>Edit Feature Card</span>';
+  document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-indigo-600"></i> <span>Edit Feature Card</span>';
   document.getElementById('modal_fid').value = id;
   document.getElementById('modal_ftitle').value = title;
   document.getElementById('modal_ftagline').value = tagline;
@@ -330,6 +415,7 @@ function onEditFeatureClick(btn) {
   document.getElementById('modal_fbadge').value = badge;
   syncIconSelection(icon);
   document.getElementById('modal_furl').value = url;
+  selectGradientColor(grad);
   document.getElementById('modal_forder').value = order;
   document.getElementById('modal_factive').checked = active;
   document.body.style.overflow = 'hidden';
@@ -368,7 +454,8 @@ async function submitFeature() {
     description: desc,
     badge: document.getElementById('modal_fbadge').value.trim(),
     icon_class: document.getElementById('modal_ficon').value.trim() || 'fa-solid fa-wand-magic-sparkles',
-    action_url: document.getElementById('modal_furl').value.trim() || 'https://aiaxom.co.in/tools',
+    gradient_color: document.getElementById('modal_fgradient').value,
+    action_url: document.getElementById('modal_furl').value.trim() || 'https://axomai.co.in/tools',
     order: parseInt(document.getElementById('modal_forder').value || 0),
     is_active: document.getElementById('modal_factive').checked
   };

@@ -829,7 +829,7 @@ def _perform_web_search(raw_query, max_results=5):
                 'safe': 'active',
             }
             headers = {
-                'Referer': 'https://chat.aiaxom.co.in/',
+                'Referer': 'https://chat.axomai.co.in/',
                 'User-Agent': 'AxomAI/1.0 (GoogleCustomSearch)',
             }
             res = http_session.get(
@@ -1394,10 +1394,10 @@ def call_local_llm(final_prompt, system_instruction, timeout=120):
 
 @ensure_csrf_cookie
 def home_view(request):
-    # Bare domain (aiaxom.co.in / www.aiaxom.co.in) → premium landing page.
-    # Chat lives on chat.aiaxom.co.in (and localhost for dev).
+    # Bare domain (axomai.co.in / www.axomai.co.in) → premium landing page.
+    # Chat lives on chat.axomai.co.in (and localhost for dev).
     host = request.get_host().split(':')[0].lower()
-    LANDING_HOSTS = {'aiaxom.co.in', 'www.aiaxom.co.in'}
+    LANDING_HOSTS = {'axomai.co.in', 'www.axomai.co.in', 'axomai.co.in', 'www.axomai.co.in'}
     if host in LANDING_HOSTS:
         ctx = {}
         try:
@@ -1545,7 +1545,7 @@ def blog_list_redirect(request):
 
 @ensure_csrf_cookie
 def faq_page_view(request):
-    """Dedicated Public FAQ Page (https://aiaxom.co.in/faq)."""
+    """Dedicated Public FAQ Page (https://axomai.co.in/faq)."""
     from contentcms.models import FAQPageConfig, LandingFAQ, SiteSEOSetting
     from contentcms.views import _ensure_default_faqs
     _ensure_default_faqs()
@@ -1563,7 +1563,7 @@ def faq_page_view(request):
 
 @ensure_csrf_cookie
 def about_page_view(request):
-    """Dedicated Public About Page (https://aiaxom.co.in/about/)."""
+    """Dedicated Public About Page (https://axomai.co.in/about/)."""
     from contentcms.models import SiteSEOSetting, AboutPageConfig
     seo = SiteSEOSetting.objects.first()
     config = AboutPageConfig.objects.first()
@@ -1582,14 +1582,14 @@ def robots_txt_view(request):
     host = request.get_host().split(':')[0].lower()
 
     # admin & content subdomains — internal backends, block crawlers
-    if host in ('admin.aiaxom.co.in', 'content.aiaxom.co.in'):
+    if host in ('admin.axomai.co.in', 'content.axomai.co.in', 'admin.axomai.co.in', 'content.axomai.co.in'):
         content = "User-agent: *\nDisallow: /\n"
         return HttpResponse(content, content_type="text/plain; charset=utf-8")
 
-    # user.aiaxom.co.in — Axom AI Developer Portal (Extreme SEO, GEO, AEO)
-    if host in ('user.aiaxom.co.in', 'user.aiaxom.local'):
+    # user.axomai.co.in — Axom AI Developer Portal (Extreme SEO, GEO, AEO)
+    if host in ('user.axomai.co.in', 'user.axomai.co.in', 'user.aiaxom.local'):
         content = """# ===================================================================
-# robots.txt — user.aiaxom.co.in (Axom AI Developer Portal)
+# robots.txt — user.axomai.co.in (Axom AI Developer Portal)
 # SEO + AEO (Answer Engine Optimization) + GEO (Generative Engine Optimization)
 # ===================================================================
 
@@ -1662,13 +1662,13 @@ Allow: /signup/
 # Crawl-delay for polite non-Google crawlers
 Crawl-delay: 1
 
-Sitemap: https://user.aiaxom.co.in/sitemap.xml
-Host: https://user.aiaxom.co.in
+Sitemap: https://user.axomai.co.in/sitemap.xml
+Host: https://user.axomai.co.in
 """
         return HttpResponse(content.strip(), content_type="text/plain; charset=utf-8")
 
-    # chat.aiaxom.co.in — allow homepage only, block APIs
-    if host == 'chat.aiaxom.co.in':
+    # chat.axomai.co.in — allow homepage only, block APIs
+    if host in ('chat.axomai.co.in', 'chat.axomai.co.in'):
         content = """User-agent: *
 Allow: /
 Disallow: /api/
@@ -1676,14 +1676,14 @@ Disallow: /admin-panel/
 Disallow: /media/
 Disallow: /static/admin/
 
-Sitemap: https://chat.aiaxom.co.in/sitemap.xml
-Host: https://chat.aiaxom.co.in
+Sitemap: https://chat.axomai.co.in/sitemap.xml
+Host: https://chat.axomai.co.in
 """
         return HttpResponse(content.strip(), content_type="text/plain; charset=utf-8")
 
-    # Main domain: aiaxom.co.in / www.aiaxom.co.in
+    # Main domain: axomai.co.in / www.axomai.co.in
     content = """# ===================================================================
-# robots.txt — aiaxom.co.in
+# robots.txt — axomai.co.in
 # SEO + AEO (Answer Engine Optimization) + GEO (Generative Engine Optimization)
 # ===================================================================
 
@@ -1834,9 +1834,9 @@ User-agent: *
 Crawl-delay: 2
 
 # --- Sitemaps ---
-Sitemap: https://aiaxom.co.in/sitemap.xml
-Sitemap: https://chat.aiaxom.co.in/sitemap.xml
-Host: https://aiaxom.co.in
+Sitemap: https://axomai.co.in/sitemap.xml
+Sitemap: https://chat.axomai.co.in/sitemap.xml
+Host: https://axomai.co.in
 """
     return HttpResponse(content.strip(), content_type="text/plain; charset=utf-8")
 
@@ -1850,27 +1850,27 @@ def sitemap_xml_view(request):
     now_str = timezone.now().strftime('%Y-%m-%d')
 
     # admin & content subdomains — internal backends, no public sitemap
-    if host in ('admin.aiaxom.co.in', 'content.aiaxom.co.in'):
+    if host in ('admin.axomai.co.in', 'content.axomai.co.in', 'admin.axomai.co.in', 'content.axomai.co.in'):
         return HttpResponse(status=404)
 
-    # user.aiaxom.co.in — Axom AI Developer Portal Sitemap
-    if host in ('user.aiaxom.co.in', 'user.aiaxom.local'):
+    # user.axomai.co.in — Axom AI Developer Portal Sitemap
+    if host in ('user.axomai.co.in', 'user.axomai.co.in', 'user.aiaxom.local'):
         xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://user.aiaxom.co.in/</loc>
+    <loc>https://user.axomai.co.in/</loc>
     <lastmod>{now_str}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://user.aiaxom.co.in/login/</loc>
+    <loc>https://user.axomai.co.in/login/</loc>
     <lastmod>{now_str}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://user.aiaxom.co.in/signup/</loc>
+    <loc>https://user.axomai.co.in/signup/</loc>
     <lastmod>{now_str}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1878,12 +1878,12 @@ def sitemap_xml_view(request):
 </urlset>"""
         return HttpResponse(xml, content_type="application/xml; charset=utf-8")
 
-    # chat.aiaxom.co.in — minimal sitemap with just the chat homepage
-    if host == 'chat.aiaxom.co.in':
+    # chat.axomai.co.in — minimal sitemap with just the chat homepage
+    if host in ('chat.axomai.co.in', 'chat.axomai.co.in'):
         xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://chat.aiaxom.co.in/</loc>
+    <loc>https://chat.axomai.co.in/</loc>
     <lastmod>{now_str}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -1891,20 +1891,20 @@ def sitemap_xml_view(request):
 </urlset>"""
         return HttpResponse(xml, content_type="application/xml; charset=utf-8")
 
-    # Main domain: aiaxom.co.in — serve a sitemap index pointing to child sitemaps
+    # Main domain: axomai.co.in — serve a sitemap index pointing to child sitemaps
     if request.path == '/sitemap.xml':
         xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://aiaxom.co.in/sitemap-pages.xml</loc>
+    <loc>https://axomai.co.in/sitemap-pages.xml</loc>
     <lastmod>{now_str}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://aiaxom.co.in/sitemap-blog.xml</loc>
+    <loc>https://axomai.co.in/sitemap-blog.xml</loc>
     <lastmod>{now_str}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://aiaxom.co.in/sitemap-tools.xml</loc>
+    <loc>https://axomai.co.in/sitemap-tools.xml</loc>
     <lastmod>{now_str}</lastmod>
   </sitemap>
 </sitemapindex>"""
@@ -1920,10 +1920,10 @@ def sitemap_pages_xml_view(request):
     now_str = timezone.now().strftime('%Y-%m-%d')
 
     pages = [
-        ('https://aiaxom.co.in/', 'daily', '1.0'),
-        ('https://aiaxom.co.in/about/', 'weekly', '0.9'),
-        ('https://aiaxom.co.in/faq/', 'weekly', '0.8'),
-        ('https://aiaxom.co.in/blog/', 'daily', '0.9'),
+        ('https://axomai.co.in/', 'daily', '1.0'),
+        ('https://axomai.co.in/about/', 'weekly', '0.9'),
+        ('https://axomai.co.in/faq/', 'weekly', '0.8'),
+        ('https://axomai.co.in/blog/', 'daily', '0.9'),
     ]
     urls = []
     for loc, freq, prio in pages:
@@ -1944,7 +1944,7 @@ def sitemap_blog_xml_view(request):
     try:
         for art in InsightArticle.objects.filter(is_published=True).order_by('-published_at'):
             pub_date = art.published_at.strftime('%Y-%m-%d') if art.published_at else now_str
-            urls.append(f'  <url>\n    <loc>https://aiaxom.co.in/blog/{art.slug}/</loc>\n    <lastmod>{pub_date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>')
+            urls.append(f'  <url>\n    <loc>https://axomai.co.in/blog/{art.slug}/</loc>\n    <lastmod>{pub_date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>')
     except Exception:
         pass
 
@@ -1962,7 +1962,7 @@ def sitemap_tools_xml_view(request):
     urls = []
     try:
         for tool in ConverterToolConfig.objects.all().order_by('tool_slug'):
-            urls.append(f'  <url>\n    <loc>https://aiaxom.co.in/tools/{tool.tool_slug}/</loc>\n    <lastmod>{now_str}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>')
+            urls.append(f'  <url>\n    <loc>https://axomai.co.in/tools/{tool.tool_slug}/</loc>\n    <lastmod>{now_str}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>')
     except Exception:
         pass
 
@@ -1981,12 +1981,12 @@ def admin_panel_view(request):
 
 
 AUTH_ALLOWED_ORIGINS = {
-    'https://aiaxom.co.in',
-    'https://www.aiaxom.co.in',
-    'https://chat.aiaxom.co.in',
-    'https://content.aiaxom.co.in',
-    'https://admin.aiaxom.co.in',
-    'https://user.aiaxom.co.in',
+    'https://axomai.co.in',
+    'https://www.axomai.co.in',
+    'https://chat.axomai.co.in',
+    'https://content.axomai.co.in',
+    'https://admin.axomai.co.in',
+    'https://user.axomai.co.in',
 }
 
 
@@ -1994,7 +1994,7 @@ def _apply_cross_subdomain_cors(request, response):
     origin = request.headers.get('Origin') or request.META.get('HTTP_ORIGIN', '')
     if origin and (
         origin in AUTH_ALLOWED_ORIGINS
-        or origin.endswith('.aiaxom.co.in')
+        or origin.endswith('.axomai.co.in')
         or 'localhost' in origin
         or '127.0.0.1' in origin
     ):
@@ -3149,7 +3149,7 @@ def chat_api_view(request):
 def _attach_global_auth_cookies(request, response, device_id=None):
     """
     Ensures that sessionid, csrftoken, and auth state cookies are issued
-    with wildcard domain (.aiaxom.co.in) and Secure flag so authentication
+    with wildcard domain (.axomai.co.in) and Secure flag so authentication
     is shared instantly and reliably across all subdomains.
     """
     cookie_domain = settings.SESSION_COOKIE_DOMAIN
@@ -3334,7 +3334,7 @@ def login_api_view(request):
             return _apply_cross_subdomain_cors(
                 request,
                 JsonResponse({
-                    'error': f"Security Lockout Active: Account '{username}' is locked for 24 hours ({h}h {m}m remaining). Contact support at support@aiaxom.co.in.",
+                    'error': f"Security Lockout Active: Account '{username}' is locked for 24 hours ({h}h {m}m remaining). Contact support at support@axomai.co.in.",
                     'is_locked': True,
                     'remaining_attempts': 0,
                     'locked_hours': h,
@@ -3491,7 +3491,7 @@ def register_api_view(request):
     try:
         user = User.objects.create_user(
             username=username,
-            email=email if email else f"{username}@user.aiaxom.co.in",
+            email=email if email else f"{username}@user.axomai.co.in",
             password=password,
         )
         from userpanel.models import UserProfile
@@ -6513,7 +6513,7 @@ def depth_layers_api(request):
 
 def tools_api_view(request):
     """
-    Public REST API to fetch available tools for aiaxom.co.in/tools.
+    Public REST API to fetch available tools for axomai.co.in/tools.
     Returns only active tools by default; returns all tools if ?all=1 and user is superuser/staff.
     """
     try:

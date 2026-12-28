@@ -108,8 +108,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     cms?.meta_description ||
     'Official catalog of real-world use cases for Axom AI, Assam\'s premier sovereign artificial intelligence entity and foundation model research lab in Guwahati. Discover Assamese Large Language Models (LLMs), APSC exam prep, Axom FuelCheck (E5–E100), Jamabandi OCR, and 33+ tools for students, businesses, and government in Northeast India.';
-  const canonicalUrl = 'https://aiaxom.co.in/use-cases/';
-  const ogImage = cms?.og_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/use-cases/';
+  const ogImage = cms?.og_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
   const keywords = cms?.meta_keywords
     ? cms.meta_keywords.split(',').map((k) => k.trim())
     : DEFAULT_TARGET_KEYWORDS;
@@ -174,13 +174,13 @@ export default async function UseCasesPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: ['Assam AI', 'AI Axom', 'অসম এআই', 'Axom Artificial Intelligence', 'Axom AI Research Lab'],
         legalName: 'Axom AI Technology Platform',
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description:
           'Axom AI is Assam\'s first sovereign artificial intelligence entity and foundational model research laboratory headquartered in Guwahati, Assam, India. Creator of sovereign Assamese foundation models (Progya, XUWOR, Puhor, Xuna, Xetu, Axom-Llama-3.1-8B) and 33+ production AI tools for education, civil services, automotive compliance, and business.',
         foundingLocation: {
@@ -204,7 +204,7 @@ export default async function UseCasesPage() {
           '@type': 'Person',
           name: 'Samarjit Kashyap',
           jobTitle: 'Lead Developer & AI Architect',
-          url: 'https://aiaxom.co.in/about',
+          url: 'https://axomai.co.in/about',
         },
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Assam' },
@@ -231,22 +231,22 @@ export default async function UseCasesPage() {
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://aiaxom.co.in/#website',
+        '@id': 'https://axomai.co.in/#website',
         name: 'Axom AI — Assam\'s Sovereign Artificial Intelligence Platform',
-        url: 'https://aiaxom.co.in',
-        publisher: { '@id': 'https://aiaxom.co.in/#organization' },
+        url: 'https://axomai.co.in',
+        publisher: { '@id': 'https://axomai.co.in/#organization' },
         inLanguage: ['en-IN', 'as-IN'],
       },
       {
         '@type': 'CollectionPage',
-        '@id': 'https://aiaxom.co.in/use-cases/#webpage',
-        url: 'https://aiaxom.co.in/use-cases/',
+        '@id': 'https://axomai.co.in/use-cases/#webpage',
+        url: 'https://axomai.co.in/use-cases/',
         name: 'Axom AI Use Cases — Sovereign Artificial Intelligence in Assam | Assamese LLMs & 33+ Production AI Tools',
         description:
           cmsData?.meta_description ||
           'Comprehensive official catalog of real-world use cases for Axom AI across Assam and India. Empowering students, APSC aspirants, vehicle owners, MSMEs, healthcare providers, and legal practitioners with sovereign foundation models and 33+ production tools.',
-        isPartOf: { '@id': 'https://aiaxom.co.in/#website' },
-        breadcrumb: { '@id': 'https://aiaxom.co.in/use-cases/#breadcrumb' },
+        isPartOf: { '@id': 'https://axomai.co.in/#website' },
+        breadcrumb: { '@id': 'https://axomai.co.in/use-cases/#breadcrumb' },
         about: [
           { '@type': 'Thing', name: 'Artificial Intelligence in Assam' },
           { '@type': 'Thing', name: 'Assamese Large Language Models' },
@@ -256,29 +256,29 @@ export default async function UseCasesPage() {
           { '@type': 'Thing', name: 'Assam Land Records & Jamabandi OCR Translation' },
           { '@type': 'Thing', name: 'Enterprise Document Intelligence for Northeast India' },
         ],
-        mainEntity: { '@id': 'https://aiaxom.co.in/use-cases/#catalog' },
+        mainEntity: { '@id': 'https://axomai.co.in/use-cases/#catalog' },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://aiaxom.co.in/use-cases/#breadcrumb',
+        '@id': 'https://axomai.co.in/use-cases/#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Use Cases',
-            item: 'https://aiaxom.co.in/use-cases/',
+            item: 'https://axomai.co.in/use-cases/',
           },
         ],
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/use-cases/#terms',
+        '@id': 'https://axomai.co.in/use-cases/#terms',
         name: 'Assam Sovereign Artificial Intelligence Knowledge Definitions',
         hasDefinedTerm: [
           {
@@ -310,7 +310,7 @@ export default async function UseCasesPage() {
       },
       {
         '@type': 'ItemList',
-        '@id': 'https://aiaxom.co.in/use-cases/#catalog',
+        '@id': 'https://axomai.co.in/use-cases/#catalog',
         name: 'Axom AI Specialized Use Case Solutions',
         description: 'Catalog of practical AI use cases engineered for Assam and India.',
         itemListElement: [
@@ -319,62 +319,62 @@ export default async function UseCasesPage() {
             position: 1,
             name: 'Academic Excellence for Students',
             description: 'Bilingual STEM tutoring, syllabus revision, and instant Microsoft Word (.docx) study notes.',
-            url: 'https://aiaxom.co.in/tools/ai-notes-generator',
+            url: 'https://axomai.co.in/tools/ai-notes-generator',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'APSC & Assam Civil Services Preparation',
             description: 'Assam history, geography, and evaluated Mains answer writing powered by Progya.',
-            url: 'https://chat.aiaxom.co.in/',
+            url: 'https://chat.axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: 'Automotive Ethanol Compatibility (Axom FuelCheck)',
             description: 'MoRTH and SIAM certified E10, E20, and E100 compatibility checks covering 16+ brands.',
-            url: 'https://aiaxom.co.in/tools/fuel-checker',
+            url: 'https://axomai.co.in/tools/fuel-checker',
           },
           {
             '@type': 'ListItem',
             position: 4,
             name: 'Enterprise MSMEs & Regional Commerce',
             description: '24/7 bilingual customer support, automated invoicing, and Assamese marketing copy.',
-            url: 'https://aiaxom.co.in/tools',
+            url: 'https://axomai.co.in/tools',
           },
           {
             '@type': 'ListItem',
             position: 5,
             name: 'Legal Administration & Land Records OCR',
             description: 'Jamabandi, Chitha, and deed parsing with 99.4% script purity and zero data retention.',
-            url: 'https://aiaxom.co.in/tools/chat-with-pdf',
+            url: 'https://axomai.co.in/tools/chat-with-pdf',
           },
           {
             '@type': 'ListItem',
             position: 6,
             name: 'Healthcare & Public Health Communication',
             description: 'Colloquial clinical translations and community awareness materials in native Assamese.',
-            url: 'https://chat.aiaxom.co.in/',
+            url: 'https://chat.axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 7,
             name: 'Journalism & Cultural Media Creation',
             description: 'Assamese news drafting, scriptwriting, and 4K cultural FLUX image generation.',
-            url: 'https://aiaxom.co.in/tools/ai-image-generator',
+            url: 'https://axomai.co.in/tools/ai-image-generator',
           },
           {
             '@type': 'ListItem',
             position: 8,
             name: 'Developer APIs & Indic NLP Engineering',
             description: '68,096-token Assamese vocabulary and multi-tiered fallback cascade APIs with <0.8s latency.',
-            url: 'https://aiaxom.co.in/docs/developer',
+            url: 'https://axomai.co.in/docs/developer',
           },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/use-cases/#faq',
+        '@id': 'https://axomai.co.in/use-cases/#faq',
         mainEntity: faqsList.map((faq) => ({
           '@type': 'Question',
           name: faq.q,
@@ -596,7 +596,7 @@ export default async function UseCasesPage() {
                 </p>
                 <div className="pt-1 sm:pt-2">
                   <a
-                    href="https://aiaxom.co.in/research/axomai-brain-progya/"
+                    href="https://axomai.co.in/research/axomai-brain-progya/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
                   >
                     <span>Read Progya Architecture Paper</span>
@@ -618,7 +618,7 @@ export default async function UseCasesPage() {
                 </p>
                 <div className="pt-1 sm:pt-2">
                   <a
-                    href="https://aiaxom.co.in/research/axomai-multimodal-xuwor/"
+                    href="https://axomai.co.in/research/axomai-multimodal-xuwor/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:underline"
                   >
                     <span>Read XUWOR Multimodal Paper</span>
@@ -640,7 +640,7 @@ export default async function UseCasesPage() {
                 </p>
                 <div className="pt-1 sm:pt-2">
                   <a
-                    href="https://aiaxom.co.in/research/axomai-voice-puhor/"
+                    href="https://axomai.co.in/research/axomai-voice-puhor/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
                   >
                     <span>Read Puhor Synthesis Paper</span>
@@ -662,7 +662,7 @@ export default async function UseCasesPage() {
                 </p>
                 <div className="pt-1 sm:pt-2">
                   <a
-                    href="https://aiaxom.co.in/research/axomai-speech-xuna/"
+                    href="https://axomai.co.in/research/axomai-speech-xuna/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline"
                   >
                     <span>Read Xuna Conformer Benchmarks</span>
@@ -684,7 +684,7 @@ export default async function UseCasesPage() {
                 </p>
                 <div className="pt-1 sm:pt-2">
                   <a
-                    href="https://aiaxom.co.in/research/axomai-trans-xetu/"
+                    href="https://axomai.co.in/research/axomai-trans-xetu/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:underline"
                   >
                     <span>Read Xetu Translation Evaluation</span>
@@ -708,7 +708,7 @@ export default async function UseCasesPage() {
                 </div>
                 <div>
                   <a
-                    href="https://aiaxom.co.in/research/"
+                    href="https://axomai.co.in/research/"
                     className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition"
                   >
                     <span>Visit Research Hub</span>
@@ -806,7 +806,7 @@ export default async function UseCasesPage() {
                 <div className="pt-4 sm:pt-5 mt-4 sm:mt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between">
                   <span className="text-xs text-slate-600 dark:text-gray-400 font-medium">Research Model:</span>
                   <a
-                    href="https://aiaxom.co.in/research/axomai-trans-xetu/"
+                    href="https://axomai.co.in/research/axomai-trans-xetu/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
                   >
                     <span>Read Xetu Translation Paper</span>
@@ -868,7 +868,7 @@ export default async function UseCasesPage() {
                 <div className="pt-4 sm:pt-5 mt-4 sm:mt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between">
                   <span className="text-xs text-slate-600 dark:text-gray-400 font-medium">Architecture:</span>
                   <a
-                    href="https://aiaxom.co.in/research/axomai-speech-xuna/"
+                    href="https://axomai.co.in/research/axomai-speech-xuna/"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
                   >
                     <span>Read Latency Benchmarks</span>

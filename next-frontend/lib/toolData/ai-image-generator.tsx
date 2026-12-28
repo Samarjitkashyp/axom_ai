@@ -6,7 +6,7 @@ export const toolData: ToolPageData = {
   slug: 'ai-image-generator',
   metaTitle: 'AI Image Generator - Generate Images from Text Prompts Free | Google Gemini | Axom AI',
   metaDescription: 'Generate stunning AI images from text prompts using Google Gemini. Free, no signup, no watermark. Create art, illustrations, social media graphics & more with Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/ai-image-generator',
+  canonicalUrl: 'https://axomai.co.in/tools/ai-image-generator',
   keywords: [
     'ai image generator', 'text to image', 'ai art generator', 'ai image generator free',
     'generate image from text', 'ai picture generator', 'text to image ai free',

@@ -20,7 +20,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'YouTube Video Downloader Online Free — Download YouTube Videos 360p-1080p | Axom AI',
   metaDescription:
     'Free YouTube video downloader. Download YouTube videos in 360p, 480p, 720p, and 1080p quality. Fast direct streaming, no signup, no ads. Paste URL and download instantly.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/youtube-video-downloader',
+  canonicalUrl: 'https://axomai.co.in/tools/youtube-video-downloader',
   keywords: [
     'youtube video downloader',
     'youtube downloader',

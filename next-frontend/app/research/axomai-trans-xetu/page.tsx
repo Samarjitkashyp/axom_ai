@@ -70,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Xetu — Assamese AI Translation Model | English ↔ Assamese';
   const description =
     'Explore Axom AI Xetu (সেতু), a 200M-parameter neural translation model built for English ↔ Assamese translation, Assamese grammar, case preservation, and local AI deployment in Assam.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/axomai-trans-xetu/';
+  const canonicalUrl = 'https://axomai.co.in/research/axomai-trans-xetu/';
 
   return {
     title: pageTitle(title),
@@ -97,7 +97,7 @@ export async function generateMetadata(): Promise<Metadata> {
       section: 'Research',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Xetu English-Assamese Neural Translation Model',
@@ -108,7 +108,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
   };
 }
@@ -185,11 +185,11 @@ export default async function AxomAiTransXetuPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: ['AxomAI', 'Assam AI Research Laboratory', 'অসম এআই'],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/axom-browser-logo.png',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/axom-browser-logo.png',
         founder: {
           '@type': 'Person',
           name: 'Samarjit Kashyap',
@@ -233,10 +233,10 @@ export default async function AxomAiTransXetuPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Engineering sovereign foundation models, neural translation bridges, and edge architectures.',
         location: {
@@ -251,7 +251,7 @@ export default async function AxomAiTransXetuPage() {
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/research/axomai-trans-xetu/#software',
+        '@id': 'https://axomai.co.in/research/axomai-trans-xetu/#software',
         name: 'Axom AI Xetu (সেতু)',
         applicationCategory: 'NLPApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, Edge CPU, Server',
@@ -262,7 +262,7 @@ export default async function AxomAiTransXetuPage() {
         description:
           'Dedicated 200M parameter sequence-to-sequence neural translation model bridging English and Assamese bidirectionally with specialized morphological case retention.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         offers: {
           '@type': 'Offer',
@@ -272,40 +272,40 @@ export default async function AxomAiTransXetuPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/research/axomai-trans-xetu/#dataset',
+        '@id': 'https://axomai.co.in/research/axomai-trans-xetu/#dataset',
         name: 'custom-assamese-parallel',
         description:
           'Bilingual alignment corpus for English and Assamese, encompassing official Assam State Gazettes, Gauhati High Court judgments, legislative statutes, agricultural circulars, and educational curricula.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         inLanguage: ['en', 'as'],
         license: 'Axom AI Sovereign Proprietary License',
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/research/axomai-trans-xetu/#article',
+        '@id': 'https://axomai.co.in/research/axomai-trans-xetu/#article',
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
+          '@id': 'https://axomai.co.in/#website',
           name: 'Axom AI',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         headline: 'Axom AI Xetu — Assamese AI Translation Model Built for Precision',
         alternativeHeadline: 'English ↔ Assamese Neural Translation Architecture & Empirical Evaluation',
         description:
           'Technical architecture, empirical benchmark evaluations, and local deployment guide for Axom AI Xetu, a 200M parameter sequence-to-sequence neural translation model.',
         inLanguage: ['en-IN', 'as'],
-        mainEntityOfPage: 'https://aiaxom.co.in/research/axomai-trans-xetu/',
+        mainEntityOfPage: 'https://axomai.co.in/research/axomai-trans-xetu/',
         datePublished: '2026-11-02',
         dateModified: '2026-11-06',
         author: {
           '@type': 'Organization',
           name: 'Axom AI Team',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         publisher: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -323,7 +323,7 @@ export default async function AxomAiTransXetuPage() {
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/axomai-trans-xetu/#terms',
+        '@id': 'https://axomai.co.in/research/axomai-trans-xetu/#terms',
         name: 'Assam Sovereign AI & Translation Terminology',
         hasDefinedTerm: [
           {
@@ -351,7 +351,7 @@ export default async function AxomAiTransXetuPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/axomai-trans-xetu/#faq',
+        '@id': 'https://axomai.co.in/research/axomai-trans-xetu/#faq',
         mainEntity: FAQS_DATA.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -1393,7 +1393,7 @@ export default async function AxomAiTransXetuPage() {
             supportTitle="Direct Support from Axom AI Research Team"
             supportDescription="Have technical questions about evaluating or integrating Axom AI Xetu? Our engineering team in Guwahati is here to assist."
             chatButtonText="Ask Axom AI Assistant Free"
-            chatButtonUrl="https://chat.aiaxom.co.in/"
+            chatButtonUrl="https://chat.axomai.co.in/"
             className="!py-6 sm:!py-10 !bg-transparent"
           />
 

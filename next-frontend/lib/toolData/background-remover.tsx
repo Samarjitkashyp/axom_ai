@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'AI Background Remover — Remove Image Backgrounds Free | Transparent PNG | Axom AI',
   metaDescription:
     'Remove image backgrounds instantly with AI. Get transparent PNG or replace with solid colors. Free, no signup, no watermark. Perfect for product photos, portraits & design. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/background-remover',
+  canonicalUrl: 'https://axomai.co.in/tools/background-remover',
   keywords: [
     'background remover', 'remove background', 'background remover free', 'ai background remover',
     'remove image background', 'transparent background', 'png background remover',

@@ -98,7 +98,7 @@ body.light-theme * {
 .assam-bg {
   background-image:
     linear-gradient(180deg, rgba(11,18,32,0.9) 0%, rgba(11,18,32,0.85) 100%),
-    url("https://aiaxom.co.in/static/dist/hero/assam.avif");
+    url("https://axomai.co.in/static/dist/hero/assam.avif");
   background-size: cover;
   background-position: center;
 }
@@ -756,7 +756,7 @@ html:not(.dark) .hero-assam-bg:not(:is(.dark *)) {
   background: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.22) 0%, rgba(245,158,11,0.1) 40%, rgba(240,253,244,0) 75%), linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
 }
 html:not(.dark) .assam-bg:not(:is(.dark *)) {
-  background-image: linear-gradient(180deg, rgba(240,253,244,0.93) 0%, rgba(236,253,245,0.9) 100%), url("https://aiaxom.co.in/static/dist/hero/assam.avif");
+  background-image: linear-gradient(180deg, rgba(240,253,244,0.93) 0%, rgba(236,253,245,0.9) 100%), url("https://axomai.co.in/static/dist/hero/assam.avif");
 }
 html:not(.dark) .mega-item:hover { background: rgba(16,185,129,0.1); }
 html:not(.dark) .mega-icon { background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(245,158,11,0.12)); border-color: rgba(16,185,129,0.3); }

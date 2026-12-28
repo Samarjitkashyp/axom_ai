@@ -167,7 +167,7 @@ export default function BackgroundRemover({ onClose }) {
 
   // ── Dynamic QR Code Generator Overlay ─────────────────────────
   const [qrEnabled, setQrEnabled] = useState(false);
-  const [qrText, setQrText] = useState('https://aiaxom.co.in');
+  const [qrText, setQrText] = useState('https://axomai.co.in');
   const [qrSize, setQrSize] = useState(110);
   const [qrPos, setQrPos] = useState('bottom-right');
   const [qrOpacity, setQrOpacity] = useState(0.9);

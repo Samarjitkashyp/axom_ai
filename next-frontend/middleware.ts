@@ -21,20 +21,20 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // admin.aiaxom.co.in/admin-panel → rewrite to /chat/admin-panel (Next.js catch-all)
+  // admin.axomai.co.in/admin-panel → rewrite to /chat/admin-panel (Next.js catch-all)
   if (isAdminSubdomain && (pathname === '/admin-panel' || pathname.startsWith('/admin-panel/'))) {
     const url = request.nextUrl.clone();
     url.pathname = `/chat${pathname}`;
     return NextResponse.rewrite(url);
   }
 
-  // chat.aiaxom.co.in/admin-panel → redirect to admin.aiaxom.co.in/admin-panel
+  // chat.axomai.co.in/admin-panel → redirect to admin.axomai.co.in/admin-panel
   if (isChatSubdomain && (pathname === '/admin-panel' || pathname.startsWith('/admin-panel/'))) {
-    const dest = new URL(`https://admin.aiaxom.co.in${pathname}`);
+    const dest = new URL(`https://admin.axomai.co.in${pathname}`);
     return NextResponse.redirect(dest, 308);
   }
 
-  // If request is on chat.aiaxom.co.in
+  // If request is on chat.axomai.co.in
   if (isChatSubdomain) {
     // Redirect /upgrade, /subscription, /pricing directly to the main domain pricing page
     if (
@@ -45,12 +45,12 @@ export function middleware(request: NextRequest) {
       pathname === '/pricing' ||
       pathname.startsWith('/pricing/')
     ) {
-      return NextResponse.redirect('https://aiaxom.co.in/pricing', 308);
+      return NextResponse.redirect('https://axomai.co.in/pricing', 308);
     }
 
-    // Redirect /tools and /tools/* to main domain (aiaxom.co.in/tools)
+    // Redirect /tools and /tools/* to main domain (axomai.co.in/tools)
     if (pathname === '/tools' || pathname.startsWith('/tools/')) {
-      const dest = new URL(`https://aiaxom.co.in${pathname}`);
+      const dest = new URL(`https://axomai.co.in${pathname}`);
       dest.search = request.nextUrl.search;
       return NextResponse.redirect(dest, 308);
     }
@@ -60,7 +60,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  // On main domain (aiaxom.co.in):
+  // On main domain (axomai.co.in):
   // Let standard routes (/, /about, /blog, /faq, /chat) render naturally.
   return NextResponse.next();
 }

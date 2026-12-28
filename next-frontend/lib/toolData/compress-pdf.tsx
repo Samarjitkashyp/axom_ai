@@ -10,7 +10,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Compress PDF Online Free — Reduce PDF File Size | Axom AI',
   metaDescription:
     'Compress PDF files online for free without losing quality. Reduce PDF size for email, WhatsApp, and uploads. No watermark, no sign-up. Works on mobile and desktop. Made in India.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/compress-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/compress-pdf',
   keywords: [
     'compress pdf', 'pdf compressor', 'reduce pdf size', 'compress pdf online', 'compress pdf free',
     'pdf file size reducer', 'shrink pdf', 'pdf compression tool', 'compress pdf without losing quality',

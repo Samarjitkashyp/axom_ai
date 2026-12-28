@@ -41,7 +41,7 @@ from .models import (
 def user_login_required(view_func):
     """
     Enforces authentication for userpanel pages.
-    - Redirects cleanly to '/login/?next=...' when on user subdomain ('user.aiaxom.co.in' / 'user.aiaxom.local').
+    - Redirects cleanly to '/login/?next=...' when on user subdomain ('user.axomai.co.in' / 'user.aiaxom.local').
     - Ensures inactive/deactivated users are logged out immediately.
     - Requires verified email to access dashboard and features.
     """
@@ -242,7 +242,7 @@ def login_view(request):
             if user_lock.get('is_locked'):
                 lockout_info = user_lock
                 h, m = user_lock['hours'], user_lock['mins']
-                error = f"Security Lockout Active: Account '{u}' is locked for 24 hours ({h}h {m}m remaining). Contact support at support@aiaxom.co.in."
+                error = f"Security Lockout Active: Account '{u}' is locked for 24 hours ({h}h {m}m remaining). Contact support at support@axomai.co.in."
                 return render(request, 'userpanel/login.html', {
                     'error': error,
                     'is_locked': True,
@@ -2105,7 +2105,7 @@ def create_api_key_api(request):
         key_prefix=key_prefix,
         key_suffix=key_suffix,
         name=key_name,
-        owner_email=user.email or f"{user.username}@user.aiaxom.co.in",
+        owner_email=user.email or f"{user.username}@user.axomai.co.in",
         tier=tier,
         is_active=True,
         permissions=permissions,

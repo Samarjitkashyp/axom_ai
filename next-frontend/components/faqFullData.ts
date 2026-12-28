@@ -28,7 +28,7 @@ export const FULL_FAQS_LIST: FullFaqItem[] = [
     id: 3,
     question: 'How do I start using Axom AI?',
     answer:
-      'You can start completely free in less than 30 seconds! Simply visit https://chat.aiaxom.co.in/, click "Sign in" or "Get Started", sign up with your Google account or email, and immediately begin chatting in Assamese or using our document tools with zero setup.',
+      'You can start completely free in less than 30 seconds! Simply visit https://chat.axomai.co.in/, click "Sign in" or "Get Started", sign up with your Google account or email, and immediately begin chatting in Assamese or using our document tools with zero setup.',
     category: 'general',
     tags: ['start', 'signup', 'free account', 'login'],
   },
@@ -212,7 +212,7 @@ export const FULL_FAQS_LIST: FullFaqItem[] = [
     id: 25,
     question: 'How can I contact customer support if I need assistance?',
     answer:
-      'You can reach our dedicated support desk at support@aiaxom.co.in or samarjitkashyp@aiaxom.co.in. Pro and Business plan users also receive priority WhatsApp assistance and direct account management.',
+      'You can reach our dedicated support desk at support@axomai.co.in or samarjitkashyp@axomai.co.in. Pro and Business plan users also receive priority WhatsApp assistance and direct account management.',
     category: 'general',
     tags: ['support', 'customer care', 'email', 'contact'],
   },

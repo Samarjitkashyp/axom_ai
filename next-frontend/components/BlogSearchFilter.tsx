@@ -266,7 +266,7 @@ export default function BlogSearchFilter({
                           className="w-full h-full object-cover absolute inset-0 transition-transform duration-500 group-hover:scale-105"
                           onError={(e) => {
                             (e.target as HTMLImageElement).src =
-                              'https://aiaxom.co.in/static/dist/hero/assam.avif';
+                              'https://axomai.co.in/static/dist/hero/assam.avif';
                           }}
                         />
                       ) : (

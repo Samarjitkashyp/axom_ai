@@ -10,11 +10,11 @@
 
 | Surface | URL |
 |---|---|
-| Website, blog, pricing | https://aiaxom.co.in |
-| Chat workspace | https://chat.aiaxom.co.in |
-| Tools | https://aiaxom.co.in/tools |
-| Admin console | https://admin.aiaxom.co.in/axomai-admin/ |
-| Content CMS | https://content.aiaxom.co.in |
+| Website, blog, pricing | https://axomai.co.in |
+| Chat workspace | https://chat.axomai.co.in |
+| Tools | https://axomai.co.in/tools |
+| Admin console | https://admin.axomai.co.in/axomai-admin/ |
+| Content CMS | https://content.axomai.co.in |
 
 ---
 

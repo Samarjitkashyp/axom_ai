@@ -76,7 +76,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Puhor — Sovereign 350M Assamese Flow-Matching Voice AI | Assam AI';
   const description =
     'Explore Axom AI Voice — Puhor (পোহৰ), Assam\'s sovereign 350 Million parameter Flow-Matching Diffusion Transformer (DiT) text-to-speech engine generating 24,000 Hz studio audio with guaranteed 0.0% hallucination.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/axomai-voice-puhor/';
+  const canonicalUrl = 'https://axomai.co.in/research/axomai-voice-puhor/';
 
   return {
     title: pageTitle(title),
@@ -103,7 +103,7 @@ export async function generateMetadata(): Promise<Metadata> {
       section: 'Research',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Puhor Sovereign Flow-Matching Voice AI in Assam',
@@ -114,7 +114,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
   };
 }
@@ -181,7 +181,7 @@ export default async function AxomAiVoicePuhorPage() {
     '@graph': [
       {
         '@type': ['Organization', 'Corporation'],
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: [
           'AxomAI',
@@ -190,9 +190,9 @@ export default async function AxomAiVoicePuhorPage() {
           'Axom AI Technologies',
           'Axom AI Assam',
         ],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/axom-browser-logo.png',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/axom-browser-logo.png',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description:
           "Axom AI is Assam's first and leading indigenous artificial intelligence company and sovereign foundation research laboratory headquartered in Guwahati. Engineering sovereign foundation models, Assamese Large Language Models (LLMs), Conformer speech recognition, DiT voice synthesis, and edge neural translation systems.",
         disambiguatingDescription:
@@ -262,10 +262,10 @@ export default async function AxomAiVoicePuhorPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Engineering sovereign foundation models, speech synthesis engines, and edge architectures.',
         location: {
@@ -280,7 +280,7 @@ export default async function AxomAiVoicePuhorPage() {
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/research/axomai-voice-puhor/#software',
+        '@id': 'https://axomai.co.in/research/axomai-voice-puhor/#software',
         name: 'Axom AI Voice - Puhor (পোহৰ)',
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, Edge CPU, Server',
@@ -291,7 +291,7 @@ export default async function AxomAiVoicePuhorPage() {
         description:
           'Sovereign 350 Million parameter Flow-Matching Diffusion Transformer (DiT) text-to-speech engine for Assamese with 24,000 Hz studio audio and 0.0% hallucination.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         offers: {
           '@type': 'Offer',
@@ -302,12 +302,12 @@ export default async function AxomAiVoicePuhorPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/research/axomai-voice-puhor/#corpus',
+        '@id': 'https://axomai.co.in/research/axomai-voice-puhor/#corpus',
         name: 'Axom AI Native Assamese Acoustic Speech Corpus',
         description:
           'High-fidelity studio-recorded acoustic speech corpus spanning native Assamese phonemes, dialectal variations, cultural literature, and broadcast terminology.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         inLanguage: 'as',
         isAccessibleForFree: false,
@@ -320,7 +320,7 @@ export default async function AxomAiVoicePuhorPage() {
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/research/axomai-voice-puhor/#article',
+        '@id': 'https://axomai.co.in/research/axomai-voice-puhor/#article',
         headline: 'Axom AI Puhor: Zero-Hallucination Flow-Matching Voice AI in Assam',
         name: 'Axom AI Puhor Technical Whitepaper',
         description:
@@ -334,17 +334,17 @@ export default async function AxomAiVoicePuhorPage() {
           },
         ],
         publisher: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         datePublished: '2026-11-02T00:00:00.000Z',
         dateModified: '2026-11-06T00:00:00.000Z',
         inLanguage: 'en-IN',
-        mainEntityOfPage: 'https://aiaxom.co.in/research/axomai-voice-puhor/',
-        image: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+        mainEntityOfPage: 'https://axomai.co.in/research/axomai-voice-puhor/',
+        image: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/axomai-voice-puhor/#terms',
+        '@id': 'https://axomai.co.in/research/axomai-voice-puhor/#terms',
         name: 'Assamese Voice AI & Speech Synthesis Taxonomy',
         hasDefinedTerm: [
           {
@@ -372,7 +372,7 @@ export default async function AxomAiVoicePuhorPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/axomai-voice-puhor/#faq',
+        '@id': 'https://axomai.co.in/research/axomai-voice-puhor/#faq',
         mainEntity: FAQS_DATA.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -1198,7 +1198,7 @@ export default async function AxomAiVoicePuhorPage() {
             supportTitle="Direct Support from Axom AI Research Team"
             supportDescription="Have technical questions about evaluating or integrating Axom AI Puhor for your organization? Our engineering team in Guwahati is here to assist."
             chatButtonText="Ask Axom AI Assistant Free"
-            chatButtonUrl="https://chat.aiaxom.co.in/"
+            chatButtonUrl="https://chat.axomai.co.in/"
             className="!py-6 sm:!py-10 !bg-transparent"
           />
 

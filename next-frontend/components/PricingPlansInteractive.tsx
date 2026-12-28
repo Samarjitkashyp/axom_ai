@@ -66,7 +66,7 @@ export default function PricingPlansInteractive({
 
     // Free tier: direct to chat workspace
     if (planKey === 'free' || plan.monthlyPrice === 0) {
-      window.location.href = 'https://chat.aiaxom.co.in/';
+      window.location.href = 'https://chat.axomai.co.in/';
       return;
     }
 
@@ -156,7 +156,7 @@ export default function PricingPlansInteractive({
             });
 
             const vdata = await vr.json();
-            if (vr.ok && vdata.status === 'ok') {
+            if (vr.ok && (vdata.ok || vdata.status === 'ok')) {
               setSuccessPlan(order.plan_label || plan.name);
             } else {
               throw new Error(vdata.error || 'Payment verification failed');
@@ -350,7 +350,7 @@ export default function PricingPlansInteractive({
             </p>
             <div className="flex flex-col gap-3">
               <a
-                href="https://chat.aiaxom.co.in/"
+                href="https://chat.axomai.co.in/"
                 className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 transition"
               >
                 <span>Launch AI Workspace</span>

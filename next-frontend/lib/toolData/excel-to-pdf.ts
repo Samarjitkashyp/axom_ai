@@ -5,7 +5,7 @@ const toolData: ToolPageData = {
   metaTitle: 'Excel to PDF Converter Online Free — Convert XLSX, XLS, CSV, ODS to PDF | Axom AI',
   metaDescription:
     'Convert Excel XLSX, XLS, ODS spreadsheets and CSV files to PDF online for free. No watermark, no sign-up. Preserves tables, formatting, and formulas. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/excel-to-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/excel-to-pdf',
   keywords: [
     'excel to pdf', 'xlsx to pdf', 'xls to pdf', 'csv to pdf', 'ods to pdf',
     'convert excel to pdf', 'excel to pdf converter', 'excel to pdf online free',

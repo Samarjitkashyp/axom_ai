@@ -51,7 +51,7 @@ export default function ToolsIndexPage() {
   };
 
   const handleBackToChat = () => {
-    window.location.href = 'https://chat.aiaxom.co.in/';
+    window.location.href = 'https://chat.axomai.co.in/';
   };
 
   return (

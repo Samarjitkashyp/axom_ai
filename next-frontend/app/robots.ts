@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const aiBots = [
+  const bots = [
+    'Googlebot',
+    'Bingbot',
     'OAI-SearchBot',
     'ChatGPT-User',
     'GPTBot',
@@ -12,13 +14,15 @@ export default function robots(): MetadataRoute.Robots {
     'Applebot',
     'Applebot-Extended',
     'Meta-ExternalAgent',
+    'Amazonbot',
+    'DuckAssistBot',
     'cohere-ai',
     '*',
   ];
 
-  const rules = aiBots.map((bot) => ({
+  const rules = bots.map((bot) => ({
     userAgent: bot,
-    allow: '/',
+    allow: ['/', '/llms.txt', '/llms-full.txt'],
     disallow: [
       '/admin-panel/',
       '/api/',
@@ -32,8 +36,9 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules,
-    sitemap: 'https://aiaxom.co.in/sitemap.xml',
-    host: 'https://aiaxom.co.in',
+    sitemap: [
+      'https://axomai.co.in/sitemap_index.xml',
+      'https://axomai.co.in/sitemap.xml',
+    ],
   };
 }
-

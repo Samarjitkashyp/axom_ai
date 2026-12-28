@@ -24,7 +24,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='headermegamenuitem',
             name='url',
-            field=models.CharField(blank=True, default='https://aiaxom.co.in/tools', max_length=300),
+            field=models.CharField(blank=True, default='https://axomai.co.in/tools', max_length=300),
         ),
         migrations.AlterField(
             model_name='headernavitem',

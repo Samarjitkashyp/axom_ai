@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Screenshot to Code — Convert UI Screenshots to HTML/CSS Free | Gemini AI | Axom AI',
   metaDescription:
     'Upload a screenshot or UI design and get pixel-perfect HTML/CSS code instantly using Gemini AI. Free, no signup. Convert mockups, wireframes & designs to responsive code. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/screenshot-to-code',
+  canonicalUrl: 'https://axomai.co.in/tools/screenshot-to-code',
   keywords: [
     'screenshot to code', 'image to html', 'ui to code', 'design to code',
     'screenshot to html css', 'convert screenshot to code', 'ai code generator from image',

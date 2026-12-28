@@ -5,7 +5,7 @@ const toolData: ToolPageData = {
   metaTitle: 'Merge PDF Online Free — Combine Multiple PDFs into One | Axom AI',
   metaDescription:
     'Merge and combine multiple PDF files into a single document online for free. No watermark, no sign-up. Fast, secure, and privacy-first. Powered by Axom AI — India\'s sovereign AI platform.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/merge-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/merge-pdf',
   keywords: [
     'merge pdf', 'combine pdf', 'merge pdf online', 'combine pdf files',
     'merge pdf online free', 'combine pdf online free', 'pdf merger',

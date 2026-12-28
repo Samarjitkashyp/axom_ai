@@ -5,7 +5,7 @@ const toolData: ToolPageData = {
   metaTitle: 'Split PDF Online Free — Separate PDF into Individual Pages | Axom AI',
   metaDescription:
     'Split a PDF into individual pages online for free. No watermark, no sign-up. Fast, secure, and privacy-first. Powered by Axom AI — India\'s sovereign AI platform.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/split-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/split-pdf',
   keywords: [
     'split pdf', 'split pdf online', 'split pdf free', 'split pdf into pages',
     'pdf splitter', 'split pdf online free', 'separate pdf pages',

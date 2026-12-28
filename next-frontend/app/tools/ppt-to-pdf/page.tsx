@@ -96,8 +96,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     cms?.meta_description ||
     'Free online PPT to PDF converter. Convert PowerPoint (.pptx, .ppt) presentations to high-quality PDF documents in seconds with 100% original slide formatting, charts, and images preserved. No watermark, no software installation, completely free.';
-  const canonicalUrl = cms?.canonical_url || 'https://aiaxom.co.in/tools/ppt-to-pdf';
-  const ogImage = cms?.og_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = cms?.canonical_url || 'https://axomai.co.in/tools/ppt-to-pdf';
+  const ogImage = cms?.og_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
   const keywords = cms?.meta_keywords
     ? [...new Set([...cms.meta_keywords.split(',').map((k: string) => k.trim()).filter(Boolean), ...TARGET_KEYWORDS])]
     : TARGET_KEYWORDS;
@@ -161,7 +161,7 @@ export default async function PptToPdfPage() {
       'Online PPT to PDF Converter',
       'PPTX to PDF Converter',
     ],
-    url: cms?.canonical_url || 'https://aiaxom.co.in/tools/ppt-to-pdf',
+    url: cms?.canonical_url || 'https://axomai.co.in/tools/ppt-to-pdf',
     description:
       cms?.meta_description ||
       'Free online utility by Axom AI to convert PowerPoint presentations (.pptx, .ppt) into high-quality PDF documents while accurately preserving slide layouts, charts, images, and fonts with zero watermarks.',
@@ -211,21 +211,21 @@ export default async function PptToPdfPage() {
         position: 1,
         name: 'Upload Your PowerPoint File',
         text: 'Drag and drop your .pptx or .ppt file into the converter box above or click to select files from your computer or mobile device.',
-        url: 'https://aiaxom.co.in/tools/ppt-to-pdf#converter',
+        url: 'https://axomai.co.in/tools/ppt-to-pdf#converter',
       },
       {
         '@type': 'HowToStep',
         position: 2,
         name: 'Server-Side Slide Rendering',
         text: 'Click Convert to PDF Now. Our LibreOffice-powered rendering engine processes all slides, charts, images, shapes, and fonts into a pixel-perfect PDF in 2–5 seconds.',
-        url: 'https://aiaxom.co.in/tools/ppt-to-pdf#converter',
+        url: 'https://axomai.co.in/tools/ppt-to-pdf#converter',
       },
       {
         '@type': 'HowToStep',
         position: 3,
         name: 'Download High-Quality PDF',
         text: 'Click Download PDF to save your high-quality, watermark-free PDF document directly to your device.',
-        url: 'https://aiaxom.co.in/tools/ppt-to-pdf#converter',
+        url: 'https://axomai.co.in/tools/ppt-to-pdf#converter',
       },
     ],
   };
@@ -247,9 +247,9 @@ export default async function PptToPdfPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiaxom.co.in/' },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://aiaxom.co.in/tools' },
-      { '@type': 'ListItem', position: 3, name: 'PPT to PDF Converter', item: cms?.canonical_url || 'https://aiaxom.co.in/tools/ppt-to-pdf' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://axomai.co.in/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://axomai.co.in/tools' },
+      { '@type': 'ListItem', position: 3, name: 'PPT to PDF Converter', item: cms?.canonical_url || 'https://axomai.co.in/tools/ppt-to-pdf' },
     ],
   };
 
@@ -257,8 +257,8 @@ export default async function PptToPdfPage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Axom AI',
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
     description: "Axom AI is India and Assam's leading sovereign artificial intelligence and intelligent document processing platform.",
     sameAs: ['https://twitter.com/axom_ai', 'https://github.com/Samarjitkashyp/axom_ai'],
   };

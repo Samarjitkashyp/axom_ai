@@ -420,12 +420,12 @@ def v1_audio_speech(request):
 def manage_keys_api(request):
     """
     Protected endpoint: API key generation and management requires authenticated user login.
-    All developers must generate and manage keys via the Developer Console at https://user.aiaxom.co.in
+    All developers must generate and manage keys via the Developer Console at https://user.axomai.co.in
     """
     if not request.user.is_authenticated:
         return JsonResponse({
             "error": {
-                "message": "Authentication required. Please sign in to the Axom AI Developer Console at https://user.aiaxom.co.in to generate and manage your secret keys.",
+                "message": "Authentication required. Please sign in to the Axom AI Developer Console at https://user.axomai.co.in to generate and manage your secret keys.",
                 "type": "authentication_error",
                 "code": "login_required"
             }

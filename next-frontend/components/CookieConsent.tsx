@@ -41,7 +41,7 @@ function removeAnalyticsCookies() {
   expireCookieStrings(names, window.location.hostname).forEach((c) => { document.cookie = c; });
 }
 
-/** Cookie banner for aiaxom.co.in: strictly necessary cookies always, Google Analytics only after the visitor accepts. */
+/** Cookie banner for axomai.co.in: strictly necessary cookies always, Google Analytics only after the visitor accepts. */
 export default function CookieConsent() {
   const [show, setShow] = useState(false);
   const [customize, setCustomize] = useState(false);

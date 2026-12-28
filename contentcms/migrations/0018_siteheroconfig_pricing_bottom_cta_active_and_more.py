@@ -28,7 +28,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='siteheroconfig',
             name='pricing_bottom_cta_primary_url',
-            field=models.CharField(default='https://chat.aiaxom.co.in/', max_length=300),
+            field=models.CharField(default='https://chat.axomai.co.in/', max_length=300),
         ),
         migrations.AddField(
             model_name='siteheroconfig',
@@ -38,7 +38,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='siteheroconfig',
             name='pricing_bottom_cta_secondary_url',
-            field=models.CharField(default='https://aiaxom.co.in/tools', max_length=300),
+            field=models.CharField(default='https://axomai.co.in/tools', max_length=300),
         ),
         migrations.AddField(
             model_name='siteheroconfig',
@@ -63,7 +63,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='siteheroconfig',
             name='pricing_enterprise_btn_url',
-            field=models.CharField(default='mailto:support@aiaxom.co.in?subject=Enterprise%20and%20Government%20Inquiry%20-%20Axom%20AI', max_length=300),
+            field=models.CharField(default='mailto:support@axomai.co.in?subject=Enterprise%20and%20Government%20Inquiry%20-%20Axom%20AI', max_length=300),
         ),
         migrations.AddField(
             model_name='siteheroconfig',
@@ -88,7 +88,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='siteheroconfig',
             name='pricing_student_btn_url',
-            field=models.CharField(default='mailto:support@aiaxom.co.in?subject=Student%20Discount%20Inquiry%20-%20Axom%20AI', max_length=300),
+            field=models.CharField(default='mailto:support@axomai.co.in?subject=Student%20Discount%20Inquiry%20-%20Axom%20AI', max_length=300),
         ),
         migrations.AddField(
             model_name='siteheroconfig',

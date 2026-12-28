@@ -2,6 +2,23 @@ import os
 import re
 import uuid
 import json
+
+
+
+
+DEFAULT_BREAKTHROUGH_CARDS = [{"number": "01", "badge": "Linguistic Foundation", "title": "Native Assamese Tokenizer", "metrics": "68,096 Vocabulary Tokens • 6.19M Cultural Records", "description": "Engineered 68,096 native Assamese tokens across 6.19M cultural records, eliminating token fragmentation and Bengali character substitution seen in generic global models.", "footer_label": "Research Paper:", "link_text": "Progya Tokenizer Architecture", "link_url": "https://axomai.co.in/research/axomai-brain-progya/", "theme": "fuchsia"}, {"number": "02", "badge": "Generative Voice AI", "title": "24kHz Flow-Matching Voice Synthesis", "metrics": "Studio-Grade 24,000 Hz Audio • Zero Audio Hallucination", "description": "Axom AI Puhor (পোহৰ) delivers studio-grade 24,000 Hz Flow-Matching Diffusion Transformer (DiT) voice synthesis with zero audio hallucination and native Assamese emotional cadence.", "footer_label": "Research Paper:", "link_text": "Puhor Flow-Matching Paper", "link_url": "https://axomai.co.in/research/axomai-voice-puhor/", "theme": "purple"}, {"number": "03", "badge": "Vernacular Speech Recognition", "title": "High-Noise Vernacular Speech Recognition", "metrics": "0.261x Real-Time Factor • Low-Cost CPU Compute", "description": "Axom AI Xuna achieves 0.261x Real-Time Factor (3.8x faster than live speech) on low-cost CPU instances, providing robust transcription across diverse regional accents and high-noise environments.", "footer_label": "Research Paper:", "link_text": "Xuna Conformer Benchmarks", "link_url": "https://axomai.co.in/research/axomai-speech-xuna/", "theme": "sky"}, {"number": "04", "badge": "Neural Translation Bridge", "title": "38.6 BLEU Neural Translation Engine", "metrics": "Grammatical Vibhakti • Classical Orthography Preservation", "description": "Axom AI Xetu achieves 38.6 BLEU on English-Assamese translation benchmarks while strictly preserving grammatical vibhakti, case markers, and classical orthography.", "footer_label": "Research Paper:", "link_text": "Xetu Translation Evaluation", "link_url": "https://axomai.co.in/research/axomai-trans-xetu/", "theme": "emerald"}]
+
+DEFAULT_ADVANTAGE_CARDS = [{"number": "01", "badge": "Linguistic Precision", "title": "Native Assamese Linguistic Sovereignty", "metrics": "99.4% Script Precision • 68,096 Vocabulary Tokens", "description": "Eliminates Bengali script overlap (correcting Bengali ‘র’ contamination into authentic Assamese ‘ৰ’ and ‘ৱ’). Preserves authentic grammatical cases (vibhakti) and classical literary syntax across 6.19 million cultural training tokens.", "footer_label": "Research Model:", "link_text": "Xetu Translation & Progya Tokenizer", "link_url": "https://axomai.co.in/research/axomai-trans-xetu/", "theme": "emerald"}, {"number": "02", "badge": "Vernacular Multimodal", "title": "Proprietary Vernacular Speech & Voice AI", "metrics": "Puhor 24kHz Voice • Xuna Conformer ASR", "description": "First-of-its-kind Flow-Matching Diffusion Transformer voice synthesis delivering studio-grade 24,000 Hz audio with zero hallucination and authentic Assamese emotional cadence, paired with 0.26x Real-Time Factor vernacular speech recognition.", "footer_label": "Research Model:", "link_text": "Puhor Voice & Xuna ASR Models", "link_url": "https://axomai.co.in/research/axomai-voice-puhor/", "theme": "purple"}, {"number": "03", "badge": "Actionable Intelligence", "title": "Verified Public Utility Engines", "metrics": "Zero Hallucination • Deterministic Public Utilities", "description": "Moving beyond open-ended chat prompts to verified public utilities: India's authoritative Axom FuelCheck™ (E5–E100 compatibility across 15+ OEMs with official manual citations) and pedagogical AI Notes Generator with native Microsoft Word (.docx) export for APSC, AHSEC, and SEBA.", "footer_label": "Production Tools:", "link_text": "Explore 20+ Production AI Tools", "link_url": "/tools", "theme": "teal"}, {"number": "04", "badge": "Data Sovereignty & Access", "title": "Sovereign Data Residency & Indian Pricing", "metrics": "DPDP Act 2023 Compliant • ₹0 Free Tier • UPI from ₹199", "description": "Full data residency under Indian jurisdiction with low-latency edge compute. Zero foreign USD credit-card friction — democratizing advanced AI across Assam and Northeast India with genuine ₹0 free tiers and domestic UPI via Razorpay.", "footer_label": "Accessibility:", "link_text": "View Transparent Indian Pricing", "link_url": "/pricing", "theme": "amber"}]
+
+DEFAULT_RESEARCH_MODELS = [{"badge": "2B Foundation LLM", "title": "Axom AI Brain — Progya (প্ৰজ্ঞা)", "subtitle": "2 Billion Parameter Dense Assamese Large Language Model", "description": "Assam’s sovereign 2 Billion parameter dense foundation model. Engineered with 68,096 native Assamese tokens, grounded in 6.19M cultural records, and running on 8 GB CPU inference with strict zero-hallucination guardrails.", "link_text": "Read Model Research", "link_url": "https://axomai.co.in/research/axomai-brain-progya/", "icon": "cpu"}, {"badge": "Full-Duplex Multimodal", "title": "Axom AI Master — XUWOR (সুঁৱৰ)", "subtitle": "Sovereign Conversational Multimodal Intelligence", "description": "The first full-duplex conversational AI ecosystem for Assam, orchestrating low-latency ASR, the 2B cognitive Progya brain, Flow-Matching voice synthesis, and translation under 3.8 GB RAM footprint.", "link_text": "Read Model Research", "link_url": "https://axomai.co.in/research/axomai-multimodal-xuwor/", "icon": "layers"}, {"badge": "Speech & Translation", "title": "Axom AI Xuna (শুনা) & Xetu (সেতু)", "subtitle": "600M Conformer ASR & 200M Translation Engine", "description": "600M parameter hybrid Conformer-CTC speech recognition engine running at 0.261x RTF (3.8x faster than live speech) paired with the 200M Xetu neural bridge achieving 38.6 BLEU with morphological case preservation.", "link_text": "Read Model Research", "link_url": "https://axomai.co.in/research/axomai-speech-xuna/", "icon": "languages"}]
+
+DEFAULT_ENTITY_LINKS = [
+    {"title": "Axom AI Speech — Xuna", "url": "https://axomai.co.in/research/axomai-speech-xuna/"},
+    {"title": "Axom AI Master — XUWOR (সুঁৱৰ)", "url": "https://axomai.co.in/research/axomai-multimodal-xuwor/"},
+    {"title": "Axom AI Brain — Progya (প্ৰজ্ঞা)", "url": "https://axomai.co.in/research/axomai-brain-progya/"},
+    {"title": "Axom AI Voice — Puhor (পোহৰ)", "url": "https://axomai.co.in/research/axomai-voice-puhor/"},
+    {"title": "Axom AI Bridge — Xetu (সেতু)", "url": "https://axomai.co.in/research/axomai-trans-xetu/"},
+]
 from datetime import datetime
 from html.parser import HTMLParser
 from io import BytesIO
@@ -26,7 +43,7 @@ from .models import (
     LandingFeature,
     LandingUseCase,
     Testimonial,
-    LandingFAQ,
+    LandingFAQ, HomeFAQ,
     FAQPageConfig,
     SiteSEOSetting,
     LandingPricingPlan,
@@ -239,7 +256,7 @@ def login_view(request):
             if user_lock.get('is_locked'):
                 lockout_info = user_lock
                 h, m = user_lock['hours'], user_lock['mins']
-                error = f"Security Lockout Active: Account '{u}' is locked for 24 hours ({h}h {m}m remaining). Contact administrator at support@aiaxom.co.in."
+                error = f"Security Lockout Active: Account '{u}' is locked for 24 hours ({h}h {m}m remaining). Contact administrator at support@axomai.co.in."
                 return render(request, 'contentcms/login.html', {
                     'error': error,
                     'is_locked': True,
@@ -292,10 +309,12 @@ def logout_view(request):
 
 @content_admin_required
 def dashboard(request):
+    from django.db.models import Count
     hero = SiteHeroConfig.objects.filter(is_active=True).first()
     banner = AnnouncementBanner.objects.first()
     articles_count = InsightArticle.objects.count()
     published_articles = InsightArticle.objects.filter(is_published=True).count()
+    draft_articles = max(0, articles_count - published_articles)
     features_count = LandingFeature.objects.filter(is_active=True).count()
     usecases_count = LandingUseCase.objects.filter(is_active=True).count()
     testimonials_count = Testimonial.objects.filter(is_active=True).count()
@@ -303,32 +322,49 @@ def dashboard(request):
     recent_articles = InsightArticle.objects.all()[:5]
     seo = SiteSEOSetting.objects.first()
 
+    cat_map = dict(InsightArticle.CATEGORY_CHOICES) if hasattr(InsightArticle, 'CATEGORY_CHOICES') else {}
+    cat_qs = InsightArticle.objects.values('category').annotate(total=Count('id')).order_by('-total')
+    category_labels = [cat_map.get(r['category'], r['category'] or 'Other') for r in cat_qs]
+    category_counts = [r['total'] for r in cat_qs]
+
     context = {
         'active': 'dashboard',
         'hero': hero,
         'banner': banner,
         'articles_count': articles_count,
         'published_articles': published_articles,
+        'draft_articles': draft_articles,
         'features_count': features_count,
         'usecases_count': usecases_count,
         'testimonials_count': testimonials_count,
         'faqs_count': faqs_count,
         'recent_articles': recent_articles,
         'seo': seo,
+        'category_labels_json': json.dumps(category_labels),
+        'category_counts_json': json.dumps(category_counts),
     }
     return render(request, 'contentcms/dashboard.html', context)
 
 
 @content_admin_required
+
+
 def hero_editor(request):
     hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
     banner, _ = AnnouncementBanner.objects.get_or_create(id=1)
     logos = PartnerLogo.objects.all().order_by('order', 'id')
+    try:
+        entity_links = json.loads(hero.entity_links_json) if hero.entity_links_json else DEFAULT_ENTITY_LINKS
+        if not isinstance(entity_links, list):
+            entity_links = DEFAULT_ENTITY_LINKS
+    except Exception:
+        entity_links = DEFAULT_ENTITY_LINKS
     return render(request, 'contentcms/hero_editor.html', {
         'active': 'hero',
         'hero': hero,
         'banner': banner,
         'logos': logos,
+        'entity_links_json': json.dumps(entity_links, ensure_ascii=False),
     })
 
 
@@ -350,6 +386,7 @@ def save_hero_api(request):
         hero.cta_secondary_url = data.get('cta_secondary_url', hero.cta_secondary_url)
         hero.trust_badge_1 = data.get('trust_badge_1', hero.trust_badge_1)
         hero.trust_badge_2 = data.get('trust_badge_2', hero.trust_badge_2)
+        hero.hero_bg_image_url = data.get('hero_bg_image_url', hero.hero_bg_image_url)
         hero.logo_strip_headline = data.get('logo_strip_headline', hero.logo_strip_headline)
         if 'logo_strip_active' in data:
             hero.logo_strip_active = bool(data.get('logo_strip_active'))
@@ -357,6 +394,11 @@ def save_hero_api(request):
         hero.entity_verified_text = data.get('entity_verified_text', hero.entity_verified_text)
         hero.entity_heading = data.get('entity_heading', hero.entity_heading)
         hero.entity_description = data.get('entity_description', hero.entity_description)
+        if 'entity_links_heading' in data:
+            hero.entity_links_heading = data.get('entity_links_heading', hero.entity_links_heading)
+        if 'entity_links' in data and isinstance(data['entity_links'], list):
+            cleaned_links = [{'title': str(x.get('title', '')).strip(), 'url': str(x.get('url', '')).strip()} for x in data['entity_links'] if isinstance(x, dict) and str(x.get('title', '')).strip()]
+            hero.entity_links_json = json.dumps(cleaned_links, ensure_ascii=False)
         hero.entity_attr1_label = data.get('entity_attr1_label', hero.entity_attr1_label)
         hero.entity_attr1_value = data.get('entity_attr1_value', hero.entity_attr1_value)
         hero.entity_attr2_label = data.get('entity_attr2_label', hero.entity_attr2_label)
@@ -824,7 +866,7 @@ def save_feature_api(request):
         feature.badge = data.get('badge', '').strip()
         feature.icon_class = data.get('icon_class', 'fa-solid fa-wand-magic-sparkles').strip()
         feature.gradient_color = data.get('gradient_color', 'from-purple-500 to-indigo-500').strip()
-        feature.action_url = data.get('action_url', 'https://aiaxom.co.in/tools').strip()
+        feature.action_url = data.get('action_url', 'https://axomai.co.in/tools').strip()
         feature.order = int(data.get('order', 0))
         if 'is_active' in data:
             feature.is_active = bool(data.get('is_active'))
@@ -894,23 +936,54 @@ def save_usecase_api(request):
         usecase.audience_key = data.get('audience_key', slugify(tab_title))
         usecase.icon_class = data.get('icon_class', 'fa-solid fa-graduation-cap').strip()
         
-        # Card 1
-        usecase.card_1_title = data.get('card_1_title', '').strip()
-        usecase.card_1_desc = data.get('card_1_desc', '').strip()
-        usecase.card_1_icon = data.get('card_1_icon', 'fa-solid fa-graduation-cap').strip()
-        usecase.card_1_color = data.get('card_1_color', 'text-fuchsia-400').strip()
+        if isinstance(data.get('cards'), list):
+            clean_cards = []
+            for idx, c in enumerate(data.get('cards')):
+                if not isinstance(c, dict):
+                    continue
+                clean_cards.append({
+                    'title': str(c.get('title', '')).strip() or f'Card {idx + 1}',
+                    'desc': str(c.get('desc', '')).strip(),
+                    'icon': str(c.get('icon', 'fa-solid fa-star')).strip() or 'fa-solid fa-star',
+                    'color': str(c.get('color', 'text-indigo-600')).strip() or 'text-indigo-600',
+                    'badge': str(c.get('badge', '')).strip(),
+                    'action_text': str(c.get('action_text', '')).strip(),
+                    'action_url': str(c.get('action_url', '')).strip(),
+                })
+            usecase.cards_json = clean_cards
+            if len(clean_cards) > 0:
+                usecase.card_1_title = clean_cards[0]['title']
+                usecase.card_1_desc = clean_cards[0]['desc']
+                usecase.card_1_icon = clean_cards[0]['icon']
+                usecase.card_1_color = clean_cards[0]['color']
+            if len(clean_cards) > 1:
+                usecase.card_2_title = clean_cards[1]['title']
+                usecase.card_2_desc = clean_cards[1]['desc']
+                usecase.card_2_icon = clean_cards[1]['icon']
+                usecase.card_2_color = clean_cards[1]['color']
+            if len(clean_cards) > 2:
+                usecase.card_3_title = clean_cards[2]['title']
+                usecase.card_3_desc = clean_cards[2]['desc']
+                usecase.card_3_icon = clean_cards[2]['icon']
+                usecase.card_3_color = clean_cards[2]['color']
+        else:
+            # Card 1
+            usecase.card_1_title = data.get('card_1_title', '').strip()
+            usecase.card_1_desc = data.get('card_1_desc', '').strip()
+            usecase.card_1_icon = data.get('card_1_icon', 'fa-solid fa-graduation-cap').strip()
+            usecase.card_1_color = data.get('card_1_color', 'text-fuchsia-400').strip()
 
-        # Card 2
-        usecase.card_2_title = data.get('card_2_title', '').strip()
-        usecase.card_2_desc = data.get('card_2_desc', '').strip()
-        usecase.card_2_icon = data.get('card_2_icon', 'fa-solid fa-file-pdf').strip()
-        usecase.card_2_color = data.get('card_2_color', 'text-purple-400').strip()
+            # Card 2
+            usecase.card_2_title = data.get('card_2_title', '').strip()
+            usecase.card_2_desc = data.get('card_2_desc', '').strip()
+            usecase.card_2_icon = data.get('card_2_icon', 'fa-solid fa-file-pdf').strip()
+            usecase.card_2_color = data.get('card_2_color', 'text-purple-400').strip()
 
-        # Card 3
-        usecase.card_3_title = data.get('card_3_title', '').strip()
-        usecase.card_3_desc = data.get('card_3_desc', '').strip()
-        usecase.card_3_icon = data.get('card_3_icon', 'fa-solid fa-pen-nib').strip()
-        usecase.card_3_color = data.get('card_3_color', 'text-pink-400').strip()
+            # Card 3
+            usecase.card_3_title = data.get('card_3_title', '').strip()
+            usecase.card_3_desc = data.get('card_3_desc', '').strip()
+            usecase.card_3_icon = data.get('card_3_icon', 'fa-solid fa-pen-nib').strip()
+            usecase.card_3_color = data.get('card_3_color', 'text-pink-400').strip()
 
         usecase.order = int(data.get('order', 0))
         if 'is_active' in data:
@@ -1129,7 +1202,7 @@ DEFAULT_PRICING_FAQS = [
     },
     {
         'question': 'Are there discounts for students, educators, and schools in Assam?',
-        'answer': 'Yes! We offer special educational programs and group subsidies for students and educational institutions across Assam and the Northeast. Reach out to support@aiaxom.co.in with your institutional email or student ID to unlock academic pricing.',
+        'answer': 'Yes! We offer special educational programs and group subsidies for students and educational institutions across Assam and the Northeast. Reach out to support@axomai.co.in with your institutional email or student ID to unlock academic pricing.',
         'order': 8,
     },
     {
@@ -1379,7 +1452,7 @@ def save_pricing_plan_api(request):
         plan.yearly_price = int(data.get('yearly_price', 0))
         plan.monthly_words = data.get('monthly_words', '5,000 words').strip()
         plan.cta_text = data.get('cta_text', 'Get Started Free').strip()
-        plan.cta_url = data.get('cta_url', 'https://chat.aiaxom.co.in').strip()
+        plan.cta_url = data.get('cta_url', 'https://chat.axomai.co.in').strip()
         plan.is_featured = bool(data.get('is_featured', False))
         plan.features_list = data.get('features_list', '').strip()
         plan.order = int(data.get('order', 0))
@@ -1533,7 +1606,7 @@ def header_settings_page(request):
             'description': 'Assamese & Multilingual AI Chat Workspace',
             'icon_class': 'fa-solid fa-brain',
             'color_class': 'text-fuchsia-400',
-            'url': 'https://chat.aiaxom.co.in/',
+            'url': 'https://chat.axomai.co.in/',
             'category': 'AI Assistants',
         },
         {
@@ -1541,7 +1614,7 @@ def header_settings_page(request):
             'description': 'Browse all 34+ AI & PDF tools',
             'icon_class': 'fa-solid fa-cubes',
             'color_class': 'text-emerald-400',
-            'url': 'https://aiaxom.co.in/tools',
+            'url': 'https://axomai.co.in/tools',
             'category': 'AI Assistants',
         },
     ]
@@ -1552,7 +1625,7 @@ def header_settings_page(request):
         parts = raw_icon.split()
         color_cls = next((p for p in parts if p.startswith('text-')), 'text-fuchsia-400')
         icon_cls = ' '.join(p for p in parts if not p.startswith('text-')) or 'fa-solid fa-sparkles'
-        t_url = meta.get('target_url') or f"https://aiaxom.co.in/tools/{slug}"
+        t_url = meta.get('target_url') or f"https://axomai.co.in/tools/{slug}"
         if t_url not in seen_urls:
             seen_urls.add(t_url)
             quick_tools.append({
@@ -1567,9 +1640,9 @@ def header_settings_page(request):
     try:
         from superadmin.models import AITool
         for t in AITool.objects.filter(is_active=True).order_by('order', 'id'):
-            t_url = t.custom_url or f"https://aiaxom.co.in/tools/{t.slug}"
+            t_url = t.custom_url or f"https://axomai.co.in/tools/{t.slug}"
             if t_url.startswith('/'):
-                t_url = f"https://aiaxom.co.in{t_url}"
+                t_url = f"https://axomai.co.in{t_url}"
             if t_url not in seen_urls:
                 seen_urls.add(t_url)
                 quick_tools.append({
@@ -1636,7 +1709,7 @@ def upload_brand_logo_api(request):
         if not f:
             return JsonResponse({'success': False, 'error': 'No file uploaded.'}, status=400)
         ext = os.path.splitext(f.name)[1].lower()
-        if ext not in ['.png', '.jpg', '.jpeg', '.webp', '.svg']:
+        if ext not in ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.avif']:
             return JsonResponse({'success': False, 'error': f'Unsupported file type {ext}.'}, status=400)
         
         filename = f"logo_{uuid.uuid4().hex[:8]}{ext}"
@@ -2075,7 +2148,7 @@ def _ensure_default_faqs():
         },
         {
             "question": "How can I contact customer support if I face an issue?",
-            "answer": "You can reach our support team via email at support@aiaxom.co.in or samarjitkashyp@aiaxom.co.in. Paid plan users also enjoy priority WhatsApp support and dedicated account management.",
+            "answer": "You can reach our support team via email at support@axomai.co.in or samarjitkashyp@axomai.co.in. Paid plan users also enjoy priority WhatsApp support and dedicated account management.",
             "category": "general",
             "order": 15,
             "show_on_homepage": False,
@@ -2136,9 +2209,9 @@ def save_faq_page_config_api(request):
         config.support_box_title = data.get('support_box_title', 'Still have questions?').strip()
         config.support_box_desc = data.get('support_box_desc', '').strip()
         config.support_button_text = data.get('support_button_text', 'Contact Support').strip()
-        config.support_button_url = data.get('support_button_url', 'https://user.aiaxom.co.in/support/').strip()
+        config.support_button_url = data.get('support_button_url', 'https://user.axomai.co.in/support/').strip()
         config.chat_button_text = data.get('chat_button_text', 'Ask Axom AI').strip()
-        config.chat_button_url = data.get('chat_button_url', 'https://chat.aiaxom.co.in').strip()
+        config.chat_button_url = data.get('chat_button_url', 'https://chat.axomai.co.in').strip()
         config.save()
         return JsonResponse({'success': True, 'message': 'FAQ Page configuration saved successfully!'})
     except Exception as e:
@@ -2453,7 +2526,7 @@ def converter_tool_editor(request, tool_slug):
         'name': config.tool_name,
         'icon': 'fa-solid fa-file-pdf text-red-400',
         'badge': 'Hero, How-To, Specs & FAQs',
-        'target_url': f'https://aiaxom.co.in/tools/{tool_slug}',
+        'target_url': f'https://axomai.co.in/tools/{tool_slug}',
     })
 
     return render(request, 'contentcms/converter_tool_editor.html', {
@@ -2759,7 +2832,7 @@ def upload_converter_tool_og_image_api(request, tool_slug=None):
         saved_rel_path = default_storage.save(filename, ContentFile(file_bytes))
 
         # Absolute URL
-        full_url = f"https://aiaxom.co.in/media/{saved_rel_path}"
+        full_url = f"https://axomai.co.in/media/{saved_rel_path}"
 
         # Update specific models directly if known slug
         if resolved_slug == 'about':
@@ -3084,14 +3157,14 @@ def get_landing_content_payload():
                 'title': hero.pricing_student_title if hero else 'Student & Academic Rebates',
                 'desc': hero.pricing_student_desc if hero else 'Are you a student preparing for APSC, UPSC, Assam Police, or studying at Gauhati University, Cotton University, Tezpur University, or IIT Guwahati? We provide special educational subsidies and group lab licensing across Assam.',
                 'btn_text': hero.pricing_student_btn_text if hero else 'Request Student Discount',
-                'btn_url': hero.pricing_student_btn_url if hero else 'mailto:support@aiaxom.co.in?subject=Student%20Discount%20Inquiry%20-%20Axom%20AI',
+                'btn_url': hero.pricing_student_btn_url if hero else 'mailto:support@axomai.co.in?subject=Student%20Discount%20Inquiry%20-%20Axom%20AI',
             },
             'enterprise': {
                 'badge': hero.pricing_enterprise_badge if hero else 'Enterprises & Government',
                 'title': hero.pricing_enterprise_title if hero else 'Custom LLM & Sovereign AI',
                 'desc': hero.pricing_enterprise_desc if hero else 'Need on-premise private deployment, customized RAG knowledge bases for regional government departments, news agencies, or bank compliant Assamese document pipelines? Our Guwahati engineering team builds turnkey solutions.',
                 'btn_text': hero.pricing_enterprise_btn_text if hero else 'Talk to Enterprise Sales',
-                'btn_url': hero.pricing_enterprise_btn_url if hero else 'mailto:support@aiaxom.co.in?subject=Enterprise%20and%20Government%20Inquiry%20-%20Axom%20AI',
+                'btn_url': hero.pricing_enterprise_btn_url if hero else 'mailto:support@axomai.co.in?subject=Enterprise%20and%20Government%20Inquiry%20-%20Axom%20AI',
             },
         },
         'pricing_bottom_cta': {
@@ -3099,9 +3172,9 @@ def get_landing_content_payload():
             'heading': hero.pricing_bottom_cta_heading if hero else 'Experience the Future of Assamese AI',
             'subheading': hero.pricing_bottom_cta_subheading if hero else 'Join thousands of students, researchers, creators and businesses across Assam accelerating their workflow with Axom AI.',
             'primary_btn_text': hero.pricing_bottom_cta_primary_text if hero else 'Start Chatting Free',
-            'primary_btn_url': hero.pricing_bottom_cta_primary_url if hero else 'https://chat.aiaxom.co.in/',
+            'primary_btn_url': hero.pricing_bottom_cta_primary_url if hero else 'https://chat.axomai.co.in/',
             'secondary_btn_text': hero.pricing_bottom_cta_secondary_text if hero else 'Explore 20+ Tools',
-            'secondary_btn_url': hero.pricing_bottom_cta_secondary_url if hero else 'https://aiaxom.co.in/tools',
+            'secondary_btn_url': hero.pricing_bottom_cta_secondary_url if hero else 'https://axomai.co.in/tools',
         },
         'pricing_faqs': {
             'badge': hero.pricing_faq_badge if hero else 'Pricing FAQ',
@@ -3780,7 +3853,7 @@ def upload_contact_og_image_api(request):
         file_id = uuid.uuid4().hex[:8]
         filename = f"cms/og_images/contact_og_{file_id}.jpg"
         saved_rel_path = default_storage.save(filename, ContentFile(file_bytes))
-        full_url = f"https://aiaxom.co.in/media/{saved_rel_path}"
+        full_url = f"https://axomai.co.in/media/{saved_rel_path}"
 
         # Update ContactPageConfig immediately
         config = ensure_contact_defaults()
@@ -4310,3 +4383,245 @@ def toggle_terms_faq_api(request, faq_id):
 
 
 
+
+
+@content_admin_required
+def research_models_page(request):
+    hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+    try:
+        items = json.loads(hero.research_models_json) if hero.research_models_json else DEFAULT_RESEARCH_MODELS
+        if not isinstance(items, list):
+            items = DEFAULT_RESEARCH_MODELS
+    except Exception:
+        items = DEFAULT_RESEARCH_MODELS
+    return render(request, 'contentcms/research_models.html', {
+        'active': 'research_models',
+        'hero': hero,
+        'research_models_json': json.dumps(items, ensure_ascii=False),
+    })
+
+
+@content_admin_required
+@require_POST
+def save_research_models_api(request):
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+        if 'research_section_active' in data:
+            hero.research_section_active = bool(data.get('research_section_active'))
+        for f in ['research_badge', 'research_title_prefix', 'research_title_highlight', 'research_subtitle', 'research_cta_text', 'research_cta_url']:
+            if f in data:
+                setattr(hero, f, str(data.get(f, '')).strip())
+        if 'items' in data and isinstance(data['items'], list):
+            cleaned = []
+            for item in data['items']:
+                if not isinstance(item, dict):
+                    continue
+                title = str(item.get('title', '')).strip()
+                if not title:
+                    continue
+                cleaned.append({
+                    'badge': str(item.get('badge', '')).strip(),
+                    'title': title,
+                    'subtitle': str(item.get('subtitle', '')).strip(),
+                    'description': str(item.get('description', '')).strip(),
+                    'link_text': str(item.get('link_text', 'Read Model Research')).strip() or 'Read Model Research',
+                    'link_url': str(item.get('link_url', 'https://axomai.co.in/research/')).strip() or 'https://axomai.co.in/research/',
+                    'icon': str(item.get('icon', 'cpu')).strip() or 'cpu',
+                })
+            hero.research_models_json = json.dumps(cleaned, ensure_ascii=False)
+        hero.save()
+        return JsonResponse({'success': True, 'message': 'Research models updated successfully!'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@content_admin_required
+def strategic_advantage_page(request):
+    hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+    try:
+        cards = json.loads(hero.advantage_cards_json) if hero.advantage_cards_json else DEFAULT_ADVANTAGE_CARDS
+        if not isinstance(cards, list):
+            cards = DEFAULT_ADVANTAGE_CARDS
+    except Exception:
+        cards = DEFAULT_ADVANTAGE_CARDS
+    return render(request, 'contentcms/strategic_advantage.html', {
+        'active': 'strategic_advantage',
+        'hero': hero,
+        'advantage_cards_json': json.dumps(cards, ensure_ascii=False),
+    })
+
+
+@content_admin_required
+@require_POST
+def save_strategic_advantage_api(request):
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+        if 'advantage_section_active' in data:
+            hero.advantage_section_active = bool(data.get('advantage_section_active'))
+        for f in ['advantage_badge', 'advantage_title_prefix', 'advantage_title_highlight', 'advantage_subtitle']:
+            if f in data:
+                setattr(hero, f, str(data.get(f, '')).strip())
+        if 'items' in data and isinstance(data['items'], list):
+            cleaned = []
+            for idx, item in enumerate(data['items'], start=1):
+                if not isinstance(item, dict):
+                    continue
+                title = str(item.get('title', '')).strip()
+                if not title:
+                    continue
+                cleaned.append({
+                    'number': str(item.get('number', f'{idx:02d}')).strip() or f'{idx:02d}',
+                    'badge': str(item.get('badge', '')).strip(),
+                    'title': title,
+                    'metrics': str(item.get('metrics', '')).strip(),
+                    'description': str(item.get('description', '')).strip(),
+                    'footer_label': str(item.get('footer_label', 'Learn More:')).strip() or 'Learn More:',
+                    'link_text': str(item.get('link_text', 'Explore')).strip() or 'Explore',
+                    'link_url': str(item.get('link_url', '/')).strip() or '/',
+                    'theme': str(item.get('theme', 'emerald')).strip() or 'emerald',
+                })
+            hero.advantage_cards_json = json.dumps(cleaned, ensure_ascii=False)
+        hero.save()
+        return JsonResponse({'success': True, 'message': 'Strategic Advantage section updated successfully!'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@content_admin_required
+def breakthroughs_page(request):
+    hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+    try:
+        cards = json.loads(hero.breakthroughs_cards_json) if hero.breakthroughs_cards_json else DEFAULT_BREAKTHROUGH_CARDS
+        if not isinstance(cards, list):
+            cards = DEFAULT_BREAKTHROUGH_CARDS
+    except Exception:
+        cards = DEFAULT_BREAKTHROUGH_CARDS
+    return render(request, 'contentcms/breakthroughs.html', {
+        'active': 'breakthroughs',
+        'hero': hero,
+        'breakthroughs_cards_json': json.dumps(cards, ensure_ascii=False),
+    })
+
+
+@content_admin_required
+@require_POST
+def save_breakthroughs_api(request):
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+        if 'breakthroughs_section_active' in data:
+            hero.breakthroughs_section_active = bool(data.get('breakthroughs_section_active'))
+        for f in ['breakthroughs_badge', 'breakthroughs_title_prefix', 'breakthroughs_title_highlight', 'breakthroughs_subtitle', 'breakthroughs_cta_text', 'breakthroughs_cta_url']:
+            if f in data:
+                setattr(hero, f, str(data.get(f, '')).strip())
+        if 'items' in data and isinstance(data['items'], list):
+            cleaned = []
+            for idx, item in enumerate(data['items'], start=1):
+                if not isinstance(item, dict):
+                    continue
+                title = str(item.get('title', '')).strip()
+                if not title:
+                    continue
+                cleaned.append({
+                    'number': str(item.get('number', f'{idx:02d}')).strip() or f'{idx:02d}',
+                    'badge': str(item.get('badge', '')).strip(),
+                    'title': title,
+                    'metrics': str(item.get('metrics', '')).strip(),
+                    'description': str(item.get('description', '')).strip(),
+                    'footer_label': str(item.get('footer_label', 'Research Paper:')).strip() or 'Research Paper:',
+                    'link_text': str(item.get('link_text', 'Read Paper')).strip() or 'Read Paper',
+                    'link_url': str(item.get('link_url', 'https://axomai.co.in/research/')).strip() or 'https://axomai.co.in/research/',
+                    'theme': str(item.get('theme', 'fuchsia')).strip() or 'fuchsia',
+                })
+            hero.breakthroughs_cards_json = json.dumps(cleaned, ensure_ascii=False)
+        hero.save()
+        return JsonResponse({'success': True, 'message': 'Research Breakthroughs section updated successfully!'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+
+@content_admin_required
+def homepage_faqs_page(request):
+    hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+    faqs = HomeFAQ.objects.all().order_by('order', 'id')
+    return render(request, 'contentcms/homepage_faqs.html', {
+        'active': 'homepage_faqs',
+        'hero': hero,
+        'faqs': faqs,
+    })
+
+
+@content_admin_required
+@require_POST
+def save_homepage_faqs_header_api(request):
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        hero, _ = SiteHeroConfig.objects.get_or_create(id=1)
+        hero.home_faq_active = bool(data.get('home_faq_active', True))
+        hero.home_faq_badge = data.get('home_faq_badge', hero.home_faq_badge).strip()
+        hero.home_faq_title = data.get('home_faq_title', hero.home_faq_title).strip()
+        hero.home_faq_title_highlight = data.get('home_faq_title_highlight', hero.home_faq_title_highlight).strip()
+        hero.home_faq_description = data.get('home_faq_description', hero.home_faq_description).strip()
+        hero.home_faq_show_support = bool(data.get('home_faq_show_support', True))
+        hero.home_faq_support_badge_top = data.get('home_faq_support_badge_top', hero.home_faq_support_badge_top).strip()
+        hero.home_faq_support_location = data.get('home_faq_support_location', hero.home_faq_support_location).strip()
+        hero.home_faq_support_category = data.get('home_faq_support_category', hero.home_faq_support_category).strip()
+        hero.home_faq_support_title = data.get('home_faq_support_title', hero.home_faq_support_title).strip()
+        hero.home_faq_support_desc = data.get('home_faq_support_desc', hero.home_faq_support_desc).strip()
+        hero.home_faq_chat_btn_text = data.get('home_faq_chat_btn_text', hero.home_faq_chat_btn_text).strip()
+        hero.home_faq_chat_btn_url = data.get('home_faq_chat_btn_url', hero.home_faq_chat_btn_url).strip()
+        hero.home_faq_email_btn_text = data.get('home_faq_email_btn_text', hero.home_faq_email_btn_text).strip()
+        hero.home_faq_email_btn_url = data.get('home_faq_email_btn_url', hero.home_faq_email_btn_url).strip()
+        hero.save()
+        return JsonResponse({'success': True, 'message': 'Homepage FAQ settings saved successfully!'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@content_admin_required
+@require_POST
+def save_homepage_faq_api(request):
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        fid = data.get('id')
+        faq = get_object_or_404(HomeFAQ, id=fid) if fid else HomeFAQ()
+        q = data.get('question', '').strip()
+        a = data.get('answer', '').strip()
+        if not q or not a:
+            return JsonResponse({'success': False, 'error': 'Question and Answer are required'}, status=400)
+        faq.question = q
+        faq.answer = a
+        faq.category = data.get('category', 'general').strip() or 'general'
+        faq.order = int(data.get('order', 0))
+        if 'is_active' in data:
+            faq.is_active = bool(data.get('is_active'))
+        faq.save()
+        return JsonResponse({'success': True, 'message': 'Homepage FAQ saved successfully!'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@content_admin_required
+@require_POST
+def toggle_homepage_faq_api(request, faq_id):
+    try:
+        faq = get_object_or_404(HomeFAQ, id=faq_id)
+        faq.is_active = not faq.is_active
+        faq.save()
+        return JsonResponse({'success': True, 'is_active': faq.is_active, 'message': 'Status updated.'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@content_admin_required
+@require_POST
+def delete_homepage_faq_api(request, faq_id):
+    try:
+        faq = get_object_or_404(HomeFAQ, id=faq_id)
+        faq.delete()
+        return JsonResponse({'success': True, 'message': 'Homepage FAQ deleted.'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)

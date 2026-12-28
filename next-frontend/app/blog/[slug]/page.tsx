@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   }
 
   const { article } = data;
-  const canonicalUrl = `https://aiaxom.co.in/blog/${article.slug}/`;
-  const ogImage = article.cover_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = `https://axomai.co.in/blog/${article.slug}/`;
+  const ogImage = article.cover_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: article.title,   // the root layout adds " | Axom AI"
@@ -89,8 +89,8 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   }
 
   const { article, related_articles } = data;
-  const canonicalUrl = `https://aiaxom.co.in/blog/${article.slug}/`;
-  const coverImage = article.cover_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = `https://axomai.co.in/blog/${article.slug}/`;
+  const coverImage = article.cover_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   // Article Schema JSON-LD
   const articleSchema = {
@@ -110,7 +110,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       name: 'Axom AI',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in/static/dist/hero/assam.avif',
       },
     },
     mainEntityOfPage: {
@@ -128,13 +128,13 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://aiaxom.co.in/blog/',
+        item: 'https://axomai.co.in/blog/',
       },
       {
         '@type': 'ListItem',

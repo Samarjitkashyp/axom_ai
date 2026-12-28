@@ -45,7 +45,7 @@ def _origin_ok(request):
     if not origin:
         return True
     host = (urlparse(origin).hostname or '').lower()
-    return host == 'aiaxom.co.in' or host.endswith('.aiaxom.co.in') or (settings.DEBUG and host in ('localhost', '127.0.0.1'))
+    return host in ('axomai.co.in', 'axomai.co.in') or host.endswith('.axomai.co.in') or host.endswith('.axomai.co.in') or (settings.DEBUG and host in ('localhost', '127.0.0.1'))
 
 
 def _visitor_ip(request):
@@ -83,11 +83,11 @@ def send_contact_notification(msg):
     label = CATEGORIES.get(msg.category, msg.category)
     subject = '[Axom AI Contact] %s - %s (%s)' % (label, _one_line(msg.subject or msg.name, 120), msg.ticket)
     body = (
-        'New message from the contact form on aiaxom.co.in\n\n'
+        'New message from the contact form on axomai.co.in\n\n'
         'Ticket:   %s\nName:     %s\nEmail:    %s\nPhone:    %s\nCategory: %s\nSubject:  %s\nReceived: %s\n\n'
         'Message:\n%s\n\n'
         '--\nReply to this e-mail to answer the visitor (Reply-To is set to their address).\n'
-        'Manage it in the admin panel: https://admin.aiaxom.co.in/axomai-admin/contact-messages/\n'
+        'Manage it in the admin panel: https://admin.axomai.co.in/axomai-admin/contact-messages/\n'
     ) % (msg.ticket, msg.name, msg.email, msg.phone or '-', label, msg.subject or '-', timezone.localtime(msg.created_at).strftime('%d %b %Y %H:%M %Z'), msg.message)
     try:
         EmailMessage(subject=subject, body=body, to=[to], reply_to=[msg.email] if EMAIL_RE.match(msg.email) else None).send(fail_silently=False)
@@ -111,8 +111,8 @@ def send_visitor_confirmation(msg):
 
     label = CATEGORIES.get(msg.category, msg.category)
     subject = f"Inquiry Received [Ticket #{msg.ticket}]: {_one_line(msg.subject or label, 80)} — Axom AI"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Axom AI Support <support@aiaxom.co.in>')
-    support_email = (getattr(settings, 'CONTACT_TO_EMAIL', '') or 'support@aiaxom.co.in').strip()
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Axom AI Support <support@axomai.co.in>')
+    support_email = (getattr(settings, 'CONTACT_TO_EMAIL', '') or 'support@axomai.co.in').strip()
 
     name_escaped = html.escape(msg.name or 'Valued User')
     ticket_escaped = html.escape(msg.ticket or '')
@@ -147,7 +147,7 @@ Our regional support team in Guwahati reviews inquiries in the order received:
 
 NEED INSTANT ASSISTANCE?
 You can converse with our AI models directly in English or Assamese anytime at:
-https://chat.aiaxom.co.in
+https://chat.axomai.co.in
 
 If you need to provide additional context, attachments, or screenshots, simply reply directly to this email.
 
@@ -156,7 +156,7 @@ Warm regards,
 Samarjit Kashyap
 Founder & Lead AI Architect, Axom AI
 Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001)
-Website: https://aiaxom.co.in
+Website: https://axomai.co.in
 Support Desk: {support_email}
 
 --
@@ -276,7 +276,7 @@ Confidentiality & Data Privacy: Axom AI is committed to 100% Indian Data Soverei
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 26px 0 16px 0;">
                 <tr>
                   <td align="center">
-                    <a href="https://chat.aiaxom.co.in/" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); color: #ffffff; font-size: 13.5px; font-weight: 800; text-decoration: none; padding: 13px 32px; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4); text-align: center; letter-spacing: 0.2px;">
+                    <a href="https://chat.axomai.co.in/" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); color: #ffffff; font-size: 13.5px; font-weight: 800; text-decoration: none; padding: 13px 32px; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4); text-align: center; letter-spacing: 0.2px;">
                       Open Axom AI Web App &rarr;
                     </a>
                   </td>
@@ -304,7 +304,7 @@ Confidentiality & Data Privacy: Axom AI is committed to 100% Indian Data Soverei
                 Axom AI &bull; Assam's Premier Sovereign Artificial Intelligence Platform &bull; DPDP Act 2023 Compliant
               </p>
               <p style="margin: 0 0 6px 0;">
-                Official Support: <a href="mailto:{support_email}" style="color: #10b981; text-decoration: none;">{support_email}</a> &bull; Web: <a href="https://aiaxom.co.in" style="color: #38bdf8; text-decoration: none;">aiaxom.co.in</a>
+                Official Support: <a href="mailto:{support_email}" style="color: #10b981; text-decoration: none;">{support_email}</a> &bull; Web: <a href="https://axomai.co.in" style="color: #38bdf8; text-decoration: none;">axomai.co.in</a>
               </p>
               <p style="margin: 0; color: #475569;">
                 &copy; 2026 Axom AI Technologies. All rights reserved.
@@ -382,11 +382,11 @@ def contact_submit_api(request):
     ip = _visitor_ip(request)
     now = timezone.now()
     if ip and ContactMessage.objects.filter(ip=ip, created_at__gte=now - timedelta(hours=1)).count() >= PER_IP_PER_HOUR:
-        return _fail('You have sent several messages already. Please try again in an hour or write to support@aiaxom.co.in.', 429)
+        return _fail('You have sent several messages already. Please try again in an hour or write to support@axomai.co.in.', 429)
     if ContactMessage.objects.filter(email__iexact=email, created_at__gte=now - timedelta(hours=1)).count() >= PER_EMAIL_PER_HOUR:
-        return _fail('You have sent several messages already. Please try again in an hour or write to support@aiaxom.co.in.', 429)
+        return _fail('You have sent several messages already. Please try again in an hour or write to support@axomai.co.in.', 429)
     if ContactMessage.objects.filter(created_at__gte=now - timedelta(days=1)).count() >= PER_DAY_TOTAL:
-        return _fail('Our contact desk is very busy right now. Please write to support@aiaxom.co.in.', 429)
+        return _fail('Our contact desk is very busy right now. Please write to support@axomai.co.in.', 429)
 
     if settings.TURNSTILE_SECRET_KEY:
         token = str(data.get('cf_token') or '').strip()
@@ -396,7 +396,7 @@ def contact_submit_api(request):
             human = verify_turnstile(token, ip)
         except (requests.RequestException, ValueError):
             log.exception('Turnstile verification could not be reached')
-            return _fail('The verification service is not reachable right now. Please try again in a minute or write to support@aiaxom.co.in.', 503)
+            return _fail('The verification service is not reachable right now. Please try again in a minute or write to support@axomai.co.in.', 503)
         if not human:
             return _fail('The verification failed. Please try again.')
 

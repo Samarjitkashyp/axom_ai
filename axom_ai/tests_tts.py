@@ -126,7 +126,7 @@ class TtsSpeakTests(TestCase):
         self.assertIn('not available', r.json()['error'])
 
     def test_preflight(self):
-        r = self.client.options('/api/tts/speak/', HTTP_ORIGIN='https://chat.aiaxom.co.in')
+        r = self.client.options('/api/tts/speak/', HTTP_ORIGIN='https://chat.axomai.co.in')
         self.assertEqual(r.status_code, 204)
 
 

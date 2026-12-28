@@ -20,7 +20,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Color Palette Generator Online Free — Create & Extract Color Palettes | Axom AI',
   metaDescription:
     'Free online color palette generator. Create random, analogous, complementary, triadic, and split-complementary color palettes or extract colors from images. Export HEX, RGB, HSL codes instantly.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/color-palette-generator',
+  canonicalUrl: 'https://axomai.co.in/tools/color-palette-generator',
   keywords: [
     'color palette generator',
     'colour palette generator',

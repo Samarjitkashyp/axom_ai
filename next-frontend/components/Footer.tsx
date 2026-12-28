@@ -28,7 +28,7 @@ const DEFAULT_COLS = [
     links: [
       { id: 9, title: 'Blog & Insights', url: '/blog', is_external: false },
       { id: 10, title: 'Frequently Asked Questions', url: '/faq', is_external: false },
-      { id: 11, title: 'Help & Support', url: 'https://user.aiaxom.co.in/support/', is_external: true },
+      { id: 11, title: 'Help & Support', url: 'https://user.axomai.co.in/support/', is_external: true },
       { id: 12, title: 'AI Tools Directory', url: '/tools', is_external: false },
       { id: 18, title: 'Our Sovereign Models', url: '/our-models', is_external: false },
       { id: 17, title: 'Developer API Docs', url: '/docs/developer', is_external: false },
@@ -103,22 +103,22 @@ export default function Footer({ footer: initialFooter, seo }: FooterProps) {
     if (!url) return url;
     if (url.startsWith('mailto:') || url.startsWith('javascript:')) return url;
 
-    // If on main domain and url points to https://aiaxom.co.in/..., strip domain so it's an internal Link
-    if (!isChatDomain && (url.startsWith('https://aiaxom.co.in') || url.startsWith('http://aiaxom.co.in'))) {
-      const path = url.replace(/^https?:\/\/aiaxom\.co\.in/, '') || '/';
+    // If on main domain and url points to https://axomai.co.in/..., strip domain so it's an internal Link
+    if (!isChatDomain && (url.startsWith('https://axomai.co.in') || url.startsWith('http://axomai.co.in'))) {
+      const path = url.replace(/^https?:\/\/axomai\.co\.in/, '') || '/';
       return path;
     }
 
     if (url.startsWith('http')) return url;
 
     if (isChatDomain) {
-      if (url === '/tools' || url === '/chat/tools') return 'https://aiaxom.co.in/tools';
-      return `https://aiaxom.co.in${url.startsWith('/') ? '' : '/'}${url}`;
+      if (url === '/tools' || url === '/chat/tools') return 'https://axomai.co.in/tools';
+      return `https://axomai.co.in${url.startsWith('/') ? '' : '/'}${url}`;
     }
     return url;
   };
 
-  const homeHref = isChatDomain ? 'https://aiaxom.co.in/' : '/';
+  const homeHref = isChatDomain ? 'https://axomai.co.in/' : '/';
 
   // Resolve logo strictly from CMS settings (/media/brand/logo_... or /axom-brand-logo.png)
   const rawLogo = footer?.logo_image_url;
@@ -127,7 +127,7 @@ export default function Footer({ footer: initialFooter, seo }: FooterProps) {
     if (rawLogo.startsWith('http')) {
       logoUrl = rawLogo;
     } else if (rawLogo.startsWith('/media/')) {
-      logoUrl = isChatDomain ? `https://aiaxom.co.in${rawLogo}` : rawLogo;
+      logoUrl = isChatDomain ? `https://axomai.co.in${rawLogo}` : rawLogo;
     } else {
       logoUrl = rawLogo;
     }
@@ -160,9 +160,9 @@ export default function Footer({ footer: initialFooter, seo }: FooterProps) {
         return { ...lnk, url: '/pricing' };
       }
       if (
-        lnk.url === 'mailto:samarjitkashyp@aiaxom.co.in' ||
+        lnk.url === 'mailto:samarjitkashyp@axomai.co.in' ||
         lnk.url === 'mailto:samarjitkashyp@gmail.com' ||
-        lnk.url === 'mailto:support@aiaxom.co.in' ||
+        lnk.url === 'mailto:support@axomai.co.in' ||
         lnk.url === '/#contact' ||
         lnk.url === '#contact' ||
         lnk.title.toLowerCase().includes('contact support') ||
@@ -279,7 +279,7 @@ export default function Footer({ footer: initialFooter, seo }: FooterProps) {
             <Link href={resolveUrl('/terms')} className="hover:text-fuchsia-400 transition">Terms of Service</Link>
             <Link href={resolveUrl('/cookie-policy')} className="hover:text-fuchsia-400 transition">Cookie Policy</Link>
             <button type="button" onClick={openCookieSettings} className="hover:text-fuchsia-400 transition">Cookie Settings</button>
-            <a href="mailto:samarjitkashyp@aiaxom.co.in" className="hover:text-fuchsia-400 transition">Support</a>
+            <a href="mailto:samarjitkashyp@axomai.co.in" className="hover:text-fuchsia-400 transition">Support</a>
           </div>
           <div>
             Made with <span className="text-red-500">&hearts;</span> in Assam, India &#127470;&#127475;

@@ -45,7 +45,7 @@ const TARGET_KEYWORDS = [
   'Samarjit Kashyap Axom AI',
   'Samarjit Kashyap contact',
   'Samarjit Kashyap email',
-  'samarjitkashyp@aiaxom.co.in',
+  'samarjitkashyp@axomai.co.in',
   // Contact & Support Keywords (High-Intent AEO)
   'Axom AI contact',
   'Axom AI contact us',
@@ -77,7 +77,7 @@ const TARGET_KEYWORDS = [
   'Axom AI email address',
   'Axom AI founder contact',
   'Axom AI phone number',
-  'support@aiaxom.co.in',
+  'support@axomai.co.in',
   'how do I talk to someone at Axom AI',
   'can I visit Axom AI office in Guwahati',
   'what is the support email for Axom AI',
@@ -109,12 +109,12 @@ export async function generateMetadata(): Promise<Metadata> {
     'Contact Axom AI — Customer Support, Business Enquiries & Guwahati Headquarters | Assam AI';
   const description =
     cms?.meta_description ||
-    'Contact Axom AI (Assam AI) for technical support, business partnerships, API tokens, or account assistance. Headquartered in Guwahati, Assam, with rapid < 4–12h response time. Official desk: support@aiaxom.co.in.';
+    'Contact Axom AI (Assam AI) for technical support, business partnerships, API tokens, or account assistance. Headquartered in Guwahati, Assam, with rapid < 4–12h response time. Official desk: support@axomai.co.in.';
   const keywords = cms?.meta_keywords
     ? cms.meta_keywords.split(',').map((k) => k.trim())
     : TARGET_KEYWORDS;
-  const canonicalUrl = 'https://aiaxom.co.in/contact/';
-  const ogImage = cms?.og_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/contact/';
+  const ogImage = cms?.og_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title,
@@ -244,8 +244,8 @@ export default async function ContactPage() {
       : CONTACT_FAQS;
 
   // Primary contact points
-  const primarySupportEmail = contactCMS?.primary_support_email || 'support@aiaxom.co.in';
-  const founderEmail = contactCMS?.founder_email || 'samarjitkashyp@aiaxom.co.in';
+  const primarySupportEmail = contactCMS?.primary_support_email || 'support@axomai.co.in';
+  const founderEmail = contactCMS?.founder_email || 'samarjitkashyp@axomai.co.in';
   const officeLocation =
     contactCMS?.office_location || 'Guwahati, Kamrup Metropolitan, Assam, India • PIN: 781001';
   const officeHours =
@@ -257,8 +257,8 @@ export default async function ContactPage() {
     '@graph': [
       {
         '@type': 'ContactPage',
-        '@id': 'https://aiaxom.co.in/contact/#webpage',
-        url: 'https://aiaxom.co.in/contact/',
+        '@id': 'https://axomai.co.in/contact/#webpage',
+        url: 'https://axomai.co.in/contact/',
         name:
           contactCMS?.meta_title ||
           'Contact Axom AI — Customer Support & Regional Headquarters',
@@ -267,23 +267,23 @@ export default async function ContactPage() {
           'Official contact and technical support page for Axom AI, Assam’s indigenous AI platform headquartered in Guwahati.',
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
+          '@id': 'https://axomai.co.in/#website',
           name: 'Axom AI',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         mainEntity: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
       },
       {
         '@type': ['Organization', 'Corporation'],
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         legalName: 'Axom AI Technologies',
         alternateName: ['AI Axom', 'Assam AI', 'অসম এআই', 'AxomAI'],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         email: primarySupportEmail,
         telephone: '+91-361-AXOM-AI',
         address: {
@@ -308,11 +308,11 @@ export default async function ContactPage() {
         ],
         founder: {
           '@type': 'Person',
-          '@id': 'https://aiaxom.co.in/about/#founder',
+          '@id': 'https://axomai.co.in/about/#founder',
           name: 'Samarjit Kashyap',
           jobTitle: 'Founder & Lead AI Architect',
           email: `mailto:${founderEmail}`,
-          url: 'https://aiaxom.co.in/about/',
+          url: 'https://axomai.co.in/about/',
         },
         contactPoint: [
           {
@@ -356,9 +356,9 @@ export default async function ContactPage() {
       },
       {
         '@type': 'LocalBusiness',
-        '@id': 'https://aiaxom.co.in/#localbusiness',
+        '@id': 'https://axomai.co.in/#localbusiness',
         name: 'Axom AI Headquarters',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         telephone: '+91-361-AXOM-AI',
         email: primarySupportEmail,
         priceRange: '₹0 - ₹1,499',
@@ -386,23 +386,23 @@ export default async function ContactPage() {
       },
       {
         '@type': 'Person',
-        '@id': 'https://aiaxom.co.in/about/#founder',
+        '@id': 'https://axomai.co.in/about/#founder',
         name: 'Samarjit Kashyap',
         jobTitle: 'Founder & Lead AI Architect',
         email: `mailto:${founderEmail}`,
         worksFor: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
-        url: 'https://aiaxom.co.in/about/',
+        url: 'https://axomai.co.in/about/',
         sameAs: [
-          'https://aiaxom.co.in',
-          'https://aiaxom.co.in/about',
+          'https://axomai.co.in',
+          'https://axomai.co.in/about',
           'https://github.com/Samarjitkashyp',
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/contact/#faq',
+        '@id': 'https://axomai.co.in/contact/#faq',
         mainEntity: faqsList.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -414,19 +414,19 @@ export default async function ContactPage() {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://aiaxom.co.in/contact/#breadcrumb',
+        '@id': 'https://axomai.co.in/contact/#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Contact Us',
-            item: 'https://aiaxom.co.in/contact/',
+            item: 'https://axomai.co.in/contact/',
           },
         ],
       },
@@ -488,7 +488,7 @@ export default async function ContactPage() {
             {/* Hero Quick Action Buttons with Touch-Optimized Heights */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
               <a
-                href="https://chat.aiaxom.co.in/"
+                href="https://chat.axomai.co.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto min-h-[46px] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm md:text-base inline-flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/25 transition-all transform hover:-translate-y-0.5 active:scale-95"
@@ -736,7 +736,7 @@ export default async function ContactPage() {
                       <span>{contactCMS?.office_sla_text || 'Average SLA: < 4h'}</span>
                     </div>
                     <a
-                      href="https://chat.aiaxom.co.in/"
+                      href="https://chat.axomai.co.in/"
                       className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 inline-flex items-center gap-1 transition font-medium"
                     >
                       Open Live Web App <ArrowRight className="w-3 h-3 shrink-0" />
@@ -856,7 +856,7 @@ export default async function ContactPage() {
           supportTitle="Direct Support from Assam's AI Research Team"
           supportDescription="Can't find what you're looking for? Whether you are a student, developer, academic institution, or enterprise, our local team is ready to help."
           chatButtonText="Ask Axom AI Assistant Free"
-          chatButtonUrl="https://chat.aiaxom.co.in/"
+          chatButtonUrl="https://chat.axomai.co.in/"
           emailButtonText={`Email Support (${primarySupportEmail})`}
           emailButtonUrl={`mailto:${primarySupportEmail}`}
           className="border-t border-emerald-900/10 dark:border-white/5 py-12 sm:py-16 md:py-24 bg-transparent"

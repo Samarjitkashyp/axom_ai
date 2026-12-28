@@ -82,8 +82,8 @@ export default function ToolPageTemplate({ data, children }: ToolPageTemplatePro
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiaxom.co.in/' },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://aiaxom.co.in/tools' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://axomai.co.in/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://axomai.co.in/tools' },
       { '@type': 'ListItem', position: 3, name: data.breadcrumbName, item: data.canonicalUrl },
     ],
   };
@@ -92,8 +92,8 @@ export default function ToolPageTemplate({ data, children }: ToolPageTemplatePro
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Axom AI',
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
     description: "Axom AI is India and Assam's leading sovereign artificial intelligence and intelligent document processing platform.",
     sameAs: [
       'https://twitter.com/axom_ai',

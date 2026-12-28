@@ -17,7 +17,7 @@ class MultilevelHeaderMenuTests(TestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser(
             username='cmsadmin',
-            email='admin@aiaxom.co.in',
+            email='admin@axomai.co.in',
             password='StrongTestPassword123!',
         )
         self.client = Client()

@@ -49,8 +49,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Ethanol Fuel Compatibility Checker India (E10, E20, E85, E100) — Check Your Bike & Car Compatibility Online';
   const description =
     'Check if your Bike, Scooter or Car supports E10, E20, E85 or E100 ethanol petrol in India. Official 2026 compatibility database covering Maruti, Hyundai, Tata, Mahindra, Honda, Hero, TVS, Bajaj, Royal Enfield, Yamaha & more with OEM manual citations, BS6 Phase-2 rules & mileage drop %.';
-  const canonicalUrl = 'https://aiaxom.co.in/tools/fuel-checker';
-  const ogImage = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/tools/fuel-checker';
+  const ogImage = 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: pageTitle(title),
@@ -103,7 +103,7 @@ export default function FuelCheckerPage() {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'Axom FuelCheck — Ethanol Fuel Compatibility Checker',
-      url: 'https://aiaxom.co.in/tools/fuel-checker',
+      url: 'https://axomai.co.in/tools/fuel-checker',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript. Requires HTML5.',
@@ -235,19 +235,19 @@ export default function FuelCheckerPage() {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://aiaxom.co.in',
+          item: 'https://axomai.co.in',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Tools',
-          item: 'https://aiaxom.co.in/tools',
+          item: 'https://axomai.co.in/tools',
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Fuel Compatibility Checker',
-          item: 'https://aiaxom.co.in/tools/fuel-checker',
+          item: 'https://axomai.co.in/tools/fuel-checker',
         },
       ],
     },

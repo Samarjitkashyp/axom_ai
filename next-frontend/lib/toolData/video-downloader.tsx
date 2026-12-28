@@ -20,7 +20,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Video Downloader Online Free — Download from Facebook, Instagram, TikTok, Twitter & More | Axom AI',
   metaDescription:
     'Free online video downloader. Download videos from Facebook, Instagram, TikTok, Twitter/X, Reddit, Vimeo and 13+ platforms. No signup, no ads, fast direct download.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/video-downloader',
+  canonicalUrl: 'https://axomai.co.in/tools/video-downloader',
   keywords: [
     'video downloader',
     'video downloader online',

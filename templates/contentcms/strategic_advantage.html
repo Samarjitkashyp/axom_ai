@@ -1,0 +1,204 @@
+{% extends 'contentcms/base.html' %}
+
+{% block title %}Strategic Advantage — Axom AI Content CMS{% endblock %}
+{% block page_title %}Strategic Advantage{% endblock %}
+{% block page_subtitle %}Manage the "Building AI from Assam. For India and Beyond." section on axomai.co.in{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Section Header & Settings -->
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-indigo-600"></i>
+          Section Header &amp; Visibility
+        </h2>
+        <p class="text-xs text-slate-500">Controls the Strategic Advantage heading and Bento grid on the homepage.</p>
+      </div>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" id="advantage_section_active" class="sr-only peer" {% if hero.advantage_section_active %}checked{% endif %}>
+        <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+        <span class="ml-2 text-xs font-semibold text-slate-700">Show Section</span>
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Top Badge Text</label>
+        <input type="text" id="advantage_badge" value="{{ hero.advantage_badge|default:'Indigenous AI Research & Strategic Advantage' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Prefix</label>
+        <input type="text" id="advantage_title_prefix" value="{{ hero.advantage_title_prefix|default:'Building AI from Assam.' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Highlight</label>
+        <input type="text" id="advantage_title_highlight" value="{{ hero.advantage_title_highlight|default:'For India and Beyond.' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subtitle</label>
+      <textarea id="advantage_subtitle" rows="2"
+        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">{{ hero.advantage_subtitle|default:'Discover how Axom AI pioneers indigenous language intelligence, regional multimodal infrastructure, and verified public utilities — engineered natively from Guwahati, Assam.' }}</textarea>
+    </div>
+  </div>
+
+  <!-- Advantage Cards Manager -->
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Advantage Cards</h2>
+        <p class="text-xs text-slate-500">Add, edit, or remove strategic advantage cards displayed in the 2-column grid.</p>
+      </div>
+      <button type="button" onclick="addAdvantageCard()"
+        class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add Card</span>
+      </button>
+    </div>
+
+    <div id="advantage_cards_container" class="space-y-4"></div>
+
+    <div class="flex justify-end pt-4 border-t border-slate-200">
+      <button type="button" onclick="saveStrategicAdvantage()"
+        class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm shadow-md transition inline-flex items-center gap-2">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span>Save Strategic Advantage</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const initialAdvantageCards = {{ advantage_cards_json|safe }};
+
+function addAdvantageCard(item = {}) {
+  const c = document.getElementById('advantage_cards_container');
+  const idx = c.children.length + 1;
+  const card = document.createElement('div');
+  card.className = 'adv-card p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3';
+  card.innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Advantage Card</span>
+      <button type="button" onclick="this.closest('.adv-card').remove()"
+        class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition inline-flex items-center gap-1">
+        <i class="fa-solid fa-trash"></i>
+        <span>Remove</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Card Number</label>
+        <input type="text" class="a-number w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="01">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Badge</label>
+        <input type="text" class="a-badge w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Linguistic Precision">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Accent Theme</label>
+        <select class="a-theme w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+          <option value="emerald">Emerald</option>
+          <option value="purple">Purple</option>
+          <option value="teal">Teal</option>
+          <option value="amber">Amber</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Metrics Highlight</label>
+        <input type="text" class="a-metrics w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="99.4% Script Precision">
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Card Title</label>
+      <input type="text" class="a-title w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Card heading">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+      <textarea rows="3" class="a-desc w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Card description..."></textarea>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Footer Label</label>
+        <input type="text" class="a-footer-label w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Research Model:">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Link Text</label>
+        <input type="text" class="a-link-text w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Explore">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Link URL</label>
+        <input type="text" class="a-link-url w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="/tools or https://...">
+      </div>
+    </div>
+  `;
+  card.querySelector('.a-number').value = item.number || String(idx).padStart(2, '0');
+  card.querySelector('.a-badge').value = item.badge || '';
+  card.querySelector('.a-theme').value = item.theme || 'emerald';
+  card.querySelector('.a-metrics').value = item.metrics || '';
+  card.querySelector('.a-title').value = item.title || '';
+  card.querySelector('.a-desc').value = item.description || '';
+  card.querySelector('.a-footer-label').value = item.footer_label || 'Learn More:';
+  card.querySelector('.a-link-text').value = item.link_text || 'Explore';
+  card.querySelector('.a-link-url').value = item.link_url || '/';
+  c.appendChild(card);
+}
+
+function collectAdvantageCards() {
+  const out = [];
+  document.querySelectorAll('#advantage_cards_container .adv-card').forEach((card, i) => {
+    const title = card.querySelector('.a-title').value.trim();
+    if (!title) return;
+    out.push({
+      number: card.querySelector('.a-number').value.trim() || String(i + 1).padStart(2, '0'),
+      badge: card.querySelector('.a-badge').value.trim(),
+      theme: card.querySelector('.a-theme').value,
+      metrics: card.querySelector('.a-metrics').value.trim(),
+      title,
+      description: card.querySelector('.a-desc').value.trim(),
+      footer_label: card.querySelector('.a-footer-label').value.trim() || 'Learn More:',
+      link_text: card.querySelector('.a-link-text').value.trim() || 'Explore',
+      link_url: card.querySelector('.a-link-url').value.trim() || '/',
+    });
+  });
+  return out;
+}
+
+async function saveStrategicAdvantage() {
+  const payload = {
+    advantage_section_active: document.getElementById('advantage_section_active').checked,
+    advantage_badge: document.getElementById('advantage_badge').value,
+    advantage_title_prefix: document.getElementById('advantage_title_prefix').value,
+    advantage_title_highlight: document.getElementById('advantage_title_highlight').value,
+    advantage_subtitle: document.getElementById('advantage_subtitle').value,
+    items: collectAdvantageCards(),
+  };
+  try {
+    const res = await fetch('/axomai-content/strategic-advantage/save/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
+      body: JSON.stringify(payload),
+    });
+    const d = await res.json();
+    if (d.success) {
+      showToast(d.message || 'Saved!', 'success');
+    } else {
+      showToast(d.error || 'Failed to save.', 'error');
+    }
+  } catch (e) {
+    showToast('Save error: ' + e.message, 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  (initialAdvantageCards || []).forEach((c) => addAdvantageCard(c));
+});
+</script>
+{% endblock %}

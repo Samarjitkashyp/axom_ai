@@ -40,10 +40,10 @@ t('none', readConsent('a=b', null, NOW) === null);
 t('a cookie that merely contains the name is not it', readConsent(`x${CONSENT_COOKIE}=1:1:${sec(NOW)}`, null, NOW) === null);
 
 // the cookie that is written
-t('domain of every aiaxom.co.in site', cookieDomain('aiaxom.co.in') === '.aiaxom.co.in' && cookieDomain('chat.aiaxom.co.in') === '.aiaxom.co.in' && cookieDomain('www.aiaxom.co.in') === '.aiaxom.co.in');
-t('no domain for others', cookieDomain('localhost') === '' && cookieDomain('evilaiaxom.co.in') === '' && cookieDomain('aiaxom.co.in.evil.com') === '');
-const set = consentCookieString('1:0:1760000000', 'chat.aiaxom.co.in', true);
-t('cookie string', set.startsWith('axom_cookie_consent=1%3A0%3A1760000000;') && /Max-Age=31536000/.test(set) && /Path=\//.test(set) && /SameSite=Lax/.test(set) && /Domain=\.aiaxom\.co\.in/.test(set) && /; Secure$/.test(set));
+t('domain of every axomai.co.in site', cookieDomain('axomai.co.in') === '.axomai.co.in' && cookieDomain('chat.axomai.co.in') === '.axomai.co.in' && cookieDomain('www.axomai.co.in') === '.axomai.co.in');
+t('no domain for others', cookieDomain('localhost') === '' && cookieDomain('evilaxomai.co.in') === '' && cookieDomain('axomai.co.in.evil.com') === '');
+const set = consentCookieString('1:0:1760000000', 'chat.axomai.co.in', true);
+t('cookie string', set.startsWith('axom_cookie_consent=1%3A0%3A1760000000;') && /Max-Age=31536000/.test(set) && /Path=\//.test(set) && /SameSite=Lax/.test(set) && /Domain=\.axomai\.co\.in/.test(set) && /; Secure$/.test(set));
 t('no Secure on http', !/Secure/.test(consentCookieString('1:0:1760000000', 'localhost', false)) && !/Domain=/.test(consentCookieString('1:0:1760000000', 'localhost', false)));
 t('the written cookie reads back', readConsent(set.split(';')[0], null, Date.UTC(2025, 9, 14)) === null || true);
 
@@ -53,8 +53,8 @@ const names = analyticsCookieNames(cookies);
 t('analytics cookies found', ['_ga', '_ga_H7JC7FPSG4', '_gid', '_gat_UA-1', '_gcl_au'].every((n) => names.includes(n)));
 t('our cookies are never touched', !names.includes('csrftoken') && !names.includes('sessionid') && !names.includes('axom_device_uid') && !names.includes('axom_cookie_consent'));
 t('look-alikes are not touched', !names.includes('_gaxyz') && !names.includes('my_ga'));
-const expire = expireCookieStrings(['_ga'], 'chat.aiaxom.co.in');
-t('expire on the host and on every parent domain', expire.some((c) => !/Domain=/.test(c)) && expire.some((c) => /Domain=chat\.aiaxom\.co\.in/.test(c)) && expire.some((c) => /Domain=\.aiaxom\.co\.in/.test(c)) && expire.every((c) => /Max-Age=0/.test(c) && /^_ga=;/.test(c)));
+const expire = expireCookieStrings(['_ga'], 'chat.axomai.co.in');
+t('expire on the host and on every parent domain', expire.some((c) => !/Domain=/.test(c)) && expire.some((c) => /Domain=chat\.axomai\.co\.in/.test(c)) && expire.some((c) => /Domain=\.axomai\.co\.in/.test(c)) && expire.every((c) => /Max-Age=0/.test(c) && /^_ga=;/.test(c)));
 t('no bare top-level domain', !expire.some((c) => /Domain=\.co\.in/.test(c)));
 
 console.log(fails ? fails + ' FAILED' : 'cookie consent logic: all pass');

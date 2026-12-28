@@ -80,7 +80,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Xuna — Sovereign 600M Assamese Conformer Speech AI | Assam AI';
   const description =
     'Explore Axom AI Speech — Xuna (শুনা), Assam\'s sovereign 600 Million parameter Conformer-CTC speech recognition engine delivering 0.261x RTF (3.8x faster than live speech) and 11.2% WER in 682 MB RAM.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/axomai-speech-xuna/';
+  const canonicalUrl = 'https://axomai.co.in/research/axomai-speech-xuna/';
 
   return {
     title: pageTitle(title),
@@ -107,7 +107,7 @@ export async function generateMetadata(): Promise<Metadata> {
       section: 'Research',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Xuna Sovereign Conformer Speech Recognition in Assam',
@@ -118,7 +118,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
   };
 }
@@ -185,7 +185,7 @@ export default async function AxomAiSpeechXunaPage() {
     '@graph': [
       {
         '@type': ['Organization', 'Corporation'],
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: [
           'AxomAI',
@@ -194,9 +194,9 @@ export default async function AxomAiSpeechXunaPage() {
           'Axom AI Technologies',
           'Axom AI Assam',
         ],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/axom-browser-logo.png',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/axom-browser-logo.png',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description:
           "Axom AI is Assam's first and leading indigenous artificial intelligence company and sovereign foundation research laboratory headquartered in Guwahati. Engineering sovereign foundation models, Assamese Large Language Models (LLMs), Conformer speech recognition, DiT voice synthesis, and edge neural translation systems.",
         disambiguatingDescription:
@@ -268,10 +268,10 @@ export default async function AxomAiSpeechXunaPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Engineering sovereign foundation models, speech recognition engines, and edge architectures.',
         location: {
@@ -286,7 +286,7 @@ export default async function AxomAiSpeechXunaPage() {
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/research/axomai-speech-xuna/#software',
+        '@id': 'https://axomai.co.in/research/axomai-speech-xuna/#software',
         name: 'Axom AI Speech - Xuna (শুনা)',
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, Edge CPU, Server',
@@ -297,7 +297,7 @@ export default async function AxomAiSpeechXunaPage() {
         description:
           'Sovereign 600 Million parameter Hybrid Conformer-CTC automatic speech recognition engine for Assamese delivering 0.261x RTF and 11.2% WER in 682 MB RAM.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         offers: {
           '@type': 'Offer',
@@ -308,12 +308,12 @@ export default async function AxomAiSpeechXunaPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/research/axomai-speech-xuna/#corpus',
+        '@id': 'https://axomai.co.in/research/axomai-speech-xuna/#corpus',
         name: 'Axom AI Dialectal Assamese Speech Corpus',
         description:
           'Comprehensive multi-condition acoustic speech dataset spanning conversational Assamese across Upper, Central, and Lower Assam dialects with acoustic noise augmentation.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         inLanguage: 'as',
         isAccessibleForFree: false,
@@ -326,7 +326,7 @@ export default async function AxomAiSpeechXunaPage() {
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/research/axomai-speech-xuna/#article',
+        '@id': 'https://axomai.co.in/research/axomai-speech-xuna/#article',
         headline: 'Axom AI Xuna: Sovereign 600M Assamese Conformer Speech AI in Assam',
         name: 'Axom AI Xuna Technical Whitepaper',
         description:
@@ -340,17 +340,17 @@ export default async function AxomAiSpeechXunaPage() {
           },
         ],
         publisher: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         datePublished: '2026-11-02T00:00:00.000Z',
         dateModified: '2026-11-06T00:00:00.000Z',
         inLanguage: 'en-IN',
-        mainEntityOfPage: 'https://aiaxom.co.in/research/axomai-speech-xuna/',
-        image: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+        mainEntityOfPage: 'https://axomai.co.in/research/axomai-speech-xuna/',
+        image: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/axomai-speech-xuna/#terms',
+        '@id': 'https://axomai.co.in/research/axomai-speech-xuna/#terms',
         name: 'Assamese Speech Recognition & ASR Taxonomy',
         hasDefinedTerm: [
           {
@@ -378,7 +378,7 @@ export default async function AxomAiSpeechXunaPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/axomai-speech-xuna/#faq',
+        '@id': 'https://axomai.co.in/research/axomai-speech-xuna/#faq',
         mainEntity: FAQS_DATA.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -1207,7 +1207,7 @@ export default async function AxomAiSpeechXunaPage() {
             supportTitle="Direct Support from Axom AI Research Team"
             supportDescription="Have technical questions about evaluating or integrating Axom AI Xuna for your organization? Our engineering team in Guwahati is here to assist."
             chatButtonText="Ask Axom AI Assistant Free"
-            chatButtonUrl="https://chat.aiaxom.co.in/"
+            chatButtonUrl="https://chat.axomai.co.in/"
             className="!py-6 sm:!py-10 !bg-transparent"
           />
 

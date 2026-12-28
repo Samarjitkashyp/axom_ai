@@ -90,7 +90,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Xuwor — Sovereign Full-Duplex Multimodal AI Ecosystem | Assam AI';
   const description =
     'Explore Axom AI Xuwor (সুঁৱৰ), Assam\'s premier sovereign full-duplex multimodal AI ecosystem unifying Xuna (ASR), Progya (LLM), Puhor (TTS), and Xetu (MT) in under 3.8 GB RAM on CPU. Developed by Axom AI in Guwahati.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/';
+  const canonicalUrl = 'https://axomai.co.in/research/axomai-multimodal-xuwor/';
 
   return {
     title: pageTitle(title),
@@ -117,7 +117,7 @@ export async function generateMetadata(): Promise<Metadata> {
       section: 'Research',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Xuwor Sovereign Full-Duplex Multimodal AI Ecosystem in Assam',
@@ -128,7 +128,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
   };
 }
@@ -205,7 +205,7 @@ export default async function AxomAiMultimodalXuworPage() {
     '@graph': [
       {
         '@type': ['Organization', 'Corporation'],
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: [
           'AxomAI',
@@ -214,9 +214,9 @@ export default async function AxomAiMultimodalXuworPage() {
           'Axom AI Technologies',
           'Axom AI Assam',
         ],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/axom-browser-logo.png',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/axom-browser-logo.png',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description:
           "Axom AI is Assam's first and leading indigenous artificial intelligence company and sovereign foundation research laboratory headquartered in Guwahati. Engineering sovereign foundation models, Assamese Large Language Models (LLMs), Conformer speech recognition, DiT voice synthesis, and edge neural translation systems.",
         disambiguatingDescription:
@@ -293,10 +293,10 @@ export default async function AxomAiMultimodalXuworPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Engineering sovereign foundation models, compound multimodal ecosystems, and edge architectures.',
         location: {
@@ -311,7 +311,7 @@ export default async function AxomAiMultimodalXuworPage() {
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/#software',
+        '@id': 'https://axomai.co.in/research/axomai-multimodal-xuwor/#software',
         name: 'Axom AI Master - XUWOR (সুঁৱৰ)',
         applicationCategory: 'MultimodalApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, Edge CPU, Server',
@@ -322,7 +322,7 @@ export default async function AxomAiMultimodalXuworPage() {
         description:
           'Unified full-duplex compound multimodal orchestrator for Assam, harmonizing ASR (Xuna 600M), LLM (Progya 2B), TTS (Puhor 350M), and MT (Xetu 200M) under 3.8 GB RAM on CPU.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         offers: {
           '@type': 'Offer',
@@ -332,24 +332,24 @@ export default async function AxomAiMultimodalXuworPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/#dataset',
+        '@id': 'https://axomai.co.in/research/axomai-multimodal-xuwor/#dataset',
         name: 'custom-assamese-multimodal-corpus',
         description:
           'Comprehensive multimodal audio, phonetic, syntactic, and historical Assamese corpus encompassing 6.19 million verified records across Ahom Buranjis, folklore, administrative acts, and dialect acoustic sessions.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         inLanguage: ['as', 'en'],
         license: 'Axom AI Sovereign Proprietary License',
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/#article',
+        '@id': 'https://axomai.co.in/research/axomai-multimodal-xuwor/#article',
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
+          '@id': 'https://axomai.co.in/#website',
           name: 'Axom AI',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         headline:
           'Axom AI Xuwor — Sovereign Full-Duplex Multimodal AI Ecosystem Built for Assam',
@@ -358,16 +358,16 @@ export default async function AxomAiMultimodalXuworPage() {
         description:
           'Technical architecture, system benchmarks, and local CPU deployment guide for Axom AI Xuwor, uniting ~3.15B parameters across 4 specialized foundation models in Assam.',
         inLanguage: ['en-IN', 'as'],
-        mainEntityOfPage: 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/',
+        mainEntityOfPage: 'https://axomai.co.in/research/axomai-multimodal-xuwor/',
         datePublished: '2026-11-02',
         dateModified: '2026-11-06',
         author: {
           '@type': 'Organization',
           name: 'Axom AI Team',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         publisher: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -410,7 +410,7 @@ export default async function AxomAiMultimodalXuworPage() {
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/#terms',
+        '@id': 'https://axomai.co.in/research/axomai-multimodal-xuwor/#terms',
         name: 'Assam Sovereign Multimodal AI Terminology',
         hasDefinedTerm: [
           {
@@ -452,7 +452,7 @@ export default async function AxomAiMultimodalXuworPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/#faq',
+        '@id': 'https://axomai.co.in/research/axomai-multimodal-xuwor/#faq',
         mainEntity: FAQS_DATA.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -1568,7 +1568,7 @@ export default async function AxomAiMultimodalXuworPage() {
             supportTitle="Direct Support from Axom AI Research Team"
             supportDescription="Have technical questions about integrating or deploying Axom AI foundation models in your infrastructure? Our engineering team in Guwahati is here to assist."
             chatButtonText="Ask Axom AI Assistant Free"
-            chatButtonUrl="https://chat.aiaxom.co.in/"
+            chatButtonUrl="https://chat.axomai.co.in/"
             className="!py-6 sm:!py-10 !bg-transparent"
           />
 

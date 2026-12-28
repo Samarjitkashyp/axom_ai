@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Meme Generator Free — Create Custom Memes Online | Templates & Upload | Axom AI',
   metaDescription:
     'Create memes free — pick popular templates or upload your own images. Add custom text, change fonts, colors & sizes. Download memes instantly. No signup, no watermark. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/meme-generator',
+  canonicalUrl: 'https://axomai.co.in/tools/meme-generator',
   keywords: [
     'meme generator', 'meme maker', 'create meme online', 'free meme generator',
     'meme creator', 'custom meme maker', 'meme template', 'meme generator free',

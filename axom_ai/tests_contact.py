@@ -12,8 +12,8 @@ from superadmin.models import ContactMessage
 MAIL = dict(
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
     EMAIL_HOST='smtp.example.test',
-    CONTACT_TO_EMAIL='support@aiaxom.co.in',
-    DEFAULT_FROM_EMAIL='Axom AI <support@aiaxom.co.in>',
+    CONTACT_TO_EMAIL='support@axomai.co.in',
+    DEFAULT_FROM_EMAIL='Axom AI <support@axomai.co.in>',
 )
 
 
@@ -39,7 +39,7 @@ class ContactSubmitTests(TestCase):
         self.assertEqual((row.ticket, row.status, row.email_sent, row.email_error), (body['ticket'], 'new', True, ''))
         self.assertEqual(len(mail.outbox), 1)
         m = mail.outbox[0]
-        self.assertEqual(m.to, ['support@aiaxom.co.in'])
+        self.assertEqual(m.to, ['support@axomai.co.in'])
         self.assertEqual(m.reply_to, ['asha@example.com'])
         self.assertIn(row.ticket, m.subject)
         self.assertIn('I would like to know about the API plans.', m.body)
@@ -104,7 +104,7 @@ class ContactSubmitTests(TestCase):
     def test_method_origin_and_size_checks(self):
         self.assertEqual(self.client.get('/api/contact/submit/').status_code, 405)
         self.assertEqual(self.post(payload(), HTTP_ORIGIN='https://evil.example').status_code, 403)
-        self.assertEqual(self.post(payload(), HTTP_ORIGIN='https://chat.aiaxom.co.in').status_code, 200)
+        self.assertEqual(self.post(payload(), HTTP_ORIGIN='https://chat.axomai.co.in').status_code, 200)
         big = self.client.post('/api/contact/submit/', data=json.dumps(payload(message='y' * 30000)), content_type='application/json')
         self.assertEqual(big.status_code, 413)
 

@@ -14,7 +14,7 @@ def send_verification_email(user, token, request=None) -> bool:
         return False
 
     # Base URL determination
-    base_url = "https://user.aiaxom.co.in"
+    base_url = "https://user.axomai.co.in"
     if request:
         host = request.get_host().split(':')[0].lower()
         if host in ('user.aiaxom.local', 'localhost', '127.0.0.1'):
@@ -25,7 +25,7 @@ def send_verification_email(user, token, request=None) -> bool:
 
     verify_url = f"{base_url}/verify-email/{token}/"
     subject = "Verify your Axom AI Developer Account"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Axom AI <support@aiaxom.co.in>')
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Axom AI <support@axomai.co.in>')
 
     text_content = f"""Hello {user.username},
 
@@ -41,7 +41,7 @@ If you did not register for an Axom AI account, please ignore this email.
 --
 Axom AI Platform
 Guwahati, Assam (India)
-https://aiaxom.co.in
+https://axomai.co.in
 """
 
     html_content = f"""<!DOCTYPE html>

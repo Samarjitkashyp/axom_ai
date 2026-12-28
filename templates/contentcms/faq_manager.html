@@ -2,23 +2,23 @@
 
 {% block title %}FAQ Page Management — Axom AI CMS{% endblock %}
 {% block page_title %}FAQ Page & Questions Manager{% endblock %}
-{% block page_subtitle %}Manage Public FAQ Page (aiaxom.co.in/faq) header settings, real-time search, and Homepage (#faq) dynamic questions{% endblock %}
+{% block page_subtitle %}Manage Public FAQ Page (axomai.co.in/faq) header settings, real-time search, and Homepage (#faq) dynamic questions{% endblock %}
 
 {% block content %}
 <div class="space-y-8 max-w-6xl pb-16">
 
   <!-- Section 1: FAQ Page Header & Search Configuration -->
-  <div class="glass-card rounded-2xl border border-slate-800/80 p-6 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-heading text-fuchsia-400"></i>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-heading text-fuchsia-700"></i>
           FAQ Page Header & Search Settings
         </h2>
-        <p class="text-xs text-slate-400">Configure title, description, live search placeholder, and support CTA box on https://aiaxom.co.in/faq</p>
+        <p class="text-xs text-slate-500">Configure title, description, live search placeholder, and support CTA box on https://axomai.co.in/faq</p>
       </div>
-      <a href="https://aiaxom.co.in/faq" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 hover:text-white flex items-center gap-1.5 transition self-start sm:self-auto">
-        <i class="fa-solid fa-arrow-up-right-from-square text-fuchsia-400 text-xs"></i>
+      <a href="https://axomai.co.in/faq" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 hover:text-slate-900 flex items-center gap-1.5 transition self-start sm:self-auto">
+        <i class="fa-solid fa-arrow-up-right-from-square text-fuchsia-700 text-xs"></i>
         <span>View Live FAQ Page</span>
       </a>
     </div>
@@ -26,56 +26,56 @@
     <!-- Main Header Fields -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Top Badge Text</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Top Badge Text</label>
         <input type="text" id="faq_badge" value="{{ config.badge|default:'Help Center & FAQs' }}" placeholder="Help Center & FAQs"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading (Prefix)</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading (Prefix)</label>
         <input type="text" id="faq_title_prefix" value="{{ config.title_prefix|default:'Frequently Asked' }}" placeholder="Frequently Asked"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading (Highlight Gradient)</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading (Highlight Gradient)</label>
         <input type="text" id="faq_title_highlight" value="{{ config.title_highlight|default:'Questions' }}" placeholder="Questions"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
       </div>
     </div>
 
     <div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1.5">Page Subtitle / Description</label>
+      <label class="block text-xs font-semibold text-slate-700 mb-1.5">Page Subtitle / Description</label>
       <textarea id="faq_subheading" rows="2" placeholder="Everything you need to know about Axom AI..."
-        class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500 leading-relaxed">{{ config.subheading|default:'Everything you need to know about Axom AI, our Assamese language intelligence, tools, subscriptions and data privacy.' }}</textarea>
+        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500 leading-relaxed">{{ config.subheading|default:'Everything you need to know about Axom AI, our Assamese language intelligence, tools, subscriptions and data privacy.' }}</textarea>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Search Bar Placeholder</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Search Bar Placeholder</label>
         <input type="text" id="faq_search_placeholder" value="{{ config.search_placeholder|default:'Search questions (e.g., pricing, Assamese AI, file limits)...' }}" placeholder="Search questions..."
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
           <span>SEO Meta Title</span>
           <span id="faq_meta_title_count" class="text-[10px] text-slate-500 font-mono">0 / 65</span>
         </label>
         <input type="text" id="faq_meta_title" value="{{ config.meta_title|default:'FAQs & Help Center — Axom AI' }}" placeholder="FAQs & Help Center — Axom AI"
           oninput="syncSocialPreview()"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
       </div>
     </div>
 
     <!-- OPENGRAPH / TWITTER SHARE IMAGE UPLOAD & PREVIEW -->
-    <div class="pt-4 border-t border-slate-800/80 space-y-4">
+    <div class="pt-4 border-t border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-xs font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-image text-emerald-400"></i>
+          <h3 class="text-xs font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-image text-emerald-700"></i>
             <span>OpenGraph & Twitter Share Image</span>
           </h3>
-          <p class="text-[11px] text-slate-400">Directly upload any image — automatically optimized to 1200×630 px for WhatsApp, Google & X</p>
+          <p class="text-[11px] text-slate-500">Directly upload any image — automatically optimized to 1200×630 px for WhatsApp, Google & X</p>
         </div>
-        <button type="button" onclick="resetOgImageToDefault()" class="text-[11px] text-slate-400 hover:text-emerald-400 transition flex items-center gap-1">
+        <button type="button" onclick="resetOgImageToDefault()" class="text-[11px] text-slate-500 hover:text-emerald-700 transition flex items-center gap-1">
           <i class="fa-solid fa-rotate-left"></i> Reset to Default
         </button>
       </div>
@@ -89,61 +89,61 @@
             ondragover="event.preventDefault(); this.classList.add('border-emerald-500', 'bg-emerald-500/5')"
             ondragleave="this.classList.remove('border-emerald-500', 'bg-emerald-500/5')"
             ondrop="event.preventDefault(); this.classList.remove('border-emerald-500', 'bg-emerald-500/5'); handleOgImageDrop(event)"
-            class="relative border-2 border-dashed border-slate-700 hover:border-emerald-500/70 bg-slate-900/60 hover:bg-emerald-500/5 rounded-2xl p-6 text-center cursor-pointer transition group overflow-hidden">
+            class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500/70 bg-white hover:bg-emerald-500/5 rounded-2xl p-6 text-center cursor-pointer transition group overflow-hidden">
             
             <!-- Spinner Overlay -->
-            <div id="og_upload_spinner" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2.5 z-20">
+            <div id="og_upload_spinner" class="hidden absolute inset-0 bg-white backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2.5 z-20">
               <div class="w-8 h-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin"></div>
-              <p class="text-xs font-semibold text-emerald-300 animate-pulse">Converting & Optimizing to 1200×630...</p>
-              <p class="text-[10px] text-slate-400">Lanczos high-DPI filter & progressive compression</p>
+              <p class="text-xs font-semibold text-emerald-700 animate-pulse">Converting & Optimizing to 1200×630...</p>
+              <p class="text-[10px] text-slate-500">Lanczos high-DPI filter & progressive compression</p>
             </div>
 
             <input type="file" id="og_image_file_input" accept="image/png,image/jpeg,image/webp,image/avif,image/jfif,image/gif,image/bmp" class="hidden" onchange="handleOgImageUpload(this)">
 
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-500/30 text-emerald-400 grid place-items-center text-lg mb-3 group-hover:scale-110 transition shadow-lg shadow-emerald-500/10">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-200 text-emerald-700 grid place-items-center text-lg mb-3 group-hover:scale-110 transition shadow-lg shadow-emerald-500/10">
               <i class="fa-solid fa-cloud-arrow-up"></i>
             </div>
 
             <div class="space-y-1">
-              <p class="text-xs font-bold text-white group-hover:text-emerald-300 transition">Click to Upload Image or Drag & Drop</p>
-              <p class="text-[11px] text-slate-400">Supports PNG, JPG, WebP, AVIF, GIF (Any size up to 25MB)</p>
+              <p class="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition">Click to Upload Image or Drag & Drop</p>
+              <p class="text-[11px] text-slate-500">Supports PNG, JPG, WebP, AVIF, GIF (Any size up to 25MB)</p>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-center gap-4 text-[10px] text-slate-400">
-              <span class="flex items-center gap-1 text-emerald-400">
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-center gap-4 text-[10px] text-slate-500">
+              <span class="flex items-center gap-1 text-emerald-700">
                 <i class="fa-solid fa-check text-[9px]"></i> Auto-Crops 1200×630
               </span>
-              <span class="flex items-center gap-1 text-emerald-400">
+              <span class="flex items-center gap-1 text-emerald-700">
                 <i class="fa-solid fa-check text-[9px]"></i> 100% SEO Valid
               </span>
-              <span class="flex items-center gap-1 text-emerald-400">
+              <span class="flex items-center gap-1 text-emerald-700">
                 <i class="fa-solid fa-check text-[9px]"></i> Fast CDN
               </span>
             </div>
           </div>
 
           <!-- Fit Mode Option -->
-          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-sliders text-emerald-400 text-xs"></i>
+              <label class="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders text-emerald-700 text-xs"></i>
                 <span>Conversion Fit Mode:</span>
               </label>
               <span class="text-[10px] text-slate-500">Output: Exact 1200×630</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 cursor-pointer text-xs text-slate-200">
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-300 cursor-pointer text-xs text-slate-800">
                 <input type="radio" name="og_fit_mode" value="cover" checked class="accent-emerald-500">
                 <span class="text-[11px]">
                   <strong>Fill & Crop</strong>
-                  <span class="block text-[9px] text-slate-400">Crops cleanly to 1200×630</span>
+                  <span class="block text-[9px] text-slate-500">Crops cleanly to 1200×630</span>
                 </span>
               </label>
-              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 cursor-pointer text-xs text-slate-200">
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-300 cursor-pointer text-xs text-slate-800">
                 <input type="radio" name="og_fit_mode" value="contain" class="accent-emerald-500">
                 <span class="text-[11px]">
                   <strong>Smart Contain</strong>
-                  <span class="block text-[9px] text-slate-400">Blurred backdrop (logos)</span>
+                  <span class="block text-[9px] text-slate-500">Blurred backdrop (logos)</span>
                 </span>
               </label>
             </div>
@@ -151,18 +151,18 @@
 
           <!-- Image URL Input (Direct / Fallback) -->
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
               <span>Image URL (Generated or External CDN)</span>
               <span class="text-[10px] text-slate-500 font-mono">Live in DB</span>
             </label>
             <div class="flex items-center gap-2">
-              <input type="text" id="og_image_url" value="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}" oninput="syncSocialPreview()"
-                placeholder="https://aiaxom.co.in/media/cms/og_images/..."
-                class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white font-mono focus:outline-none focus-ring">
-              <button type="button" onclick="copyOgImageUrl()" title="Copy Image URL" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition shrink-0">
+              <input type="text" id="og_image_url" value="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}" oninput="syncSocialPreview()"
+                placeholder="https://axomai.co.in/media/cms/og_images/..."
+                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-mono focus:outline-none focus-ring">
+              <button type="button" onclick="copyOgImageUrl()" title="Copy Image URL" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 text-xs transition shrink-0">
                 <i class="fa-regular fa-copy"></i>
               </button>
-              <a id="og_view_link" href="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}" target="_blank" rel="noopener noreferrer" title="View Full Size Image" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition shrink-0">
+              <a id="og_view_link" href="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}" target="_blank" rel="noopener noreferrer" title="View Full Size Image" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 text-xs transition shrink-0">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -171,51 +171,51 @@
 
         <!-- Live Social Share Card Mockup (Right 6 cols) -->
         <div class="lg:col-span-6 space-y-3">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span class="font-semibold text-slate-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-eye text-emerald-400"></i>
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span class="font-semibold text-slate-700 flex items-center gap-1.5">
+              <i class="fa-solid fa-eye text-emerald-700"></i>
               <span>Live Card Preview (WhatsApp / Google / X)</span>
             </span>
-            <span id="og_size_badge" class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span id="og_size_badge" class="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
               1200 × 630 px
             </span>
           </div>
 
           <!-- Social Card Container -->
-          <div class="rounded-2xl border border-slate-700/90 bg-slate-950 overflow-hidden shadow-2xl">
+          <div class="rounded-2xl border border-slate-300 bg-slate-50 overflow-hidden shadow-2xl">
             <!-- Image Box with Aspect Ratio 1200 / 630 -->
-            <div class="relative w-full aspect-[1200/630] bg-slate-900 overflow-hidden group">
+            <div class="relative w-full aspect-[1200/630] bg-white overflow-hidden group">
               <img id="og_image_preview_img"
-                src="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}"
+                src="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}"
                 alt="OpenGraph Social Preview"
-                onerror="this.src='https://aiaxom.co.in/static/dist/hero/assam.avif'"
+                onerror="this.src='https://axomai.co.in/static/dist/hero/assam.avif'"
                 class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
               
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-50/80 via-transparent to-transparent opacity-60"></div>
               
               <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-                <span class="text-[9px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-500/30">
+                <span class="text-[9px] font-bold uppercase tracking-wider bg-white backdrop-blur-md text-emerald-700 px-2 py-0.5 rounded-md border border-emerald-200">
                   SEO Ready
                 </span>
-                <span class="text-[9px] font-bold font-mono bg-black/70 backdrop-blur-md text-white px-2 py-0.5 rounded-md border border-white/20">
+                <span class="text-[9px] font-bold font-mono bg-white backdrop-blur-md text-slate-900 px-2 py-0.5 rounded-md border border-slate-200">
                   1200×630
                 </span>
               </div>
 
               <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                <span class="text-[10px] font-medium text-slate-300 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-white/10">
-                  aiaxom.co.in/faq
+                <span class="text-[10px] font-medium text-slate-700 bg-white backdrop-blur-md px-2 py-0.5 rounded border border-slate-200">
+                  axomai.co.in/faq
                 </span>
               </div>
             </div>
 
             <!-- Text Preview Container -->
-            <div class="p-4 space-y-1.5 border-t border-slate-800/80 bg-slate-900/90">
-              <div class="text-[10px] uppercase tracking-wider font-semibold text-emerald-400">aiaxom.co.in</div>
-              <h4 id="social_preview_title" class="text-xs font-bold text-white leading-snug line-clamp-1">
+            <div class="p-4 space-y-1.5 border-t border-slate-200 bg-white">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-emerald-700">axomai.co.in</div>
+              <h4 id="social_preview_title" class="text-xs font-bold text-slate-900 leading-snug line-clamp-1">
                 {{ config.meta_title|default:'FAQs & Help Center — Axom AI' }}
               </h4>
-              <p id="social_preview_desc" class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+              <p id="social_preview_desc" class="text-[11px] text-slate-500 leading-relaxed line-clamp-2">
                 {{ config.subheading|default:'Everything you need to know about Axom AI, our Assamese language intelligence, tools, subscriptions and data privacy.' }}
               </p>
             </div>
@@ -225,35 +225,35 @@
     </div>
 
     <!-- Support CTA Card Settings -->
-    <div class="pt-4 border-t border-slate-800/80 space-y-4">
-      <div class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">Bottom Support CTA Box Settings</div>
+    <div class="pt-4 border-t border-slate-200 space-y-4">
+      <div class="text-xs font-bold text-fuchsia-700 uppercase tracking-wider">Bottom Support CTA Box Settings</div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Support Box Title</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Support Box Title</label>
           <input type="text" id="faq_support_title" value="{{ config.support_box_title|default:'Still have questions?' }}" placeholder="Still have questions?"
-            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Support Box Description</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Support Box Description</label>
           <input type="text" id="faq_support_desc" value="{{ config.support_box_desc|default:'Can\'t find the answer you\'re looking for? Our support team and community are here to help.' }}" placeholder="Can't find the answer..."
-            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Support Button Text & URL</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Support Button Text & URL</label>
           <div class="grid grid-cols-2 gap-2">
             <input type="text" id="faq_support_btn_text" value="{{ config.support_button_text|default:'Contact Support' }}" placeholder="Contact Support"
-              class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
-            <input type="text" id="faq_support_btn_url" value="{{ config.support_button_url|default:'https://user.aiaxom.co.in/support/' }}" placeholder="URL"
-              class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+              class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
+            <input type="text" id="faq_support_btn_url" value="{{ config.support_button_url|default:'https://user.axomai.co.in/support/' }}" placeholder="URL"
+              class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Chat Button Text & URL</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Chat Button Text & URL</label>
           <div class="grid grid-cols-2 gap-2">
             <input type="text" id="faq_chat_btn_text" value="{{ config.chat_button_text|default:'Ask Axom AI' }}" placeholder="Ask Axom AI"
-              class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
-            <input type="text" id="faq_chat_btn_url" value="{{ config.chat_button_url|default:'https://chat.aiaxom.co.in' }}" placeholder="URL"
-              class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+              class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
+            <input type="text" id="faq_chat_btn_url" value="{{ config.chat_button_url|default:'https://chat.axomai.co.in' }}" placeholder="URL"
+              class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
           </div>
         </div>
       </div>
@@ -271,11 +271,11 @@
   <div class="space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-circle-question text-emerald-400"></i>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-circle-question text-emerald-700"></i>
           FAQ Questions & Answers ({{ faqs|length }} Total)
         </h2>
-        <p class="text-xs text-slate-400">Add, edit, reorder questions and choose whether they appear on the homepage (#faq)</p>
+        <p class="text-xs text-slate-500">Add, edit, reorder questions and choose whether they appear on the homepage (#faq)</p>
       </div>
       <button onclick="openAddFaqModal()" class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
         <i class="fa-solid fa-plus"></i> Add New Question
@@ -287,59 +287,59 @@
       <button onclick="filterCategory('all')" id="filter-all" class="cat-pill active px-3 py-1.5 rounded-lg text-xs font-semibold bg-fuchsia-600 text-white transition">
         All Questions ({{ faqs|length }})
       </button>
-      <button onclick="filterCategory('general')" id="filter-general" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+      <button onclick="filterCategory('general')" id="filter-general" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:text-slate-900 transition">
         General
       </button>
-      <button onclick="filterCategory('features')" id="filter-features" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+      <button onclick="filterCategory('features')" id="filter-features" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:text-slate-900 transition">
         Features & AI Models
       </button>
-      <button onclick="filterCategory('pricing')" id="filter-pricing" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+      <button onclick="filterCategory('pricing')" id="filter-pricing" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:text-slate-900 transition">
         Pricing & Payments
       </button>
-      <button onclick="filterCategory('privacy')" id="filter-privacy" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+      <button onclick="filterCategory('privacy')" id="filter-privacy" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:text-slate-900 transition">
         Data & Privacy
       </button>
     </div>
 
     <!-- FAQ Items List -->
-    <div class="glass-card rounded-2xl border border-slate-800/80 overflow-hidden divide-y divide-slate-800/60" id="faqs-container">
+    <div class="glass-card rounded-2xl border border-slate-200 overflow-hidden divide-y divide-slate-200" id="faqs-container">
       {% for f in faqs %}
-      <div class="p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-slate-900/40 transition faq-row" data-category="{{ f.category }}">
+      <div class="p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-white transition faq-row" data-category="{{ f.category }}">
         <div class="flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider {% if f.category == 'general' %}bg-blue-500/10 text-blue-400 border border-blue-500/20{% elif f.category == 'features' %}bg-purple-500/10 text-purple-400 border border-purple-500/20{% elif f.category == 'pricing' %}bg-emerald-500/10 text-emerald-400 border border-emerald-500/20{% else %}bg-amber-500/10 text-amber-400 border border-amber-500/20{% endif %}">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider {% if f.category == 'general' %}bg-blue-50 text-blue-700 border border-blue-200{% elif f.category == 'features' %}bg-purple-50 text-purple-700 border border-purple-200{% elif f.category == 'pricing' %}bg-emerald-50 text-emerald-700 border border-emerald-200{% else %}bg-amber-50 text-amber-700 border border-amber-200{% endif %}">
               {{ f.get_category_display }}
             </span>
             {% if f.show_on_homepage %}
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 flex items-center gap-1">
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200 flex items-center gap-1">
               <i class="fa-solid fa-house text-[9px]"></i> On Homepage
             </span>
             {% endif %}
             <span class="text-[10px] text-slate-500 font-mono">Order: {{ f.order }}</span>
           </div>
 
-          <h3 class="text-sm font-bold text-white mb-1.5 leading-snug">{{ f.question }}</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">{{ f.answer }}</p>
+          <h3 class="text-sm font-bold text-slate-900 mb-1.5 leading-snug">{{ f.question }}</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">{{ f.answer }}</p>
         </div>
 
-        <div class="flex items-center gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800/60 justify-between md:justify-end">
+        <div class="flex items-center gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 justify-between md:justify-end">
           <!-- Toggle Homepage -->
-          <button onclick="toggleHomepageVisibility({{ f.id }}, this)" title="Toggle Homepage display" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 {% if f.show_on_homepage %}bg-fuchsia-950/40 border-fuchsia-500/30 text-fuchsia-300 hover:bg-fuchsia-900/50{% else %}bg-slate-800/80 border-slate-700 text-slate-400 hover:text-white{% endif %}">
+          <button onclick="toggleHomepageVisibility({{ f.id }}, this)" title="Toggle Homepage display" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 {% if f.show_on_homepage %}bg-fuchsia-50 border-fuchsia-200 text-fuchsia-700 hover:bg-fuchsia-900/50{% else %}bg-slate-100 border-slate-300 text-slate-500 hover:text-slate-900{% endif %}">
             <i class="fa-solid fa-house text-[10px]"></i>
             <span class="text-[11px]">{% if f.show_on_homepage %}Homepage: Yes{% else %}Homepage: No{% endif %}</span>
           </button>
 
           <!-- Toggle Active -->
-          <button onclick="toggleFaqActive({{ f.id }}, this)" title="Toggle Active status" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 {% if f.is_active %}bg-emerald-950/40 border-emerald-500/30 text-emerald-300 hover:bg-emerald-900/50{% else %}bg-rose-950/40 border-rose-500/30 text-rose-300 hover:bg-rose-900/50{% endif %}">
+          <button onclick="toggleFaqActive({{ f.id }}, this)" title="Toggle Active status" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 {% if f.is_active %}bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-900/50{% else %}bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-900/50{% endif %}">
             <span class="w-1.5 h-1.5 rounded-full {% if f.is_active %}bg-emerald-400{% else %}bg-rose-400{% endif %}"></span>
             <span class="text-[11px]">{% if f.is_active %}Active{% else %}Hidden{% endif %}</span>
           </button>
 
           <!-- Edit & Delete -->
-          <button onclick="openEditFaqModal({{ f.id }}, '{{ f.question|escapejs }}', '{{ f.answer|escapejs }}', '{{ f.category }}', {{ f.order }}, {{ f.show_on_homepage|yesno:'true,false' }}, {{ f.is_active|yesno:'true,false' }})" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white grid place-items-center transition" title="Edit Question">
+          <button onclick="openEditFaqModal({{ f.id }}, '{{ f.question|escapejs }}', '{{ f.answer|escapejs }}', '{{ f.category }}', {{ f.order }}, {{ f.show_on_homepage|yesno:'true,false' }}, {{ f.is_active|yesno:'true,false' }})" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 grid place-items-center transition" title="Edit Question">
             <i class="fa-solid fa-pen text-xs"></i>
           </button>
-          <button onclick="deleteFaqItem({{ f.id }})" class="w-8 h-8 rounded-lg bg-rose-950/30 hover:bg-rose-900/50 text-rose-400 hover:text-rose-300 border border-rose-900/40 grid place-items-center transition" title="Delete Question">
+          <button onclick="deleteFaqItem({{ f.id }})" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-900/50 text-rose-700 hover:text-rose-700 border border-rose-900/40 grid place-items-center transition" title="Delete Question">
             <i class="fa-solid fa-trash text-xs"></i>
           </button>
         </div>
@@ -356,14 +356,14 @@
 </div>
 
 <!-- FAQ Modal (Add / Edit) -->
-<div id="faqModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-  <div class="glass-card max-w-2xl w-full rounded-2xl border border-slate-800 shadow-2xl p-6 space-y-5 animate-scale-up">
-    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-      <h3 id="modal-title" class="text-sm font-bold text-white flex items-center gap-2">
-        <i class="fa-solid fa-circle-question text-emerald-400"></i>
+<div id="faqModal" class="fixed inset-0 bg-white backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div class="glass-card max-w-2xl w-full rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-5 animate-scale-up">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+      <h3 id="modal-title" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-circle-question text-emerald-700"></i>
         Add FAQ Question
       </h3>
-      <button onclick="closeFaqModal()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white grid place-items-center text-xs transition">
+      <button onclick="closeFaqModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 grid place-items-center text-xs transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -372,15 +372,15 @@
 
     <div class="space-y-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Question Text *</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Question Text *</label>
         <input type="text" id="faq_question" placeholder="e.g., How does the monthly word limit work?"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Category *</label>
-          <select id="faq_category" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Category *</label>
+          <select id="faq_category" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
             <option value="general">General</option>
             <option value="features">Features & AI Models</option>
             <option value="pricing">Pricing & Payments</option>
@@ -388,39 +388,39 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Display Order</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Display Order</label>
           <input type="number" id="faq_order" value="0" min="0"
-            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500">
         </div>
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Answer Text *</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Answer Text *</label>
         <textarea id="faq_answer" rows="5" placeholder="Detailed answer explanation..."
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500 leading-relaxed"></textarea>
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500 leading-relaxed"></textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-slate-800 cursor-pointer">
-          <input type="checkbox" id="faq_show_on_homepage" checked class="w-4 h-4 rounded text-fuchsia-600 focus:ring-fuchsia-500 bg-slate-800 border-slate-700">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer">
+          <input type="checkbox" id="faq_show_on_homepage" checked class="w-4 h-4 rounded text-fuchsia-600 focus:ring-fuchsia-500 bg-slate-100 border-slate-300">
           <div>
-            <div class="text-xs font-semibold text-slate-200">Show on Homepage</div>
-            <div class="text-[10px] text-slate-400">Display in #faq section on aiaxom.co.in</div>
+            <div class="text-xs font-semibold text-slate-800">Show on Homepage</div>
+            <div class="text-[10px] text-slate-500">Display in #faq section on axomai.co.in</div>
           </div>
         </label>
 
-        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-slate-800 cursor-pointer">
-          <input type="checkbox" id="faq_is_active" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 bg-slate-800 border-slate-700">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer">
+          <input type="checkbox" id="faq_is_active" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 bg-slate-100 border-slate-300">
           <div>
-            <div class="text-xs font-semibold text-slate-200">Active (Visible)</div>
-            <div class="text-[10px] text-slate-400">Publicly visible on FAQ page</div>
+            <div class="text-xs font-semibold text-slate-800">Active (Visible)</div>
+            <div class="text-[10px] text-slate-500">Publicly visible on FAQ page</div>
           </div>
         </label>
       </div>
     </div>
 
-    <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
-      <button onclick="closeFaqModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium transition">
+    <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+      <button onclick="closeFaqModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-medium transition">
         Cancel
       </button>
       <button onclick="submitFaqItem()" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
@@ -560,7 +560,7 @@ function copyOgImageUrl() {
 }
 
 function resetOgImageToDefault() {
-  const defUrl = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const defUrl = 'https://axomai.co.in/static/dist/hero/assam.avif';
   const ogInput = document.getElementById('og_image_url');
   if (ogInput) {
     ogInput.value = defUrl;
@@ -574,7 +574,7 @@ function resetOgImageToDefault() {
 function syncSocialPreview() {
   const title = (document.getElementById('faq_meta_title')?.value || '').trim() || 'FAQs & Help Center — Axom AI';
   const desc = (document.getElementById('faq_subheading')?.value || '').trim() || 'Everything you need to know about Axom AI, our Assamese language intelligence, tools, subscriptions and data privacy.';
-  const imgUrl = (document.getElementById('og_image_url')?.value || '').trim() || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const imgUrl = (document.getElementById('og_image_url')?.value || '').trim() || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   const titleEl = document.getElementById('social_preview_title');
   const descEl = document.getElementById('social_preview_desc');
@@ -598,11 +598,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function filterCategory(cat) {
   document.querySelectorAll('.cat-pill').forEach(btn => {
     btn.classList.remove('bg-fuchsia-600', 'text-white');
-    btn.classList.add('bg-slate-800', 'text-slate-300');
+    btn.classList.add('bg-slate-100', 'text-slate-700');
   });
   const activeBtn = document.getElementById(`filter-${cat}`);
   if (activeBtn) {
-    activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+    activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
     activeBtn.classList.add('bg-fuchsia-600', 'text-white');
   }
 
@@ -617,7 +617,7 @@ function filterCategory(cat) {
 }
 
 function openAddFaqModal() {
-  document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-plus text-emerald-400"></i> Add FAQ Question';
+  document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-plus text-emerald-700"></i> Add FAQ Question';
   document.getElementById('faq_id').value = '';
   document.getElementById('faq_question').value = '';
   document.getElementById('faq_category').value = 'general';
@@ -629,7 +629,7 @@ function openAddFaqModal() {
 }
 
 function openEditFaqModal(id, q, a, cat, order, showHome, isActive) {
-  document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-pen text-fuchsia-400"></i> Edit FAQ Question';
+  document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-pen text-fuchsia-700"></i> Edit FAQ Question';
   document.getElementById('faq_id').value = id;
   document.getElementById('faq_question').value = q;
   document.getElementById('faq_category').value = cat || 'general';

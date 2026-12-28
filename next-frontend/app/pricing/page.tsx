@@ -88,8 +88,8 @@ export async function generateMetadata(): Promise<Metadata> {
     'Axom AI Pricing — Simple, Transparent Plans in INR (₹) | Free, Starter & Pro';
   const description =
     "Axom AI is Assam's leading artificial intelligence company offering transparent Indian Rupee (INR) pricing. Start Free (₹0) with 5,000 words/month or upgrade to Starter (₹199/mo) and Pro (₹499/mo) for sovereign large language models, Assamese voice AI, and 33 productivity tools.";
-  const canonicalUrl = 'https://aiaxom.co.in/pricing/';
-  const ogImage = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/pricing/';
+  const ogImage = 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: pageTitle(title),
@@ -173,7 +173,7 @@ export default async function PricingPage() {
             monthlyWords: p.monthlyWords || fallback?.monthlyWords || '',
             popular: Boolean(p.featured ?? fallback?.popular),
             ctaText: p.cta || fallback?.ctaText || 'Get Started',
-            ctaUrl: p.href || fallback?.ctaUrl || 'https://chat.aiaxom.co.in',
+            ctaUrl: p.href || fallback?.ctaUrl || 'https://chat.axomai.co.in',
             features:
               p.features && p.features.length > 0
                 ? p.features
@@ -192,7 +192,7 @@ export default async function PricingPage() {
     applicationCategory: 'BusinessApplication, Productivity, AI',
     description:
       "Axom AI is India's premier indigenous Assamese & multilingual AI platform offering conversational intelligence, sovereign large language models, 33 document conversion tools, OCR, and AI suites.",
-    url: 'https://aiaxom.co.in/pricing/',
+    url: 'https://axomai.co.in/pricing/',
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'INR',
@@ -246,13 +246,13 @@ export default async function PricingPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Pricing',
-        item: 'https://aiaxom.co.in/pricing/',
+        item: 'https://axomai.co.in/pricing/',
       },
     ],
   };
@@ -262,8 +262,8 @@ export default async function PricingPage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Axom AI',
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
     description:
       "Assam's leading indigenous Artificial Intelligence company and foundation research laboratory developing sovereign Large Language Models and speech intelligence.",
     address: {
@@ -276,7 +276,7 @@ export default async function PricingPage() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Support',
-      email: 'support@aiaxom.co.in',
+      email: 'support@axomai.co.in',
       availableLanguage: ['Assamese', 'English', 'Hindi'],
     },
   };

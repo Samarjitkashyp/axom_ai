@@ -37,7 +37,7 @@ features_data = [
         'description': 'Assam’s foundational intelligence eliminating Bengali script confusion with 99.4% orthographic precision. Grounded in Assam history, literature, administrative terminology, and regional culture.',
         'icon_class': 'fa-solid fa-robot',
         'gradient_color': 'from-emerald-500/20 to-teal-500/10',
-        'action_url': 'https://chat.aiaxom.co.in/',
+        'action_url': 'https://chat.axomai.co.in/',
         'order': 3,
     },
     {
@@ -166,7 +166,7 @@ usecases_data = [
         'card_3_icon': 'fa-solid fa-wand-magic-sparkles',
         'card_3_color': 'text-fuchsia-500',
         'cta_text': 'Deploy Support Bot',
-        'cta_url': 'https://chat.aiaxom.co.in/',
+        'cta_url': 'https://chat.axomai.co.in/',
         'order': 4,
     },
     {

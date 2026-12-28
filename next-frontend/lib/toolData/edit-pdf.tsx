@@ -22,7 +22,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Edit PDF Online Free — Annotate, Draw, Highlight & Edit PDF Pages | Axom AI',
   metaDescription:
     'Free online PDF editor. Annotate, draw, insert shapes, highlight text, add text boxes, and edit pages in a full interactive canvas. No signup, no watermark.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/edit-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/edit-pdf',
   keywords: [
     'edit pdf',
     'edit pdf online',

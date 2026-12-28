@@ -2,7 +2,7 @@
 
 {% block title %}Contact Us Page Management — Axom AI CMS{% endblock %}
 {% block page_title %}Contact Us Page Editor{% endblock %}
-{% block page_subtitle %}Manage live content, AEO direct answer card, 4 department channels, office factsheet, audience pillars, FAQs, and SEO meta tags for https://aiaxom.co.in/contact{% endblock %}
+{% block page_subtitle %}Manage live content, AEO direct answer card, 4 department channels, office factsheet, audience pillars, FAQs, and SEO meta tags for https://axomai.co.in/contact{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -19,28 +19,28 @@
   <!-- Top Action & Navigation Bar -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="flex items-center gap-3">
-      <a href="/axomai-content/" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white grid place-items-center transition">
+      <a href="/axomai-content/" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 grid place-items-center transition">
         <i class="fa-solid fa-arrow-left text-xs"></i>
       </a>
       <div>
-        <div class="text-xs text-slate-400">Standalone Page Configuration</div>
-        <div class="text-sm font-bold text-white flex items-center gap-2">
-          <span>Contact Us Page (aiaxom.co.in/contact)</span>
-          <span class="text-[10px] bg-fuchsia-500/20 text-fuchsia-300 px-2 py-0.5 rounded-full border border-fuchsia-500/30">AEO + Dynamic Channels</span>
+        <div class="text-xs text-slate-600">Standalone Page Configuration</div>
+        <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <span>Contact Us Page (axomai.co.in/contact)</span>
+          <span class="text-[10px] bg-fuchsia-100 text-fuchsia-700 px-2 py-0.5 rounded-full border border-fuchsia-300">AEO + Dynamic Channels</span>
         </div>
       </div>
     </div>
 
     <div class="flex items-center gap-2.5">
-      <a href="https://aiaxom.co.in/contact/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white flex items-center gap-1.5 transition">
-        <i class="fa-solid fa-arrow-up-right-from-square text-fuchsia-400 text-xs"></i>
+      <a href="https://axomai.co.in/contact/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-900 flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-arrow-up-right-from-square text-fuchsia-600 text-xs"></i>
         <span>View Live Contact Page</span>
       </a>
 
       <button id="saveTopBtn" type="button" onclick="saveContactConfig()" class="px-5 py-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-fuchsia-600/25 transition hover:scale-[1.02]">
         <i class="fa-solid fa-floppy-disk text-xs"></i>
         <span>Save Changes</span>
-        <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] bg-black/30 rounded border border-white/20 text-fuchsia-200">Ctrl+S</kbd>
+        <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] bg-slate-900/40 rounded border border-slate-200 text-fuchsia-700">Ctrl+S</kbd>
       </button>
     </div>
   </div>
@@ -49,108 +49,108 @@
     {% csrf_token %}
 
     <!-- 1. HERO HEADER SECTION -->
-    <div id="sec-hero" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-hero" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 grid place-items-center text-fuchsia-400">
+          <div class="w-9 h-9 rounded-xl bg-fuchsia-50 border border-fuchsia-200 grid place-items-center text-fuchsia-600">
             <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">1. Hero Section & Main Headings</h2>
-            <p class="text-xs text-slate-400">Controls the top badge, H1 title headline, and subtitle</p>
+            <h2 class="text-base font-bold text-slate-900">1. Hero Section & Main Headings</h2>
+            <p class="text-xs text-slate-600">Controls the top badge, H1 title headline, and subtitle</p>
           </div>
         </div>
-        <span class="text-[11px] font-medium text-slate-400">Above-the-fold</span>
+        <span class="text-[11px] font-medium text-slate-600">Above-the-fold</span>
       </div>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Eyebrow Badge Text</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Eyebrow Badge Text</label>
           <input type="text" id="hero_badge_text" value="{{ config.hero_badge_text|default:'Official Help Desk & Regional Headquarters' }}" placeholder="Top badge text"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading Prefix</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Prefix</label>
             <input type="text" id="hero_title_prefix" value="{{ config.hero_title_prefix|default:'Get in Touch with' }}" placeholder="Prefix"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Highlighted Keyword (Gradient)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Highlighted Keyword (Gradient)</label>
             <input type="text" id="hero_title_highlight" value="{{ config.hero_title_highlight|default:'Axom AI' }}" placeholder="Highlight"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-fuchsia-500/40 rounded-xl text-xs text-fuchsia-300 font-semibold focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-fuchsia-300 rounded-xl text-xs text-fuchsia-700 font-semibold focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Hero Descriptive Subtitle</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hero Descriptive Subtitle</label>
           <textarea id="hero_subtitle" rows="3" placeholder="Hero subtitle description..."
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.hero_subtitle|default:'Have a question about Assamese AI models, need help with your account quota, or exploring an enterprise deployment? Our engineering team in Guwahati is here to assist you.' }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.hero_subtitle|default:'Have a question about Assamese AI models, need help with your account quota, or exploring an enterprise deployment? Our engineering team in Guwahati is here to assist you.' }}</textarea>
         </div>
       </div>
     </div>
 
     <!-- 2. AEO DIRECT ANSWER BOX -->
-    <div id="sec-aeo" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-aeo" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 grid place-items-center text-purple-400">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200 grid place-items-center text-purple-600">
             <i class="fa-solid fa-compass text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">2. AEO Direct Answer Summary Box</h2>
-            <p class="text-xs text-slate-400">Targeted for AI Answer Engines (Perplexity, ChatGPT Search, Google AI Overviews)</p>
+            <h2 class="text-base font-bold text-slate-900">2. AEO Direct Answer Summary Box</h2>
+            <p class="text-xs text-slate-600">Targeted for AI Answer Engines (Perplexity, ChatGPT Search, Google AI Overviews)</p>
           </div>
         </div>
-        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">AEO / GEO</span>
+        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold border border-purple-300">AEO / GEO</span>
       </div>
 
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">AEO Badge Text</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">AEO Badge Text</label>
             <input type="text" id="aeo_badge" value="{{ config.aeo_badge|default:'Direct Answer • Official Contact Information' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">AEO Title</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">AEO Title</label>
             <input type="text" id="aeo_how_to_contact_title" value="{{ config.aeo_how_to_contact_title|default:'How to contact Axom AI:' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">AEO Direct Answer Paragraph</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">AEO Direct Answer Paragraph</label>
           <textarea id="aeo_description" rows="3"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.aeo_description|default:'You can contact Axom AI customer care and technical support by emailing support@aiaxom.co.in or by using the verified contact form below. Axom AI is headquartered in Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001). Standard response times for general queries, billing, and API support are within 4–12 business hours (Monday–Saturday: 9:00 AM – 7:00 PM IST).' }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.aeo_description|default:'You can contact Axom AI customer care and technical support by emailing support@axomai.co.in or by using the verified contact form below. Axom AI is headquartered in Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001). Standard response times for general queries, billing, and API support are within 4–12 business hours (Monday–Saturday: 9:00 AM – 7:00 PM IST).' }}</textarea>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Primary Support Email</label>
-            <input type="email" id="primary_support_email" value="{{ config.primary_support_email|default:'support@aiaxom.co.in' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Primary Support Email</label>
+            <input type="email" id="primary_support_email" value="{{ config.primary_support_email|default:'support@axomai.co.in' }}"
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Founder / Escalation Email</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Founder / Escalation Email</label>
             <input type="email" id="founder_email" value="{{ config.founder_email|default:'samarjitkashyp@gmail.com' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
       </div>
     </div>
 
     <!-- 3. DEPARTMENT CHANNELS SECTION -->
-    <div id="sec-channels" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-channels" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 grid place-items-center text-indigo-400">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 grid place-items-center text-indigo-600">
             <i class="fa-solid fa-headset text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">3. Direct Department Channels Grid</h2>
-            <p class="text-xs text-slate-400">Manage 4 Core Support Channels (Support, Business, Devs, Security)</p>
+            <h2 class="text-base font-bold text-slate-900">3. Direct Department Channels Grid</h2>
+            <p class="text-xs text-slate-600">Manage 4 Core Support Channels (Support, Business, Devs, Security)</p>
           </div>
         </div>
         <button type="button" onclick="openChannelModal()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
@@ -162,21 +162,21 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Badge</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Badge</label>
             <input type="text" id="channels_badge" value="{{ config.channels_badge|default:'Direct Response Channels' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Title</label>
             <input type="text" id="channels_title" value="{{ config.channels_title|default:'Choose Your Dedicated Support Department' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <!-- Channels List Table -->
-        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 mt-4">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950/80 text-slate-400 uppercase text-[10px] font-semibold border-b border-slate-800">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white mt-4">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 uppercase text-[10px] font-semibold border-b border-slate-200">
               <tr>
                 <th class="py-3 px-4">Channel Title & Badge</th>
                 <th class="py-3 px-4">Slug / ID</th>
@@ -186,32 +186,32 @@
                 <th class="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800/60">
+            <tbody class="divide-y divide-slate-200">
               {% for ch in channels %}
-              <tr class="hover:bg-slate-800/40 transition">
+              <tr class="hover:bg-slate-100 transition">
                 <td class="py-3 px-4">
-                  <div class="font-semibold text-white flex items-center gap-2">
+                  <div class="font-semibold text-slate-900 flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
                     <span>{{ ch.title }}</span>
                   </div>
-                  <div class="text-[11px] text-fuchsia-300 mt-0.5">{{ ch.badge }}</div>
+                  <div class="text-[11px] text-fuchsia-700 mt-0.5">{{ ch.badge }}</div>
                 </td>
-                <td class="py-3 px-4 font-mono text-[11px] text-slate-400">{{ ch.channel_id }}</td>
-                <td class="py-3 px-4 text-slate-300 font-mono text-[11px]">{{ ch.email }}</td>
-                <td class="py-3 px-4 text-slate-400 text-[11px]">{{ ch.turnaround }}</td>
+                <td class="py-3 px-4 font-mono text-[11px] text-slate-600">{{ ch.channel_id }}</td>
+                <td class="py-3 px-4 text-slate-700 font-mono text-[11px]">{{ ch.email }}</td>
+                <td class="py-3 px-4 text-slate-600 text-[11px]">{{ ch.turnaround }}</td>
                 <td class="py-3 px-4 text-center">
                   <button type="button" onclick="toggleChannelStatus('{{ ch.id }}')"
-                    class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition {% if ch.is_active %}bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20{% else %}bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700{% endif %}">
+                    class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition {% if ch.is_active %}bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100{% else %}bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200{% endif %}">
                     {% if ch.is_active %}Active{% else %}Hidden{% endif %}
                   </button>
                 </td>
                 <td class="py-3 px-4 text-right space-x-2">
                   <button type="button" onclick="editChannelModal('{{ ch.id }}', '{{ ch.channel_id|escapejs }}', '{{ ch.title|escapejs }}', '{{ ch.badge|escapejs }}', '{{ ch.email|escapejs }}', '{{ ch.desc|escapejs }}', '{{ ch.turnaround|escapejs }}', '{{ ch.icon_name|escapejs }}', '{{ ch.order }}', {{ ch.is_active|yesno:'true,false' }})"
-                    class="text-indigo-400 hover:text-indigo-300 font-medium transition text-xs">
+                    class="text-indigo-600 hover:text-indigo-700 font-medium transition text-xs">
                     <i class="fa-solid fa-pen-to-square"></i> Edit
                   </button>
                   <button type="button" onclick="deleteChannel('{{ ch.id }}')"
-                    class="text-red-400 hover:text-red-300 font-medium transition text-xs ml-2">
+                    class="text-red-600 hover:text-red-700 font-medium transition text-xs ml-2">
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 </td>
@@ -228,43 +228,43 @@
     </div>
 
     <!-- 4. CONTACT FORM SECTION -->
-    <div id="sec-form" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-form" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-pink-500/10 border border-pink-500/20 grid place-items-center text-pink-400">
+          <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-200 grid place-items-center text-pink-600">
             <i class="fa-solid fa-envelope text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">4. Contact Form Section</h2>
-            <p class="text-xs text-slate-400">Configure headings and subtitle above the interactive contact form</p>
+            <h2 class="text-base font-bold text-slate-900">4. Contact Form Section</h2>
+            <p class="text-xs text-slate-600">Configure headings and subtitle above the interactive contact form</p>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Form Title</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Form Title</label>
           <input type="text" id="form_title" value="{{ config.form_title|default:'Send an Official Message' }}"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Form Subtitle</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Form Subtitle</label>
           <input type="text" id="form_subtitle" value="{{ config.form_subtitle|default:'Directly logged with our Guwahati headquarters & customer care desk' }}"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
       </div>
     </div>
 
     <!-- 5. GUWAHATI HEADQUARTERS FACTSHEET & ENTERPRISE SECURITY -->
-    <div id="sec-office" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-office" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 grid place-items-center text-emerald-400">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 grid place-items-center text-emerald-600">
             <i class="fa-solid fa-building text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">5. Guwahati Headquarters Factsheet & Security Card</h2>
-            <p class="text-xs text-slate-400">Location, working hours, language support, SLA, and DPDP Act 2023 compliance</p>
+            <h2 class="text-base font-bold text-slate-900">5. Guwahati Headquarters Factsheet & Security Card</h2>
+            <p class="text-xs text-slate-600">Location, working hours, language support, SLA, and DPDP Act 2023 compliance</p>
           </div>
         </div>
       </div>
@@ -272,72 +272,72 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Office Title</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Office Title</label>
             <input type="text" id="office_title" value="{{ config.office_title|default:'Guwahati Headquarters' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Office Subtitle</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Office Subtitle</label>
             <input type="text" id="office_subtitle" value="{{ config.office_subtitle|default:'Indigenous Artificial Intelligence Lab, Assam' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Physical Address / Location</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Physical Address / Location</label>
           <input type="text" id="office_location" value="{{ config.office_location|default:'Guwahati, Kamrup Metropolitan, Assam, India • PIN: 781001' }}"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Operating Hours</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Operating Hours</label>
             <input type="text" id="office_hours" value="{{ config.office_hours|default:'Monday – Saturday: 9:00 AM – 7:00 PM IST' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Operating Hours Subtext</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Operating Hours Subtext</label>
             <input type="text" id="office_hours_note" value="{{ config.office_hours_note|default:'(Automated cloud APIs & AI services operate 24/7/365)' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Languages Supported</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Languages Supported</label>
             <input type="text" id="office_languages" value="{{ config.office_languages|default:'English, অসমীয়া (Assamese), हिंदी (Hindi)' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Average SLA Badge Text</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Average SLA Badge Text</label>
             <input type="text" id="office_sla_text" value="{{ config.office_sla_text|default:'Average SLA: < 4h' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Security Compliance Title</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Security Compliance Title</label>
             <input type="text" id="security_compliance_title" value="{{ config.security_compliance_title|default:'Enterprise Security & DPDP Act 2023 Compliant' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Security Compliance Details</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Security Compliance Details</label>
           <textarea id="security_compliance_desc" rows="3"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.security_compliance_desc|default:'All messages, documents, and technical inquiries submitted through Axom AI are protected with 256-bit TLS encryption. Uploaded files are isolated and never retained for public training without explicit organizational consent.' }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.security_compliance_desc|default:'All messages, documents, and technical inquiries submitted through Axom AI are protected with 256-bit TLS encryption. Uploaded files are isolated and never retained for public training without explicit organizational consent.' }}</textarea>
         </div>
       </div>
     </div>
 
     <!-- 6. AUDIENCE BREAKDOWN (4 PILLARS) -->
-    <div id="sec-audience" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-audience" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 grid place-items-center text-amber-600">
             <i class="fa-solid fa-users text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">6. Audience Breakdown: Who We Help (4 Pillars)</h2>
-            <p class="text-xs text-slate-400">Tailored assistance pillars for Students, MSMEs, Developers, and Govt bodies</p>
+            <h2 class="text-base font-bold text-slate-900">6. Audience Breakdown: Who We Help (4 Pillars)</h2>
+            <p class="text-xs text-slate-600">Tailored assistance pillars for Students, MSMEs, Developers, and Govt bodies</p>
           </div>
         </div>
       </div>
@@ -345,116 +345,116 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Audience Section Badge</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Audience Section Badge</label>
             <input type="text" id="audience_badge" value="{{ config.audience_badge|default:'Audience Solutions' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Title</label>
             <input type="text" id="audience_title" value="{{ config.audience_title|default:'Who Can Reach Out to Axom AI?' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Subtitle</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Subtitle</label>
             <input type="text" id="audience_subtitle" value="{{ config.audience_subtitle|default:'Dedicated support channels tailored for students, enterprises, creators, and developers' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <!-- Pillar 1: Students -->
-          <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-3">
-            <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div class="text-xs font-bold text-amber-700 flex items-center gap-2">
               <i class="fa-solid fa-graduation-cap"></i>
               <span>Pillar 1: Students & Aspirants</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Lucide Icon</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Lucide Icon</label>
                 <input type="text" id="audience_1_icon" value="{{ config.audience_1_icon|default:'Sparkles' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
               <div class="col-span-2">
-                <label class="block text-[11px] text-slate-400 mb-1">Title</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Title</label>
                 <input type="text" id="audience_1_title" value="{{ config.audience_1_title|default:'Students & Job Aspirants' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Description</label>
-              <textarea id="audience_1_desc" rows="2" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">{{ config.audience_1_desc|default:'Assistance with APSC, UPSC, Assamese literature research, essay formulation, and subsidized student accounts.' }}</textarea>
+              <label class="block text-[11px] text-slate-600 mb-1">Description</label>
+              <textarea id="audience_1_desc" rows="2" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">{{ config.audience_1_desc|default:'Assistance with APSC, UPSC, Assamese literature research, essay formulation, and subsidized student accounts.' }}</textarea>
             </div>
           </div>
 
           <!-- Pillar 2: MSMEs & Businesses -->
-          <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-3">
-            <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div class="text-xs font-bold text-amber-700 flex items-center gap-2">
               <i class="fa-solid fa-briefcase"></i>
               <span>Pillar 2: Assam MSMEs & Businesses</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Lucide Icon</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Lucide Icon</label>
                 <input type="text" id="audience_2_icon" value="{{ config.audience_2_icon|default:'Briefcase' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
               <div class="col-span-2">
-                <label class="block text-[11px] text-slate-400 mb-1">Title</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Title</label>
                 <input type="text" id="audience_2_title" value="{{ config.audience_2_title|default:'Assam MSMEs & Businesses' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Description</label>
-              <textarea id="audience_2_desc" rows="2" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">{{ config.audience_2_desc|default:'Bilingual customer care chatbots, Assamese invoice extraction, marketing copy, and multi-user business plans.' }}</textarea>
+              <label class="block text-[11px] text-slate-600 mb-1">Description</label>
+              <textarea id="audience_2_desc" rows="2" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">{{ config.audience_2_desc|default:'Bilingual customer care chatbots, Assamese invoice extraction, marketing copy, and multi-user business plans.' }}</textarea>
             </div>
           </div>
 
           <!-- Pillar 3: Developers -->
-          <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-3">
-            <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div class="text-xs font-bold text-amber-700 flex items-center gap-2">
               <i class="fa-solid fa-code"></i>
               <span>Pillar 3: Developers & Engineers</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Lucide Icon</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Lucide Icon</label>
                 <input type="text" id="audience_3_icon" value="{{ config.audience_3_icon|default:'Code2' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
               <div class="col-span-2">
-                <label class="block text-[11px] text-slate-400 mb-1">Title</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Title</label>
                 <input type="text" id="audience_3_title" value="{{ config.audience_3_title|default:'Developers & Engineers' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Description</label>
-              <textarea id="audience_3_desc" rows="2" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">{{ config.audience_3_desc|default:'API tokens, webhooks, fine-tuned IndicTrans2 Assamese translation endpoints, and high-concurrency rate limits.' }}</textarea>
+              <label class="block text-[11px] text-slate-600 mb-1">Description</label>
+              <textarea id="audience_3_desc" rows="2" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">{{ config.audience_3_desc|default:'API tokens, webhooks, fine-tuned IndicTrans2 Assamese translation endpoints, and high-concurrency rate limits.' }}</textarea>
             </div>
           </div>
 
           <!-- Pillar 4: Govt & Cultural Bodies -->
-          <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-3">
-            <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div class="text-xs font-bold text-amber-700 flex items-center gap-2">
               <i class="fa-solid fa-building-columns"></i>
               <span>Pillar 4: Govt & Cultural Bodies</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Lucide Icon</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Lucide Icon</label>
                 <input type="text" id="audience_4_icon" value="{{ config.audience_4_icon|default:'Building' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
               <div class="col-span-2">
-                <label class="block text-[11px] text-slate-400 mb-1">Title</label>
+                <label class="block text-[11px] text-slate-600 mb-1">Title</label>
                 <input type="text" id="audience_4_title" value="{{ config.audience_4_title|default:'Govt & Cultural Bodies' }}"
-                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Description</label>
-              <textarea id="audience_4_desc" rows="2" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">{{ config.audience_4_desc|default:'Digitization and OCR for ancient Assamese manuscripts (সাঁচিপাত), archives, and institutional AI partnerships.' }}</textarea>
+              <label class="block text-[11px] text-slate-600 mb-1">Description</label>
+              <textarea id="audience_4_desc" rows="2" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">{{ config.audience_4_desc|default:'Digitization and OCR for ancient Assamese manuscripts (সাঁচিপাত), archives, and institutional AI partnerships.' }}</textarea>
             </div>
           </div>
         </div>
@@ -462,15 +462,15 @@
     </div>
 
     <!-- 7. FAQ SECTION -->
-    <div id="sec-faqs" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-faqs" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 grid place-items-center text-cyan-400">
+          <div class="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-200 grid place-items-center text-cyan-600">
             <i class="fa-solid fa-circle-question text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">7. Frequently Asked Questions (Accordion)</h2>
-            <p class="text-xs text-slate-400">Full CRUD for all 12+ contact & customer support FAQs</p>
+            <h2 class="text-base font-bold text-slate-900">7. Frequently Asked Questions (Accordion)</h2>
+            <p class="text-xs text-slate-600">Full CRUD for all 12+ contact & customer support FAQs</p>
           </div>
         </div>
         <button type="button" onclick="openFaqModal()" class="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
@@ -482,26 +482,26 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">FAQ Badge Text</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">FAQ Badge Text</label>
             <input type="text" id="faq_badge" value="{{ config.faq_badge|default:'Frequently Asked Questions' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">FAQ Section Title</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">FAQ Section Title</label>
             <input type="text" id="faq_title" value="{{ config.faq_title|default:'Common Questions About Contacting Us' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">FAQ Subtitle</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">FAQ Subtitle</label>
             <input type="text" id="faq_subtitle" value="{{ config.faq_subtitle|default:'Direct answers to popular questions regarding support, response times, and partnerships' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <!-- FAQs List Table -->
-        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 mt-4">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950/80 text-slate-400 uppercase text-[10px] font-semibold border-b border-slate-800">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white mt-4">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 uppercase text-[10px] font-semibold border-b border-slate-200">
               <tr>
                 <th class="py-3 px-4"># Order</th>
                 <th class="py-3 px-4">Question</th>
@@ -510,28 +510,28 @@
                 <th class="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800/60">
+            <tbody class="divide-y divide-slate-200">
               {% for f in faqs %}
-              <tr class="hover:bg-slate-800/40 transition">
-                <td class="py-3 px-4 font-mono text-slate-400">{{ f.order }}</td>
+              <tr class="hover:bg-slate-100 transition">
+                <td class="py-3 px-4 font-mono text-slate-600">{{ f.order }}</td>
                 <td class="py-3 px-4">
-                  <div class="font-semibold text-white">{{ f.question }}</div>
-                  <div class="text-slate-400 line-clamp-1 text-[11px] mt-0.5">{{ f.answer }}</div>
+                  <div class="font-semibold text-slate-900">{{ f.question }}</div>
+                  <div class="text-slate-600 line-clamp-1 text-[11px] mt-0.5">{{ f.answer }}</div>
                 </td>
-                <td class="py-3 px-4 text-cyan-300 text-[11px]">{{ f.category }}</td>
+                <td class="py-3 px-4 text-cyan-700 text-[11px]">{{ f.category }}</td>
                 <td class="py-3 px-4 text-center">
                   <button type="button" onclick="toggleFaqStatus('{{ f.id }}')"
-                    class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition {% if f.is_active %}bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20{% else %}bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700{% endif %}">
+                    class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition {% if f.is_active %}bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100{% else %}bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200{% endif %}">
                     {% if f.is_active %}Active{% else %}Hidden{% endif %}
                   </button>
                 </td>
                 <td class="py-3 px-4 text-right space-x-2">
                   <button type="button" onclick="editFaqModal('{{ f.id }}', '{{ f.question|escapejs }}', '{{ f.answer|escapejs }}', '{{ f.category|escapejs }}', '{{ f.order }}', {{ f.is_active|yesno:'true,false' }})"
-                    class="text-cyan-400 hover:text-cyan-300 font-medium transition text-xs">
+                    class="text-cyan-600 hover:text-cyan-700 font-medium transition text-xs">
                     <i class="fa-solid fa-pen-to-square"></i> Edit
                   </button>
                   <button type="button" onclick="deleteFaq('{{ f.id }}')"
-                    class="text-red-400 hover:text-red-300 font-medium transition text-xs ml-2">
+                    class="text-red-600 hover:text-red-700 font-medium transition text-xs ml-2">
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 </td>
@@ -548,15 +548,15 @@
     </div>
 
     <!-- 8. BOTTOM FAST ASSISTANCE CARD -->
-    <div id="sec-cta" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-cta" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 grid place-items-center text-violet-400">
+          <div class="w-9 h-9 rounded-xl bg-violet-50 border border-violet-200 grid place-items-center text-violet-600">
             <i class="fa-solid fa-bolt text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">8. Bottom Fast Assistance Call-to-Action</h2>
-            <p class="text-xs text-slate-400">Banner guiding users to live AI chat or the global knowledgebase</p>
+            <h2 class="text-base font-bold text-slate-900">8. Bottom Fast Assistance Call-to-Action</h2>
+            <p class="text-xs text-slate-600">Banner guiding users to live AI chat or the global knowledgebase</p>
           </div>
         </div>
       </div>
@@ -564,49 +564,49 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">CTA Badge Text</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">CTA Badge Text</label>
             <input type="text" id="bottom_cta_badge" value="{{ config.bottom_cta_badge|default:'Instant AI Support' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">CTA Headline</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">CTA Headline</label>
             <input type="text" id="bottom_cta_heading" value="{{ config.bottom_cta_heading|default:'Need Instant Answers Right Now?' }}"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">CTA Subheading</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">CTA Subheading</label>
           <textarea id="bottom_cta_subheading" rows="2"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.bottom_cta_subheading|default:'You can immediately query our AI directly in English or Assamese. For live conversational support, launch the Axom AI web application.' }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.bottom_cta_subheading|default:'You can immediately query our AI directly in English or Assamese. For live conversational support, launch the Axom AI web application.' }}</textarea>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="space-y-3 p-4 rounded-xl border border-slate-800 bg-slate-900/50">
-            <div class="text-xs font-semibold text-fuchsia-300">Primary Button (Gradient)</div>
+          <div class="space-y-3 p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="text-xs font-semibold text-fuchsia-700">Primary Button (Gradient)</div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Button Text</label>
+              <label class="block text-[11px] text-slate-600 mb-1">Button Text</label>
               <input type="text" id="bottom_cta_primary_btn_text" value="{{ config.bottom_cta_primary_btn_text|default:'Launch Axom AI Chat' }}"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Button URL</label>
-              <input type="text" id="bottom_cta_primary_btn_url" value="{{ config.bottom_cta_primary_btn_url|default:'https://chat.aiaxom.co.in/' }}"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+              <label class="block text-[11px] text-slate-600 mb-1">Button URL</label>
+              <input type="text" id="bottom_cta_primary_btn_url" value="{{ config.bottom_cta_primary_btn_url|default:'https://chat.axomai.co.in/' }}"
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
             </div>
           </div>
 
-          <div class="space-y-3 p-4 rounded-xl border border-slate-800 bg-slate-900/50">
-            <div class="text-xs font-semibold text-slate-300">Secondary Button (Outline)</div>
+          <div class="space-y-3 p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="text-xs font-semibold text-slate-700">Secondary Button (Outline)</div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Button Text</label>
+              <label class="block text-[11px] text-slate-600 mb-1">Button Text</label>
               <input type="text" id="bottom_cta_secondary_btn_text" value="{{ config.bottom_cta_secondary_btn_text|default:'Browse Full FAQ Knowledgebase' }}"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Button URL</label>
+              <label class="block text-[11px] text-slate-600 mb-1">Button URL</label>
               <input type="text" id="bottom_cta_secondary_btn_url" value="{{ config.bottom_cta_secondary_btn_url|default:'/faq' }}"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus-ring">
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus-ring">
             </div>
           </div>
         </div>
@@ -614,57 +614,57 @@
     </div>
 
     <!-- 9. SEO & METADATA -->
-    <div id="sec-seo" class="glass-card rounded-2xl border border-slate-800/80 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="sec-seo" class="glass-card rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 grid place-items-center text-blue-400">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 grid place-items-center text-blue-600">
             <i class="fa-solid fa-magnifying-glass text-sm"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">9. SEO & Generative Search Metadata</h2>
-            <p class="text-xs text-slate-400">Optimize Contact Page for Google Search, AI Snippets, and Social Cards</p>
+            <h2 class="text-base font-bold text-slate-900">9. SEO & Generative Search Metadata</h2>
+            <p class="text-xs text-slate-600">Optimize Contact Page for Google Search, AI Snippets, and Social Cards</p>
           </div>
         </div>
       </div>
 
       <div class="space-y-5">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
             <span>Meta Title (Browser Tab & Google)</span>
             <span id="meta_title_count" class="text-[10px] text-slate-500 font-mono">0 / 65</span>
           </label>
           <input type="text" id="meta_title" value="{{ config.meta_title|default:'Contact Axom AI — Customer Support, Business Enquiries & Guwahati Office' }}"
             oninput="syncSocialPreview()"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
             <span>Meta Description</span>
             <span id="meta_desc_count" class="text-[10px] text-slate-500 font-mono">0 / 160</span>
           </label>
           <textarea id="meta_description" rows="2"
             oninput="syncSocialPreview()"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.meta_description|default:'Contact Axom AI for customer support, report technical issues, explore enterprise partnerships, or request API integrations. Headquartered in Guwahati, Assam, with rapid 4–12h response.' }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.meta_description|default:'Contact Axom AI for customer support, report technical issues, explore enterprise partnerships, or request API integrations. Headquartered in Guwahati, Assam, with rapid 4–12h response.' }}</textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Meta Keywords (Comma separated)</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Meta Keywords (Comma separated)</label>
           <textarea id="meta_keywords" rows="2"
-            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed">{{ config.meta_keywords|default:'Axom AI contact, Axom AI contact us, contact Axom AI, Axom AI support, Axom AI customer support, Axom AI help, Axom AI customer service, Axom AI support team, contact AI support, AI support Assam, AI company contact Assam, Axom AI office, Axom AI Guwahati, Axom AI Assam, AI company Assam, AI platform Assam' }}</textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed">{{ config.meta_keywords|default:'Axom AI contact, Axom AI contact us, contact Axom AI, Axom AI support, Axom AI customer support, Axom AI help, Axom AI customer service, Axom AI support team, contact AI support, AI support Assam, AI company contact Assam, Axom AI office, Axom AI Guwahati, Axom AI Assam, AI company Assam, AI platform Assam' }}</textarea>
         </div>
 
         <!-- OPENGRAPH / TWITTER SHARE IMAGE UPLOAD & PREVIEW -->
-        <div class="pt-4 border-t border-slate-800 space-y-4">
+        <div class="pt-4 border-t border-slate-200 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-image text-fuchsia-400"></i>
+              <h3 class="text-xs font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-image text-fuchsia-600"></i>
                 <span>OpenGraph & Twitter Share Image</span>
               </h3>
-              <p class="text-[11px] text-slate-400">Directly upload any image — automatically optimized to 1200×630 px for WhatsApp, Google & X</p>
+              <p class="text-[11px] text-slate-600">Directly upload any image — automatically optimized to 1200×630 px for WhatsApp, Google & X</p>
             </div>
-            <button type="button" onclick="resetOgImageToDefault()" class="text-[11px] text-slate-400 hover:text-fuchsia-400 transition flex items-center gap-1">
+            <button type="button" onclick="resetOgImageToDefault()" class="text-[11px] text-slate-600 hover:text-fuchsia-600 transition flex items-center gap-1">
               <i class="fa-solid fa-rotate-left"></i> Reset to Default
             </button>
           </div>
@@ -678,61 +678,61 @@
                 ondragover="event.preventDefault(); this.classList.add('border-fuchsia-500', 'bg-fuchsia-500/5')"
                 ondragleave="this.classList.remove('border-fuchsia-500', 'bg-fuchsia-500/5')"
                 ondrop="event.preventDefault(); this.classList.remove('border-fuchsia-500', 'bg-fuchsia-500/5'); handleOgImageDrop(event)"
-                class="relative border-2 border-dashed border-slate-700 hover:border-fuchsia-500/70 bg-slate-900/60 hover:bg-fuchsia-500/5 rounded-2xl p-6 text-center cursor-pointer transition group overflow-hidden">
+                class="relative border-2 border-dashed border-slate-300 hover:border-fuchsia-500/70 bg-white hover:bg-fuchsia-50 rounded-2xl p-6 text-center cursor-pointer transition group overflow-hidden">
                 
                 <!-- Spinner Overlay -->
-                <div id="og_upload_spinner" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2.5 z-20">
+                <div id="og_upload_spinner" class="hidden absolute inset-0 bg-slate-50 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2.5 z-20">
                   <div class="w-8 h-8 rounded-full border-2 border-fuchsia-500 border-t-transparent animate-spin"></div>
-                  <p class="text-xs font-semibold text-fuchsia-300 animate-pulse">Converting & Optimizing to 1200×630...</p>
-                  <p class="text-[10px] text-slate-400">Lanczos high-DPI filter & progressive compression</p>
+                  <p class="text-xs font-semibold text-fuchsia-700 animate-pulse">Converting & Optimizing to 1200×630...</p>
+                  <p class="text-[10px] text-slate-600">Lanczos high-DPI filter & progressive compression</p>
                 </div>
 
                 <input type="file" id="og_image_file_input" accept="image/png,image/jpeg,image/webp,image/avif,image/jfif,image/gif,image/bmp" class="hidden" onchange="handleOgImageUpload(this)">
 
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-purple-600/20 border border-fuchsia-500/30 text-fuchsia-400 grid place-items-center text-lg mb-3 group-hover:scale-110 transition shadow-lg shadow-fuchsia-500/10">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-purple-600/20 border border-fuchsia-300 text-fuchsia-600 grid place-items-center text-lg mb-3 group-hover:scale-110 transition shadow-lg shadow-fuchsia-500/10">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
                 </div>
 
                 <div class="space-y-1">
-                  <p class="text-xs font-bold text-white group-hover:text-fuchsia-300 transition">Click to Upload Image or Drag & Drop</p>
-                  <p class="text-[11px] text-slate-400">Supports PNG, JPG, WebP, AVIF, GIF (Any size up to 25MB)</p>
+                  <p class="text-xs font-bold text-slate-900 group-hover:text-fuchsia-700 transition">Click to Upload Image or Drag & Drop</p>
+                  <p class="text-[11px] text-slate-600">Supports PNG, JPG, WebP, AVIF, GIF (Any size up to 25MB)</p>
                 </div>
 
-                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-center gap-4 text-[10px] text-slate-400">
-                  <span class="flex items-center gap-1 text-emerald-400">
+                <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-center gap-4 text-[10px] text-slate-600">
+                  <span class="flex items-center gap-1 text-emerald-600">
                     <i class="fa-solid fa-check text-[9px]"></i> Auto-Crops 1200×630
                   </span>
-                  <span class="flex items-center gap-1 text-emerald-400">
+                  <span class="flex items-center gap-1 text-emerald-600">
                     <i class="fa-solid fa-check text-[9px]"></i> 100% SEO Valid
                   </span>
-                  <span class="flex items-center gap-1 text-emerald-400">
+                  <span class="flex items-center gap-1 text-emerald-600">
                     <i class="fa-solid fa-check text-[9px]"></i> Fast CDN
                   </span>
                 </div>
               </div>
 
               <!-- Fit Mode Option -->
-              <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-sliders text-fuchsia-400 text-xs"></i>
+                  <label class="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-fuchsia-600 text-xs"></i>
                     <span>Conversion Fit Mode:</span>
                   </label>
                   <span class="text-[10px] text-slate-500">Output: Exact 1200×630</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 cursor-pointer text-xs text-slate-200">
+                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-300 cursor-pointer text-xs text-slate-800">
                     <input type="radio" name="og_fit_mode" value="cover" checked class="accent-fuchsia-500">
                     <span class="text-[11px]">
                       <strong>Fill & Crop</strong>
-                      <span class="block text-[9px] text-slate-400">Crops cleanly to 1200×630</span>
+                      <span class="block text-[9px] text-slate-600">Crops cleanly to 1200×630</span>
                     </span>
                   </label>
-                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 cursor-pointer text-xs text-slate-200">
+                  <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-300 cursor-pointer text-xs text-slate-800">
                     <input type="radio" name="og_fit_mode" value="contain" class="accent-fuchsia-500">
                     <span class="text-[11px]">
                       <strong>Smart Contain</strong>
-                      <span class="block text-[9px] text-slate-400">Blurred backdrop (logos)</span>
+                      <span class="block text-[9px] text-slate-600">Blurred backdrop (logos)</span>
                     </span>
                   </label>
                 </div>
@@ -740,18 +740,18 @@
 
               <!-- Image URL Input (Direct / Fallback) -->
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
                   <span>Image URL (Generated or External CDN)</span>
                   <span class="text-[10px] text-slate-500 font-mono">Live in DB</span>
                 </label>
                 <div class="flex items-center gap-2">
-                  <input type="text" id="og_image_url" value="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}" oninput="syncSocialPreview()"
-                    placeholder="https://aiaxom.co.in/media/cms/og_images/..."
-                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white font-mono focus:outline-none focus-ring">
-                  <button type="button" onclick="copyOgImageUrl()" title="Copy Image URL" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition shrink-0">
+                  <input type="text" id="og_image_url" value="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}" oninput="syncSocialPreview()"
+                    placeholder="https://axomai.co.in/media/cms/og_images/..."
+                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-mono focus:outline-none focus-ring">
+                  <button type="button" onclick="copyOgImageUrl()" title="Copy Image URL" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 text-xs transition shrink-0">
                     <i class="fa-regular fa-copy"></i>
                   </button>
-                  <a id="og_view_link" href="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}" target="_blank" rel="noopener noreferrer" title="View Full Size Image" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition shrink-0">
+                  <a id="og_view_link" href="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}" target="_blank" rel="noopener noreferrer" title="View Full Size Image" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 text-xs transition shrink-0">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   </a>
                 </div>
@@ -760,51 +760,51 @@
 
             <!-- Live Social Share Card Mockup (Right 6 cols) -->
             <div class="lg:col-span-6 space-y-3">
-              <div class="flex items-center justify-between text-xs text-slate-400">
-                <span class="font-semibold text-slate-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-eye text-fuchsia-400"></i>
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <span class="font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-eye text-fuchsia-600"></i>
                   <span>Live Card Preview (WhatsApp / Google / X)</span>
                 </span>
-                <span id="og_size_badge" class="text-[10px] font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                <span id="og_size_badge" class="text-[10px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
                   1200 × 630 px
                 </span>
               </div>
 
               <!-- Social Card Container -->
-              <div class="rounded-2xl border border-slate-700/90 bg-slate-950 overflow-hidden shadow-2xl">
+              <div class="rounded-2xl border border-slate-300 bg-slate-50 overflow-hidden shadow-2xl">
                 <!-- Image Box with Aspect Ratio 1200 / 630 -->
-                <div class="relative w-full aspect-[1200/630] bg-slate-900 overflow-hidden group">
+                <div class="relative w-full aspect-[1200/630] bg-white overflow-hidden group">
                   <img id="og_image_preview_img"
-                    src="{{ config.og_image_url|default:'https://aiaxom.co.in/static/dist/hero/assam.avif' }}"
+                    src="{{ config.og_image_url|default:'https://axomai.co.in/static/dist/hero/assam.avif' }}"
                     alt="OpenGraph Social Preview"
-                    onerror="this.src='https://aiaxom.co.in/static/dist/hero/assam.avif'"
+                    onerror="this.src='https://axomai.co.in/static/dist/hero/assam.avif'"
                     class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
                   
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60"></div>
                   
                   <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-                    <span class="text-[9px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-500/30">
+                    <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-900/60 backdrop-blur-md text-emerald-700 px-2 py-0.5 rounded-md border border-emerald-300">
                       SEO Ready
                     </span>
-                    <span class="text-[9px] font-bold font-mono bg-black/70 backdrop-blur-md text-white px-2 py-0.5 rounded-md border border-white/20">
+                    <span class="text-[9px] font-bold font-mono bg-slate-900/60 backdrop-blur-md text-slate-900 px-2 py-0.5 rounded-md border border-slate-200">
                       1200×630
                     </span>
                   </div>
 
                   <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                    <span class="text-[10px] font-medium text-slate-300 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-white/10">
-                      aiaxom.co.in/contact
+                    <span class="text-[10px] font-medium text-slate-700 bg-slate-900/60 backdrop-blur-md px-2 py-0.5 rounded border border-slate-200">
+                      axomai.co.in/contact
                     </span>
                   </div>
                 </div>
 
                 <!-- Text Preview Container -->
-                <div class="p-4 space-y-1.5 border-t border-slate-800/80 bg-slate-900/90">
-                  <div class="text-[10px] uppercase tracking-wider font-semibold text-fuchsia-400">aiaxom.co.in</div>
-                  <h4 id="social_preview_title" class="text-xs font-bold text-white leading-snug line-clamp-1">
+                <div class="p-4 space-y-1.5 border-t border-slate-200 bg-white">
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-fuchsia-600">axomai.co.in</div>
+                  <h4 id="social_preview_title" class="text-xs font-bold text-slate-900 leading-snug line-clamp-1">
                     {{ config.meta_title|default:'Contact Axom AI — Customer Support, Business Enquiries & Guwahati Office' }}
                   </h4>
-                  <p id="social_preview_desc" class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                  <p id="social_preview_desc" class="text-[11px] text-slate-600 leading-relaxed line-clamp-2">
                     {{ config.meta_description|default:'Contact Axom AI for customer support, report technical issues, explore enterprise partnerships, or request API integrations. Headquartered in Guwahati, Assam, with rapid 4–12h response.' }}
                   </p>
                 </div>
@@ -816,8 +816,8 @@
     </div>
 
     <!-- Bottom Sticky Save Bar -->
-    <div class="sticky bottom-4 z-20 flex items-center justify-between p-4 bg-slate-950/90 backdrop-blur-md rounded-2xl border border-slate-800 shadow-2xl">
-      <div class="text-xs text-slate-400">
+    <div class="sticky bottom-4 z-20 flex items-center justify-between p-4 bg-slate-50 backdrop-blur-md rounded-2xl border border-slate-200 shadow-2xl">
+      <div class="text-xs text-slate-600">
         Changes will be updated instantly on the live website.
       </div>
       <button id="saveBottomBtn" type="button" onclick="saveContactConfig()" class="px-6 py-2.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-fuchsia-600/30 transition hover:scale-[1.02]">
@@ -832,14 +832,14 @@
 <!-- ============================================================================== -->
 <!-- MODAL 1: ADD / EDIT DEPARTMENT CHANNEL -->
 <!-- ============================================================================== -->
-<div id="channelModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
-  <div class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
-    <div class="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950/60">
-      <h3 id="channelModalTitle" class="text-sm font-bold text-white flex items-center gap-2">
-        <i class="fa-solid fa-headset text-indigo-400"></i>
+<div id="channelModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden">
+  <div class="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div class="flex items-center justify-between p-5 border-b border-slate-200 bg-slate-50">
+      <h3 id="channelModalTitle" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-headset text-indigo-600"></i>
         <span>Add Department Channel</span>
       </h3>
-      <button type="button" onclick="closeChannelModal()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white grid place-items-center transition">
+      <button type="button" onclick="closeChannelModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 grid place-items-center transition">
         <i class="fa-solid fa-xmark text-xs"></i>
       </button>
     </div>
@@ -849,61 +849,61 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Channel Slug / Unique ID</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Channel Slug / Unique ID</label>
           <input type="text" id="channel_modal_slug" placeholder="e.g. customer-support"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Badge Text</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Badge Text</label>
           <input type="text" id="channel_modal_badge" placeholder="e.g. Fastest Response"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Channel Title</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Channel Title</label>
           <input type="text" id="channel_modal_title" placeholder="e.g. Customer & Account Support"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Destination Email</label>
-          <input type="email" id="channel_modal_email" placeholder="e.g. support@aiaxom.co.in"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Destination Email</label>
+          <input type="email" id="channel_modal_email" placeholder="e.g. support@axomai.co.in"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Description</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Description</label>
         <textarea id="channel_modal_desc" rows="3" placeholder="What queries this channel covers..."
-          class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed"></textarea>
+          class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed"></textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Turnaround Time</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Turnaround Time</label>
           <input type="text" id="channel_modal_turnaround" placeholder="e.g. Avg response < 4h"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Lucide Icon Name</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Lucide Icon Name</label>
           <input type="text" id="channel_modal_icon" placeholder="HelpCircle, Briefcase, Code2, ShieldCheck"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Sort Order</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Sort Order</label>
           <input type="number" id="channel_modal_order" value="1"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
       </div>
 
       <div class="flex items-center gap-2 pt-2">
-        <input type="checkbox" id="channel_modal_active" checked class="rounded bg-slate-950 border-slate-700 text-fuchsia-600 focus:ring-fuchsia-500">
-        <label for="channel_modal_active" class="text-xs text-slate-300 cursor-pointer">Active (Visible on contact page)</label>
+        <input type="checkbox" id="channel_modal_active" checked class="rounded bg-slate-50 border-slate-300 text-fuchsia-600 focus:ring-fuchsia-500">
+        <label for="channel_modal_active" class="text-xs text-slate-700 cursor-pointer">Active (Visible on contact page)</label>
       </div>
 
-      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
-        <button type="button" onclick="closeChannelModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium transition">
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+        <button type="button" onclick="closeChannelModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-medium transition">
           Cancel
         </button>
         <button id="saveChannelModalBtn" type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl text-xs transition">
@@ -917,14 +917,14 @@
 <!-- ============================================================================== -->
 <!-- MODAL 2: ADD / EDIT FAQ -->
 <!-- ============================================================================== -->
-<div id="faqModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
-  <div class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
-    <div class="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950/60">
-      <h3 id="faqModalTitle" class="text-sm font-bold text-white flex items-center gap-2">
-        <i class="fa-solid fa-circle-question text-cyan-400"></i>
+<div id="faqModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden">
+  <div class="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div class="flex items-center justify-between p-5 border-b border-slate-200 bg-slate-50">
+      <h3 id="faqModalTitle" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-circle-question text-cyan-600"></i>
         <span>Add Contact FAQ</span>
       </h3>
-      <button type="button" onclick="closeFaqModal()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white grid place-items-center transition">
+      <button type="button" onclick="closeFaqModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 grid place-items-center transition">
         <i class="fa-solid fa-xmark text-xs"></i>
       </button>
     </div>
@@ -933,37 +933,37 @@
       <input type="hidden" id="faq_modal_id" value="">
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Question</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Question</label>
         <input type="text" id="faq_modal_question" placeholder="e.g. What is the typical response time for support tickets?"
-          class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+          class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Answer</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Answer</label>
         <textarea id="faq_modal_answer" rows="4" placeholder="Detailed clear answer..."
-          class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring leading-relaxed"></textarea>
+          class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring leading-relaxed"></textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Category</label>
           <input type="text" id="faq_modal_category" value="General & Support" placeholder="e.g. General & Support, Billing, Technical"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Sort Order</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Sort Order</label>
           <input type="number" id="faq_modal_order" value="1"
-            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus-ring">
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus-ring">
         </div>
       </div>
 
       <div class="flex items-center gap-2 pt-2">
-        <input type="checkbox" id="faq_modal_active" checked class="rounded bg-slate-950 border-slate-700 text-fuchsia-600 focus:ring-fuchsia-500">
-        <label for="faq_modal_active" class="text-xs text-slate-300 cursor-pointer">Active (Visible in accordion)</label>
+        <input type="checkbox" id="faq_modal_active" checked class="rounded bg-slate-50 border-slate-300 text-fuchsia-600 focus:ring-fuchsia-500">
+        <label for="faq_modal_active" class="text-xs text-slate-700 cursor-pointer">Active (Visible in accordion)</label>
       </div>
 
-      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
-        <button type="button" onclick="closeFaqModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium transition">
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+        <button type="button" onclick="closeFaqModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-medium transition">
           Cancel
         </button>
         <button id="saveFaqModalBtn" type="submit" class="px-5 py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded-xl text-xs transition">
@@ -1103,7 +1103,7 @@
 
       if (btnTop) {
         btnTop.disabled = false;
-        btnTop.innerHTML = '<i class="fa-solid fa-floppy-disk text-xs"></i><span>Save Changes</span><kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] bg-black/30 rounded border border-white/20 text-fuchsia-200">Ctrl+S</kbd>';
+        btnTop.innerHTML = '<i class="fa-solid fa-floppy-disk text-xs"></i><span>Save Changes</span><kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] bg-slate-900/40 rounded border border-slate-200 text-fuchsia-700">Ctrl+S</kbd>';
       }
       if (btnBottom) {
         btnBottom.disabled = false;
@@ -1463,7 +1463,7 @@
   }
 
   function resetOgImageToDefault() {
-    const defUrl = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+    const defUrl = 'https://axomai.co.in/static/dist/hero/assam.avif';
     const ogInput = document.getElementById('og_image_url');
     if (ogInput) {
       ogInput.value = defUrl;
@@ -1477,7 +1477,7 @@
   function syncSocialPreview() {
     const title = val('meta_title') || 'Contact Axom AI — Customer Support, Business Enquiries & Guwahati Office';
     const desc = val('meta_description') || 'Contact Axom AI for customer support, report technical issues, explore enterprise partnerships, or request API integrations.';
-    const imgUrl = val('og_image_url') || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+    const imgUrl = val('og_image_url') || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
     const titleEl = document.getElementById('social_preview_title');
     const descEl = document.getElementById('social_preview_desc');

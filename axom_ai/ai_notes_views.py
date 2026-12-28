@@ -1180,7 +1180,7 @@ def ai_notes_export_docx_api(request):
         footer = sections[0].footer
         fp = footer.paragraphs[0]
         fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        frun = fp.add_run("Created with Axom AI Study Notes Generator • aiaxom.co.in")
+        frun = fp.add_run("Created with Axom AI Study Notes Generator • axomai.co.in")
         frun.font.size = Pt(8)
         frun.font.color.rgb = RGBColor(150, 150, 160)
 

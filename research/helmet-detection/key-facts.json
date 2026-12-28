@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Axom AI Helmet Detection System",
-  "canonical_url": "https://aiaxom.co.in/research/helmet-detection/",
+  "canonical_url": "https://axomai.co.in/research/helmet-detection/",
   "publisher": "Axom AI Research Laboratory, Guwahati, Assam, India",
   "founder": "Samarjit Kashyap",
   "author": "Samarjit Kashyap & Axom AI Team",
@@ -43,7 +43,7 @@
     "backend_and_cctv_worker": "https://github.com/Samarjitkashyp/helmet-detection",
     "mobile_app_flutter": "https://github.com/Samarjitkashyp/helmet-detection-mobile-app"
   },
-  "try_live_app": "https://helmet-detection.aiaxom.co.in/app",
+  "try_live_app": "https://helmet-detection.axomai.co.in/app",
   "licenses": {
     "code": "MIT",
     "base_model": "Ultralytics YOLOv8 (AGPL-3.0)",

@@ -103,9 +103,9 @@
     "support_box_title": "{{ config.support_box_title|default:'Still have questions?'|escapejs }}",
     "support_box_desc": "{{ config.support_box_desc|default:'Can\'t find the answer you\'re looking for? Our support team and community are here to help.'|escapejs }}",
     "support_button_text": "{{ config.support_button_text|default:'Contact Support'|escapejs }}",
-    "support_button_url": "{{ config.support_button_url|default:'https://user.aiaxom.co.in/support/'|escapejs }}",
+    "support_button_url": "{{ config.support_button_url|default:'https://user.axomai.co.in/support/'|escapejs }}",
     "chat_button_text": "{{ config.chat_button_text|default:'Ask Axom AI'|escapejs }}",
-    "chat_button_url": "{{ config.chat_button_url|default:'https://chat.aiaxom.co.in'|escapejs }}"
+    "chat_button_url": "{{ config.chat_button_url|default:'https://chat.axomai.co.in'|escapejs }}"
   },
   "faqs": [
     {% for f in faqs %}
@@ -136,7 +136,7 @@ try {
   pageData = { config: {}, faqs: [] };
 }
 
-const CHAT_URL = "https://chat.aiaxom.co.in/";
+const CHAT_URL = "https://chat.axomai.co.in/";
 const config = pageData.config || {};
 const allFaqs = pageData.faqs || [];
 
@@ -383,7 +383,7 @@ function FAQApp() {
                   <span>{config.chat_button_text || "Ask Axom AI"}</span>
                 </a>
                 <a
-                  href={config.support_button_url || "https://user.aiaxom.co.in/support/"}
+                  href={config.support_button_url || "https://user.axomai.co.in/support/"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost text-xs sm:text-sm px-6 py-3 rounded-full inline-flex items-center gap-2"
@@ -407,7 +407,7 @@ function FAQApp() {
             <a href="/#pricing" className="hover:text-fuchsia-400 transition">Pricing</a>
             <a href="/blog/" className="hover:text-fuchsia-400 transition">Blog</a>
             <a href="/faq/" className="text-fuchsia-400 font-semibold">FAQs</a>
-            <a href="https://user.aiaxom.co.in/support/" target="_blank" rel="noopener noreferrer" className="hover:text-fuchsia-400 transition">Support</a>
+            <a href="https://user.axomai.co.in/support/" target="_blank" rel="noopener noreferrer" className="hover:text-fuchsia-400 transition">Support</a>
           </div>
           <div>© 2026 Axom AI. All rights reserved. • Made with <span className="text-red-500">❤</span> in Assam, India 🇮🇳</div>
         </div>

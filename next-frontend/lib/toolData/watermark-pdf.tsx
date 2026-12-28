@@ -10,7 +10,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Add Watermark to PDF Online Free — Custom Text Watermarks | Axom AI',
   metaDescription:
     'Add custom text watermarks to PDF documents online for free. Set font, color, opacity, position, and rotation. No watermark on output, no sign-up. Made in India.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/watermark-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/watermark-pdf',
   keywords: [
     'watermark pdf', 'add watermark to pdf', 'pdf watermark', 'watermark pdf online',
     'watermark pdf free', 'text watermark pdf', 'custom watermark pdf', 'add text watermark to pdf',

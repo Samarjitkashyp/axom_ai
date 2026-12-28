@@ -17,7 +17,7 @@ import {
   Youtube,
 } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_BASE || 'https://aiaxom.co.in';
+const API = process.env.NEXT_PUBLIC_API_BASE || 'https://axomai.co.in';
 
 function formatDuration(s) {
   if (!s) return '';

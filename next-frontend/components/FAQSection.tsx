@@ -76,9 +76,9 @@ export default function FAQSection({
   supportTitle = "Direct Support from Assam's AI Research Team",
   supportDescription = "Can't find what you're looking for? Whether you are a student, developer, academic institution, or enterprise, our local team is ready to help.",
   chatButtonText = 'Ask Axom AI Assistant Free',
-  chatButtonUrl = 'https://chat.aiaxom.co.in/',
-  emailButtonText = 'Email Support (support@aiaxom.co.in)',
-  emailButtonUrl = 'mailto:support@aiaxom.co.in',
+  chatButtonUrl = 'https://chat.axomai.co.in/',
+  emailButtonText = 'Email Support (support@axomai.co.in)',
+  emailButtonUrl = 'mailto:support@axomai.co.in',
   className = '',
 }: FAQSectionProps) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);

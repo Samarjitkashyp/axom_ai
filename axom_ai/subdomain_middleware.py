@@ -1,5 +1,5 @@
 """
-SubdomainMiddleware — routes admin.aiaxom.co.in and user.aiaxom.co.in to
+SubdomainMiddleware — routes admin.axomai.co.in and user.axomai.co.in to
 the /axomai-admin/ and /axomai-user/ apps automatically, so those subdomains
 can be visited at "/" instead of a nested path.
 
@@ -12,25 +12,25 @@ Local development:
   and visit http://admin.aiaxom.local:8000/.
 
 Production (Cloudflare + Nginx):
-- Point admin.aiaxom.co.in and user.aiaxom.co.in at the origin.
+- Point admin.axomai.co.in and user.axomai.co.in at the origin.
 - This middleware rewrites the incoming path so the same gunicorn serves
   both panels from "/" on their respective subdomains.
 """
 
 from django.utils.deprecation import MiddlewareMixin
 
-ADMIN_HOSTS = {'admin.aiaxom.co.in', 'admin.aiaxom.local'}
-USER_HOSTS = {'user.aiaxom.co.in', 'user.aiaxom.local'}
-CONTENT_HOSTS = {'content.aiaxom.co.in', 'content.aiaxom.local'}
-CHAT_HOSTS = {'chat.aiaxom.co.in', 'chat.aiaxom.local'}
-LANDING_HOSTS = {'aiaxom.co.in', 'www.aiaxom.co.in'}
+ADMIN_HOSTS = {'admin.axomai.co.in', 'admin.axomai.co.in', 'admin.aiaxom.local'}
+USER_HOSTS = {'user.axomai.co.in', 'user.axomai.co.in', 'user.aiaxom.local'}
+CONTENT_HOSTS = {'content.axomai.co.in', 'content.axomai.co.in', 'content.aiaxom.local'}
+CHAT_HOSTS = {'chat.axomai.co.in', 'chat.axomai.co.in', 'chat.aiaxom.local'}
+LANDING_HOSTS = {'axomai.co.in', 'www.axomai.co.in', 'axomai.co.in', 'www.axomai.co.in'}
 RESTRICTED_HOST_GROUPS = {
     'admin': ADMIN_HOSTS,
     'content': CONTENT_HOSTS,
 }
 
 # App routes that must go to the chat app, never to the landing page.
-# When someone hits aiaxom.co.in/tools (etc.) redirect to chat subdomain.
+# When someone hits axomai.co.in/tools (etc.) redirect to chat subdomain.
 CHAT_APP_PREFIXES = (
     '/tools', '/upgrade', '/subscription',
 )
@@ -51,7 +51,7 @@ class SubdomainMiddleware(MiddlewareMixin):
         if path in ('/robots.txt', '/sitemap.xml', '/sitemap-pages.xml', '/sitemap-blog.xml', '/sitemap-tools.xml'):
             return None
 
-        # admin.aiaxom.co.in  →  /axomai-admin/*
+        # admin.axomai.co.in  →  /axomai-admin/*
         # /admin-panel and /api/ paths are served directly (no rewrite).
         if host in ADMIN_HOSTS and not path.startswith('/axomai-admin'):
             if path.startswith('/admin-panel') or path.startswith('/api/'):
@@ -60,7 +60,7 @@ class SubdomainMiddleware(MiddlewareMixin):
             request.path = request.path_info
             return None
 
-        # user.aiaxom.co.in  →  /axomai-user/*
+        # user.axomai.co.in  →  /axomai-user/*
         if host in USER_HOSTS:
             if path.startswith('/api/'):
                 return None
@@ -76,27 +76,27 @@ class SubdomainMiddleware(MiddlewareMixin):
             request.path = request.path_info
             return None
 
-        # content.aiaxom.co.in  →  /axomai-content/*
+        # content.axomai.co.in  →  /axomai-content/*
         if host in CONTENT_HOSTS:
             if path.startswith('/blog'):
-                return HttpResponsePermanentRedirect(f'https://aiaxom.co.in{path}')
+                return HttpResponsePermanentRedirect(f'https://axomai.co.in{path}')
             if not path.startswith('/axomai-content'):
                 request.path_info = '/axomai-content' + path
                 request.path = request.path_info
                 return None
 
-        # chat.aiaxom.co.in  →  existing app routes at /, no rewrite needed.
+        # chat.axomai.co.in  →  existing app routes at /, no rewrite needed.
         if host in CHAT_HOSTS:
             return None
 
-        # Bare domain (aiaxom.co.in / www) — landing site only.
+        # Bare domain (axomai.co.in / www) — landing site only.
         # App-flavoured paths get 301-redirected to the chat subdomain so
         # old links (/tools, /upgrade, /api/...) keep working.
         if host in LANDING_HOSTS:
             for pref in CHAT_APP_PREFIXES:
                 if path == pref or path.startswith(pref + '/') or path.startswith(pref):
                     qs = ('?' + request.META['QUERY_STRING']) if request.META.get('QUERY_STRING') else ''
-                    return HttpResponsePermanentRedirect(f'https://chat.aiaxom.co.in{path}{qs}')
+                    return HttpResponsePermanentRedirect(f'https://chat.axomai.co.in{path}{qs}')
 
         return None
 

@@ -141,7 +141,7 @@ def require_developer_api_key(view_func):
         if current_reqs >= rate_limit:
             if is_demo_key:
                 return openai_error_response(
-                    "Demo Rate Limit Exceeded: The public sandbox demo key is strictly limited to 5 requests per minute per IP. Please sign in to the Axom AI Developer Console at https://user.aiaxom.co.in to generate your own free personal API key with 1,000 monthly requests.",
+                    "Demo Rate Limit Exceeded: The public sandbox demo key is strictly limited to 5 requests per minute per IP. Please sign in to the Axom AI Developer Console at https://user.axomai.co.in to generate your own free personal API key with 1,000 monthly requests.",
                     error_type="requests",
                     code="demo_rate_limit_exceeded",
                     status=429
@@ -188,7 +188,7 @@ def require_developer_api_key(view_func):
             except Exception:
                 pass
             return openai_error_response(
-                f"You have exhausted your monthly quota ({api_key.monthly_quota} requests). Please upgrade your plan at https://aiaxom.co.in",
+                f"You have exhausted your monthly quota ({api_key.monthly_quota} requests). Please upgrade your plan at https://axomai.co.in",
                 error_type="insufficient_quota",
                 code="quota_exceeded",
                 status=429

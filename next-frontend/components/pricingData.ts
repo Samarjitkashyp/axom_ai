@@ -39,7 +39,7 @@ export const DETAILED_PLANS: DetailedPlan[] = [
     monthlyWords: '5,000 AI words / month',
     popular: false,
     ctaText: 'Start Free',
-    ctaUrl: 'https://chat.aiaxom.co.in/',
+    ctaUrl: 'https://chat.axomai.co.in/',
     features: [
       '5,000 AI words per month',
       'AI chat for everyday questions',
@@ -67,7 +67,7 @@ export const DETAILED_PLANS: DetailedPlan[] = [
     monthlyWords: '50,000 AI words / month',
     popular: false,
     ctaText: 'Upgrade to Starter',
-    ctaUrl: 'https://chat.aiaxom.co.in/upgrade',
+    ctaUrl: 'https://chat.axomai.co.in/upgrade',
     features: [
       'Everything in Free, plus:',
       '50,000 AI words per month',
@@ -96,7 +96,7 @@ export const DETAILED_PLANS: DetailedPlan[] = [
     monthlyWords: '250,000 AI words / month',
     popular: true,
     ctaText: 'Upgrade to Pro',
-    ctaUrl: 'https://chat.aiaxom.co.in/upgrade',
+    ctaUrl: 'https://chat.axomai.co.in/upgrade',
     features: [
       'Everything in Starter, plus:',
       '250,000 AI words per month',
@@ -240,6 +240,6 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     q: 'Do you offer plans for schools, universities, or government institutions?',
-    a: 'Yes. We offer tailored institutional programs and on-premise deployments for schools, universities, colleges, and public administrative bodies across Assam and Northeast India. Contact our team at support@aiaxom.co.in to discuss institutional options.',
+    a: 'Yes. We offer tailored institutional programs and on-premise deployments for schools, universities, colleges, and public administrative bodies across Assam and Northeast India. Contact our team at support@axomai.co.in to discuss institutional options.',
   },
 ];

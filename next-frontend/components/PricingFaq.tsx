@@ -101,18 +101,18 @@ export default function PricingFaq({ faqs = PRICING_FAQS }: PricingFaqProps) {
             {/* CTAs */}
             <div className="space-y-3 pt-4 border-t border-emerald-900/10 dark:border-white/5">
               <a
-                href="https://chat.aiaxom.co.in/"
+                href="https://chat.axomai.co.in/"
                 className="btn-primary w-full py-3.5 px-5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg transition transform hover:-translate-y-0.5"
               >
                 <MessageSquare size={16} />
                 <span>Ask Axom AI Assistant Free</span>
               </a>
               <a
-                href="mailto:support@aiaxom.co.in?subject=Pricing%20and%20Billing%20Inquiry%20-%20Axom%20AI"
+                href="mailto:support@axomai.co.in?subject=Pricing%20and%20Billing%20Inquiry%20-%20Axom%20AI"
                 className="w-full py-3 px-5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:border-fuchsia-500 text-slate-800 dark:text-slate-200 inline-flex items-center justify-center gap-2 transition bg-white/50 dark:bg-slate-800/50"
               >
                 <Mail size={15} />
-                <span>Email Support (support@aiaxom.co.in)</span>
+                <span>Email Support (support@axomai.co.in)</span>
               </a>
             </div>
           </div>

@@ -24,7 +24,7 @@ export const RESEARCH_MODELS_FAQS: ResearchModelFaqItem[] = [
     id: 3,
     question: 'What foundational AI models has Axom AI engineered in Assam?',
     answer:
-      'Axom AI has engineered six proprietary foundation AI models documented at aiaxom.co.in/research: (1) Progya 2B, a dense Assamese Large Language Model with a 68,096-token vocabulary; (2) XUWOR Multimodal, a full-duplex conversational audio-visual agent running under 3.8 GB RAM; (3) Xuna Speech, a 600M Conformer ASR delivering a 0.261x real-time factor on consumer quad-core CPUs; (4) Puhor Voice, a 24kHz Flow-Matching Diffusion Transformer speech synthesizer; (5) Xetu Translation Bridge, a 200M neural translation engine scoring 38.6 BLEU; and (6) Axom AI Drishti & Sarkar, edge computer vision and public administration small language models.',
+      'Axom AI has engineered six proprietary foundation AI models documented at axomai.co.in/research: (1) Progya 2B, a dense Assamese Large Language Model with a 68,096-token vocabulary; (2) XUWOR Multimodal, a full-duplex conversational audio-visual agent running under 3.8 GB RAM; (3) Xuna Speech, a 600M Conformer ASR delivering a 0.261x real-time factor on consumer quad-core CPUs; (4) Puhor Voice, a 24kHz Flow-Matching Diffusion Transformer speech synthesizer; (5) Xetu Translation Bridge, a 200M neural translation engine scoring 38.6 BLEU; and (6) Axom AI Drishti & Sarkar, edge computer vision and public administration small language models.',
     category: 'models',
   },
   {
@@ -52,14 +52,14 @@ export const RESEARCH_MODELS_FAQS: ResearchModelFaqItem[] = [
     id: 7,
     question: 'How can enterprises, universities, and government bodies deploy or fine-tune Axom AI models?',
     answer:
-      'Institutions can deploy Axom AI models in air-gapped on-premise data centers with zero external telemetry, or integrate through hosted high-throughput REST APIs and Python/TypeScript SDKs at user.aiaxom.co.in. We offer custom domain fine-tuning (LoRA / QLoRA) for state departments, banking, healthcare, and educational institutions across Northeast India.',
+      'Institutions can deploy Axom AI models in air-gapped on-premise data centers with zero external telemetry, or integrate through hosted high-throughput REST APIs and Python/TypeScript SDKs at user.axomai.co.in. We offer custom domain fine-tuning (LoRA / QLoRA) for state departments, banking, healthcare, and educational institutions across Northeast India.',
     category: 'enterprise',
   },
   {
     id: 8,
-    question: 'What is the difference between Axom AI research models and the chat assistant at chat.aiaxom.co.in?',
+    question: 'What is the difference between Axom AI research models and the chat assistant at chat.axomai.co.in?',
     answer:
-      'The research models documented on this page are the raw foundational weights, mathematical architectures, and low-latency inference engines engineered in our Guwahati lab. The consumer chat assistant at chat.aiaxom.co.in is the production user application that integrates these models with live web grounding, PDF document analysis, speech synthesis, and safety guardrails.',
+      'The research models documented on this page are the raw foundational weights, mathematical architectures, and low-latency inference engines engineered in our Guwahati lab. The consumer chat assistant at chat.axomai.co.in is the production user application that integrates these models with live web grounding, PDF document analysis, speech synthesis, and safety guardrails.',
     category: 'general',
   },
 ];

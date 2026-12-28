@@ -115,7 +115,7 @@ export default function PricingSection({
       monthlyWords: p.monthlyWords || fallback?.monthlyWords || '',
       popular: isFeatured,
       ctaText: p.cta || p.ctaText || fallback?.ctaText || (Number(p.monthlyPrice) === 0 ? 'Get Started Free' : 'Upgrade to ' + (p.name || 'Pro')),
-      ctaUrl: p.href || p.ctaUrl || fallback?.ctaUrl || 'https://chat.aiaxom.co.in/',
+      ctaUrl: p.href || p.ctaUrl || fallback?.ctaUrl || 'https://chat.axomai.co.in/',
       features: p.features && p.features.length > 0 ? p.features : (fallback?.features || []),
       notIncluded: p.notIncluded || fallback?.notIncluded || [],
     };
@@ -141,12 +141,12 @@ export default function PricingSection({
 
     // Free tier: direct to chat application
     if (planKey === 'free' || plan.monthlyPrice === 0) {
-      window.location.href = plan.ctaUrl || 'https://chat.aiaxom.co.in/';
+      window.location.href = plan.ctaUrl || 'https://chat.axomai.co.in/';
       return;
     }
 
     if (!interactiveCheckout) {
-      window.location.href = plan.ctaUrl || 'https://chat.aiaxom.co.in/upgrade';
+      window.location.href = plan.ctaUrl || 'https://chat.axomai.co.in/upgrade';
       return;
     }
 
@@ -235,7 +235,7 @@ export default function PricingSection({
             });
 
             const vdata = await vr.json();
-            if (vr.ok && vdata.status === 'ok') {
+            if (vr.ok && (vdata.ok || vdata.status === 'ok')) {
               setSuccessPlan(order.plan_label || plan.name);
             } else {
               throw new Error(vdata.error || 'Payment verification failed');
@@ -331,7 +331,7 @@ export default function PricingSection({
             You are now upgraded to the <strong>{successPlan}</strong>. Your account quota is refreshed instantly.
           </p>
           <a
-            href="https://chat.aiaxom.co.in/"
+            href="https://chat.axomai.co.in/"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition"
           >
             <span>Go to AI Chat Workspace</span>

@@ -103,7 +103,7 @@ const DEFAULT_TOOLS: HeaderMegaMenuItem[] = [
     url: '#',
     order: 1,
     children: [
-      { id: 9011, title: 'Axom AI Chat', description: 'Pure Assamese AI chat', icon_class: 'fa-solid fa-robot', color_class: 'text-fuchsia-500', url: 'https://chat.aiaxom.co.in/', order: 1 },
+      { id: 9011, title: 'Axom AI Chat', description: 'Pure Assamese AI chat', icon_class: 'fa-solid fa-robot', color_class: 'text-fuchsia-500', url: 'https://chat.axomai.co.in/', order: 1 },
       { id: 9012, title: 'AI Notes Generator', description: 'Smart study & lecture notes', icon_class: 'fa-solid fa-pen-nib', color_class: 'text-purple-500', url: '/tools/ai-notes-generator', order: 2 },
       { id: 9013, title: 'Voice Notes Generator', description: 'Assamese & English voice notes', icon_class: 'fa-solid fa-microphone-lines', color_class: 'text-amber-500', url: '/tools/voice-notes-generator', order: 3 },
       { id: 9014, title: 'Chat with PDF', description: 'Ask questions to PDFs', icon_class: 'fa-solid fa-file-pdf', color_class: 'text-blue-500', url: '/tools/chat-with-pdf', order: 4 },
@@ -316,21 +316,23 @@ function DropdownMenuBranch({
   resolveUrl: (u: string) => string;
   showViewAllFooter?: boolean;
 }) {
+  const useTwoCols = items.length > 6;
   return (
-    <div className="w-[240px] py-1.5 bg-white/95 dark:bg-[#0b1220]/98 backdrop-blur-xl border border-[#cfe9dc] dark:border-[#1f2f46] rounded-2xl shadow-[0_18px_45px_rgba(5,150,105,0.16)] dark:shadow-[0_22px_55px_rgba(0,0,0,0.72)]">
-      <div className="space-y-0.5 max-h-[72vh] overflow-y-visible">
+    <div className={`${useTwoCols ? 'w-[480px]' : 'w-[250px]'} pt-2 ${showViewAllFooter ? 'pb-0' : 'pb-2'} bg-white dark:bg-[#0b1220] relative z-[110] border border-[#cfe9dc] dark:border-[#1f2f46] rounded-2xl shadow-[0_20px_50px_rgba(5,150,105,0.18)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.75)]`}>
+      <div className={useTwoCols ? 'grid grid-cols-2 gap-1 px-1.5 pb-2' : 'space-y-0.5 px-0.5'}>
         {items.map((node) => (
           <DropdownRow key={node.id} item={node} resolveUrl={resolveUrl} />
         ))}
       </div>
       {showViewAllFooter && (
-        <div className="border-t border-[#cfe9dc] dark:border-[#1f2f46] mt-1.5 pt-1.5 px-3 pb-1">
+        <div className="border-t border-[#cfe9dc] dark:border-[#1f2f46] bg-[#f4fbf8] dark:bg-[#0f172a] rounded-b-2xl px-4 py-2.5 flex items-center justify-between">
+          <span className="text-[11px] font-medium text-[#5b6b66] dark:text-[#94a3b8]">Explore 20+ AI &amp; Document Tools</span>
           <Link
             href={resolveUrl('/tools')}
-            className="text-xs text-[#059669] dark:text-[#34d399] hover:text-[#10b981] font-bold inline-flex items-center gap-1 hover:gap-2 transition-all py-0.5"
+            className="text-xs text-[#059669] dark:text-[#34d399] hover:text-[#10b981] font-bold inline-flex items-center gap-1 hover:gap-2 transition-all"
           >
             <span>All AI Tools</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       )}
@@ -484,15 +486,15 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
         }
       }
 
-      // 2. If unauthenticated on a subdomain (e.g. chat.aiaxom.co.in),
-      // seamlessly check the apex domain (aiaxom.co.in) which will re-issue the cookie for .aiaxom.co.in
+      // 2. If unauthenticated on a subdomain (e.g. chat.axomai.co.in),
+      // seamlessly check the apex domain (axomai.co.in) which will re-issue the cookie for .axomai.co.in
       if (
         typeof window !== 'undefined' &&
-        window.location.hostname.endsWith('aiaxom.co.in') &&
-        window.location.hostname !== 'aiaxom.co.in'
+        window.location.hostname.endsWith('axomai.co.in') &&
+        window.location.hostname !== 'axomai.co.in'
       ) {
         try {
-          const syncRes = await fetch('https://aiaxom.co.in/api/user-status/', {
+          const syncRes = await fetch('https://axomai.co.in/api/user-status/', {
             credentials: 'include',
           });
           if (syncRes.ok) {
@@ -661,10 +663,10 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
       });
       if (
         typeof window !== 'undefined' &&
-        window.location.hostname !== 'aiaxom.co.in' &&
-        window.location.hostname.endsWith('aiaxom.co.in')
+        window.location.hostname !== 'axomai.co.in' &&
+        window.location.hostname.endsWith('axomai.co.in')
       ) {
-        fetch('https://aiaxom.co.in/api/logout/', {
+        fetch('https://axomai.co.in/api/logout/', {
           method: 'POST',
           credentials: 'include',
         }).catch(() => {});
@@ -719,17 +721,17 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
     if (!url) return url;
     if (url.startsWith('mailto:') || url.startsWith('javascript:')) return url;
 
-    // If on main domain and url points to https://aiaxom.co.in/..., strip domain so it's an internal Link
-    if (!isChatDomain && (url.startsWith('https://aiaxom.co.in') || url.startsWith('http://aiaxom.co.in'))) {
-      const path = url.replace(/^https?:\/\/aiaxom\.co\.in/, '') || '/';
+    // If on main domain and url points to https://axomai.co.in/..., strip domain so it's an internal Link
+    if (!isChatDomain && (url.startsWith('https://axomai.co.in') || url.startsWith('http://axomai.co.in'))) {
+      const path = url.replace(/^https?:\/\/axomai\.co\.in/, '') || '/';
       return path;
     }
 
     if (url.startsWith('http')) return url;
 
     if (isChatDomain) {
-      if (url === '/tools' || url === '/chat/tools') return 'https://aiaxom.co.in/tools';
-      return `https://aiaxom.co.in${url.startsWith('/') ? '' : '/'}${url}`;
+      if (url === '/tools' || url === '/chat/tools') return 'https://axomai.co.in/tools';
+      return `https://axomai.co.in${url.startsWith('/') ? '' : '/'}${url}`;
     }
     return url;
   };
@@ -741,14 +743,14 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
     if (rawLogo.startsWith('http')) {
       logoUrl = rawLogo;
     } else if (rawLogo.startsWith('/media/')) {
-      logoUrl = isChatDomain ? `https://aiaxom.co.in${rawLogo}` : rawLogo;
+      logoUrl = isChatDomain ? `https://axomai.co.in${rawLogo}` : rawLogo;
     } else {
       logoUrl = rawLogo;
     }
   }
 
   const logoAlt = header?.logo_alt_text || 'Axom AI — Smart. Assamese. AI For All.';
-  const homeHref = isChatDomain ? 'https://aiaxom.co.in/' : '/';
+  const homeHref = isChatDomain ? 'https://axomai.co.in/' : '/';
 
   // Dynamic Nav Items (fallback to default standard set if none configured)
   const initialNavItems = header?.nav_items && header.nav_items.length > 0
@@ -791,9 +793,9 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
     if (
       safeUrl === '/#contact' ||
       safeUrl === '#contact' ||
-      safeUrl === 'mailto:samarjitkashyp@aiaxom.co.in' ||
+      safeUrl === 'mailto:samarjitkashyp@axomai.co.in' ||
       safeUrl === 'mailto:samarjitkashyp@gmail.com' ||
-      safeUrl === 'mailto:support@aiaxom.co.in'
+      safeUrl === 'mailto:support@axomai.co.in'
     ) {
       return { ...item, url: '/contact' };
     }
@@ -817,7 +819,7 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
   return (
     <>
       <nav
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-[100] transition-all duration-300 ${
           scrolled
             ? 'bg-[#f0fdf4]/95 dark:bg-[#0b1220]/95 backdrop-blur-xl border-b border-[#cfe9dc] dark:border-[#1f2f46] shadow-[0_8px_30px_rgba(5,150,105,0.10)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.40)] py-2'
             : 'bg-[#f0fdf4]/90 dark:bg-[#0b1220]/90 backdrop-blur-md border-b border-[#cfe9dc]/80 dark:border-[#1f2f46]/60 py-3'
@@ -1107,7 +1109,7 @@ export default function Navbar({ header: initialHeader, onBackToChat }: NavbarPr
                 </div>
               </div>
               <a
-                href="https://chat.aiaxom.co.in/"
+                href="https://chat.axomai.co.in/"
                 onClick={() => setOpen(false)}
                 className="block w-full text-center text-sm px-4 py-2.5 rounded-full font-extrabold text-white bg-gradient-to-r from-[#10b981] to-[#059669] shadow-lg shadow-emerald-600/30"
               >

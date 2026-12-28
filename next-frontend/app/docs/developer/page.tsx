@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     'Per-second billing Voice API India',
     'DPDP Act 2023 compliant AI API India'
   ],
-  authors: [{ name: 'Axom AI Engineering Team', url: 'https://aiaxom.co.in' }],
+  authors: [{ name: 'Axom AI Engineering Team', url: 'https://axomai.co.in' }],
   creator: 'Axom AI',
   publisher: 'Axom AI',
   robots: {
@@ -77,24 +77,24 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://aiaxom.co.in/docs/developer',
+    canonical: 'https://axomai.co.in/docs/developer',
     languages: {
-      'en-US': 'https://aiaxom.co.in/docs/developer',
-      'as-IN': 'https://aiaxom.co.in/docs/developer',
-      'hi-IN': 'https://aiaxom.co.in/docs/developer',
+      'en-US': 'https://axomai.co.in/docs/developer',
+      'as-IN': 'https://axomai.co.in/docs/developer',
+      'hi-IN': 'https://axomai.co.in/docs/developer',
     },
   },
   openGraph: {
     title: 'Axom AI Developer API Docs — Sovereign Assamese Speech-to-Text, Voice TTS & Translation',
     description:
       'Official documentation for Axom AI API. Drop-in OpenAI-compatible REST endpoints (/v1/audio/transcriptions, /v1/audio/speech, /v1/translate) for sovereign Assamese STT, 24kHz Studio TTS, and neural translation. Sub-280ms latency, SDK quickstarts, and live sandbox.',
-    url: 'https://aiaxom.co.in/docs/developer',
+    url: 'https://axomai.co.in/docs/developer',
     siteName: 'Axom AI Developer Platform',
     type: 'article',
     locale: 'en_IN',
     images: [
       {
-        url: 'https://aiaxom.co.in/axom-browser-logo.png',
+        url: 'https://axomai.co.in/axom-browser-logo.png',
         width: 1200,
         height: 630,
         alt: 'Axom AI Developer API Documentation',
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
     title: 'Axom AI Developer API Docs — Sovereign Assamese AI Foundation Engines',
     description:
       'Build native Assamese & Indic AI apps with standard OpenAI-compatible endpoints. Sub-second latency, zero code rewrites, and instant secret API keys.',
-    images: ['https://aiaxom.co.in/axom-browser-logo.png'],
+    images: ['https://axomai.co.in/axom-browser-logo.png'],
   },
   other: {
     'geo.region': 'IN-AS',
@@ -133,12 +133,12 @@ export default async function DeveloperDocsPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
-        url: 'https://aiaxom.co.in',
+        url: 'https://axomai.co.in',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://aiaxom.co.in/axom-browser-logo.png',
+          url: 'https://axomai.co.in/axom-browser-logo.png',
         },
         sameAs: [
           'https://twitter.com/AxomAI',
@@ -158,7 +158,7 @@ export default async function DeveloperDocsPage() {
         },
         contactPoint: {
           '@type': 'ContactPoint',
-          email: 'support@aiaxom.co.in',
+          email: 'support@axomai.co.in',
           contactType: 'technical support',
           areaServed: 'IN',
           availableLanguage: ['English', 'Assamese', 'Hindi'],
@@ -166,22 +166,22 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://aiaxom.co.in/#website',
-        url: 'https://aiaxom.co.in/',
+        '@id': 'https://axomai.co.in/#website',
+        url: 'https://axomai.co.in/',
         name: 'Axom AI',
         description: 'Assam & Northeast India sovereign AI ecosystem and OpenAI-compatible developer platform.',
-        publisher: { '@id': 'https://aiaxom.co.in/#organization' },
+        publisher: { '@id': 'https://axomai.co.in/#organization' },
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/docs/developer#article',
-        isPartOf: { '@id': 'https://aiaxom.co.in/#website' },
+        '@id': 'https://axomai.co.in/docs/developer#article',
+        isPartOf: { '@id': 'https://axomai.co.in/#website' },
         headline: 'Axom AI Developer API Documentation — Sovereign Assamese Speech-to-Text, Voice TTS & Translation',
         description:
           'Comprehensive technical guide and API reference for integrating Axom AI sovereign Assamese foundation engines (Xuna, Puhor, Xetu) using standard OpenAI SDKs in Python, Node.js, PHP, and REST.',
-        url: 'https://aiaxom.co.in/docs/developer',
-        author: { '@id': 'https://aiaxom.co.in/#organization' },
-        publisher: { '@id': 'https://aiaxom.co.in/#organization' },
+        url: 'https://axomai.co.in/docs/developer',
+        author: { '@id': 'https://axomai.co.in/#organization' },
+        publisher: { '@id': 'https://axomai.co.in/#organization' },
         inLanguage: 'en-US',
         proficiencyLevel: 'Beginner to Advanced',
         programmingLanguage: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'Dart', 'cURL', 'Bash'],
@@ -193,10 +193,10 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'APIReference',
-        '@id': 'https://aiaxom.co.in/docs/developer#api-reference',
+        '@id': 'https://axomai.co.in/docs/developer#api-reference',
         name: 'Axom AI Sovereign REST API',
         targetPlatform: 'OpenAI v1 REST Specification',
-        documentation: 'https://aiaxom.co.in/docs/developer',
+        documentation: 'https://axomai.co.in/docs/developer',
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -206,7 +206,7 @@ export default async function DeveloperDocsPage() {
           {
             '@type': 'EntryPoint',
             name: 'Speech-to-Text ASR (Xuna)',
-            urlTemplate: 'https://aiaxom.co.in/v1/audio/transcriptions',
+            urlTemplate: 'https://axomai.co.in/v1/audio/transcriptions',
             httpMethod: 'POST',
             encodingType: 'multipart/form-data',
             description: '600M Conformer ASR sovereign Assamese speech-to-text with ONNX decoder & Bengali script purification',
@@ -214,7 +214,7 @@ export default async function DeveloperDocsPage() {
           {
             '@type': 'EntryPoint',
             name: 'Studio Voice TTS (Puhor)',
-            urlTemplate: 'https://aiaxom.co.in/v1/audio/speech',
+            urlTemplate: 'https://axomai.co.in/v1/audio/speech',
             httpMethod: 'POST',
             encodingType: 'application/json',
             description: '24kHz Studio neural text-to-speech engine with authentic Assamese prosody & multi-speaker personas',
@@ -222,7 +222,7 @@ export default async function DeveloperDocsPage() {
           {
             '@type': 'EntryPoint',
             name: 'Neural Translation (Xetu)',
-            urlTemplate: 'https://aiaxom.co.in/v1/translate',
+            urlTemplate: 'https://axomai.co.in/v1/translate',
             httpMethod: 'POST',
             encodingType: 'application/json',
             description: '200M Transformer translation bridge specializing in English-Assamese and Indic cross-lingual mapping',
@@ -231,21 +231,21 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/docs/developer#dataset',
+        '@id': 'https://axomai.co.in/docs/developer#dataset',
         name: 'Axom Indic Sovereign Linguistic & Acoustic Benchmark Corpus',
         description: 'Comprehensive Assamese phonetic and orthographic dataset ensuring 100% script accuracy and regional dialect representation across Northeast India.',
-        publisher: { '@id': 'https://aiaxom.co.in/#organization' },
-        license: 'https://aiaxom.co.in/terms',
+        publisher: { '@id': 'https://axomai.co.in/#organization' },
+        license: 'https://axomai.co.in/terms',
         inLanguage: ['as-IN', 'en-IN'],
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/docs/developer#application',
+        '@id': 'https://axomai.co.in/docs/developer#application',
         name: 'Axom AI Developer API Platform',
         applicationCategory: 'DeveloperApplication',
         applicationSubCategory: 'AI Voice, Speech & Translation Platform',
         operatingSystem: 'All Platforms (Cloud REST API)',
-        url: 'https://aiaxom.co.in/docs/developer',
+        url: 'https://axomai.co.in/docs/developer',
         offers: {
           '@type': 'AggregateOffer',
           lowPrice: '0',
@@ -264,38 +264,38 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://aiaxom.co.in/docs/developer#breadcrumbs',
+        '@id': 'https://axomai.co.in/docs/developer#breadcrumbs',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Documentation',
-            item: 'https://aiaxom.co.in/docs/developer',
+            item: 'https://axomai.co.in/docs/developer',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: 'Developer API Reference & Benchmarks',
-            item: 'https://aiaxom.co.in/docs/developer',
+            item: 'https://axomai.co.in/docs/developer',
           },
         ],
       },
       {
         '@type': 'HowTo',
-        '@id': 'https://aiaxom.co.in/docs/developer#howto-voice',
+        '@id': 'https://axomai.co.in/docs/developer#howto-voice',
         name: 'How to Transcribe Assamese Audio using OpenAI Python SDK and Axom Xuna',
         description: 'Step-by-step instructions for transcribing Assamese speech into authentic Assamese text using standard OpenAI SDK and the axomai-speech-xuna (Xuna) model.',
         step: [
           {
             '@type': 'HowToStep',
             name: 'Initialize OpenAI Client',
-            text: 'Set base_url="https://aiaxom.co.in/v1" and pass your Axom Developer API Key.',
+            text: 'Set base_url="https://axomai.co.in/v1" and pass your Axom Developer API Key.',
           },
           {
             '@type': 'HowToStep',
@@ -311,14 +311,14 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'HowTo',
-        '@id': 'https://aiaxom.co.in/docs/developer#howto-speech',
+        '@id': 'https://axomai.co.in/docs/developer#howto-speech',
         name: 'How to Synthesize 24kHz Assamese Speech Audio with OpenAI SDK and Axom Puhor',
         description: 'Step-by-step instructions for converting Assamese text into studio-grade 24,000 Hz spoken audio using OpenAI SDK and Axom Puhor TTS.',
         step: [
           {
             '@type': 'HowToStep',
             name: 'Configure OpenAI Client',
-            text: 'Set base_url="https://aiaxom.co.in/v1" and provide your Bearer API Key.',
+            text: 'Set base_url="https://axomai.co.in/v1" and provide your Bearer API Key.',
           },
           {
             '@type': 'HowToStep',
@@ -334,14 +334,14 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'HowTo',
-        '@id': 'https://aiaxom.co.in/docs/developer#howto-translate',
+        '@id': 'https://axomai.co.in/docs/developer#howto-translate',
         name: 'How to Translate English to Assamese using Axom Xetu API',
         description: 'Step-by-step instructions for translating English text to authentic Assamese using Axom Xetu 200M Transformer API.',
         step: [
           {
             '@type': 'HowToStep',
             name: 'Send POST Request',
-            text: 'Make a POST request to https://aiaxom.co.in/v1/translate with Authorization Bearer header.',
+            text: 'Make a POST request to https://axomai.co.in/v1/translate with Authorization Bearer header.',
           },
           {
             '@type': 'HowToStep',
@@ -357,7 +357,7 @@ export default async function DeveloperDocsPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/docs/developer#faq',
+        '@id': 'https://axomai.co.in/docs/developer#faq',
         mainEntity: [
           {
             '@type': 'Question',
@@ -388,7 +388,7 @@ export default async function DeveloperDocsPage() {
             name: 'How do I transcribe Assamese audio in Python with OpenAI SDK?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Initialize client = OpenAI(base_url="https://aiaxom.co.in/v1", api_key="sk_live_..."), then run transcript = client.audio.transcriptions.create(model="axomai-speech-xuna", file=open("speech.mp3", "rb"), language="as"). The response includes the verified Assamese text transcript.',
+              text: 'Initialize client = OpenAI(base_url="https://axomai.co.in/v1", api_key="sk_live_..."), then run transcript = client.audio.transcriptions.create(model="axomai-speech-xuna", file=open("speech.mp3", "rb"), language="as"). The response includes the verified Assamese text transcript.',
             },
           },
           {
@@ -404,7 +404,7 @@ export default async function DeveloperDocsPage() {
             name: 'How does Axom AI achieve 100% OpenAI compatibility?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Axom AI adheres strictly to the OpenAI REST specification. Developers can use official OpenAI SDKs in Python (openai), Node.js/TypeScript (openai), PHP, cURL, or frameworks like LangChain, LlamaIndex, LiteLLM, and AutoGen simply by setting base_url="https://aiaxom.co.in/v1" and passing an Axom AI API key in the Authorization: Bearer <axom-api-key> header. No code rewrite is required.',
+              text: 'Axom AI adheres strictly to the OpenAI REST specification. Developers can use official OpenAI SDKs in Python (openai), Node.js/TypeScript (openai), PHP, cURL, or frameworks like LangChain, LlamaIndex, LiteLLM, and AutoGen simply by setting base_url="https://axomai.co.in/v1" and passing an Axom AI API key in the Authorization: Bearer <axom-api-key> header. No code rewrite is required.',
             },
           },
           {
@@ -412,7 +412,7 @@ export default async function DeveloperDocsPage() {
             name: 'How do I obtain an Axom AI API key?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'You can generate secret API keys by registering or signing in to the official Developer Console at https://user.aiaxom.co.in/. Once logged in, navigate to the API Keys & Credentials tab, click "Create New Secret Key", and copy your cryptographically signed bearer token (prefixed with axom-). Free Sandbox tier accounts immediately receive 1,000 monthly API requests and 30 minutes of voice STT.',
+              text: 'You can generate secret API keys by registering or signing in to the official Developer Console at https://user.axomai.co.in/. Once logged in, navigate to the API Keys & Credentials tab, click "Create New Secret Key", and copy your cryptographically signed bearer token (prefixed with axom-). Free Sandbox tier accounts immediately receive 1,000 monthly API requests and 30 minutes of voice STT.',
             },
           },
           {
@@ -614,7 +614,7 @@ export default async function DeveloperDocsPage() {
                     One Base URL. Zero Code Rewrites.
                   </h2>
                   <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-base leading-relaxed">
-                    Axom AI provides a standard OpenAI-compliant REST interface. Any existing codebase, library, or agentic framework (LangChain, LlamaIndex, LiteLLM, AutoGen, CrewAI) connects immediately by simply pointing <code className="font-mono text-xs text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/60 px-1.5 py-0.5 rounded break-all">base_url=&quot;https://aiaxom.co.in/v1&quot;</code> and passing an Axom API Key.
+                    Axom AI provides a standard OpenAI-compliant REST interface. Any existing codebase, library, or agentic framework (LangChain, LlamaIndex, LiteLLM, AutoGen, CrewAI) connects immediately by simply pointing <code className="font-mono text-xs text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/60 px-1.5 py-0.5 rounded break-all">base_url=&quot;https://axomai.co.in/v1&quot;</code> and passing an Axom API Key.
                   </p>
                 </div>
               </div>
@@ -642,7 +642,7 @@ export default async function DeveloperDocsPage() {
                   What is the Axom AI Developer Platform?
                 </h2>
                 <p className="text-xs sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <strong>Axom AI Developer Platform</strong> (<code className="font-mono text-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded break-all">https://aiaxom.co.in/v1</code>) is Assam&apos;s sovereign, indigenous AI infrastructure engineered specifically for Assamese and regional Indic languages. It provides enterprise developers and startups with three production-grade foundation engines: <strong>Xuna</strong> (600M Conformer Assamese Speech-to-Text), <strong>Puhor</strong> (24kHz Studio Neural Text-to-Speech), and <strong>Xetu</strong> (200M Transformer Neural Translation Bridge).
+                  <strong>Axom AI Developer Platform</strong> (<code className="font-mono text-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded break-all">https://axomai.co.in/v1</code>) is Assam&apos;s sovereign, indigenous AI infrastructure engineered specifically for Assamese and regional Indic languages. It provides enterprise developers and startups with three production-grade foundation engines: <strong>Xuna</strong> (600M Conformer Assamese Speech-to-Text), <strong>Puhor</strong> (24kHz Studio Neural Text-to-Speech), and <strong>Xetu</strong> (200M Transformer Neural Translation Bridge).
                 </p>
                 <p className="text-xs sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   Unlike generic models (OpenAI Whisper or Google Cloud) which exhibit up to 38%–42% Bengali script contamination (<code className="font-bold">র</code> instead of <code className="font-bold">ৰ</code> and missing <code className="font-bold">ৱ</code>), Axom AI guarantees <strong>100% orthographic purity</strong>, sub-280ms inference latency, native India data residency under DPDP Act 2023, and <strong>100% drop-in OpenAI SDK compatibility</strong> across Python, Node.js, cURL, and REST.
@@ -933,7 +933,7 @@ export default async function DeveloperDocsPage() {
                 </summary>
                 <div className="mt-3.5 pt-3.5 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2">
                   <p>
-                    Axom AI adheres strictly to the OpenAI REST specification. Developers can use official OpenAI SDKs in Python (<code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">openai</code>), Node.js/TypeScript (<code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">openai</code>), PHP, cURL, or frameworks like LangChain, LlamaIndex, LiteLLM, and AutoGen simply by setting <code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">base_url=&quot;https://aiaxom.co.in/v1&quot;</code> and passing an Axom AI API key in the <code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Authorization: Bearer &lt;axom-api-key&gt;</code> header. <strong>No code rewrites or custom adapter packages are required.</strong>
+                    Axom AI adheres strictly to the OpenAI REST specification. Developers can use official OpenAI SDKs in Python (<code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">openai</code>), Node.js/TypeScript (<code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">openai</code>), PHP, cURL, or frameworks like LangChain, LlamaIndex, LiteLLM, and AutoGen simply by setting <code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">base_url=&quot;https://axomai.co.in/v1&quot;</code> and passing an Axom AI API key in the <code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Authorization: Bearer &lt;axom-api-key&gt;</code> header. <strong>No code rewrites or custom adapter packages are required.</strong>
                   </p>
                 </div>
               </details>
@@ -948,7 +948,7 @@ export default async function DeveloperDocsPage() {
                 </summary>
                 <div className="mt-3.5 pt-3.5 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2">
                   <p>
-                    You can generate secret API keys by registering or signing in to the official Developer Console at <a href="https://user.aiaxom.co.in/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-4">user.aiaxom.co.in</a>. Once logged in, navigate to the <strong>API Keys &amp; Credentials</strong> tab, click &quot;Create New Secret Key&quot;, and copy your cryptographically signed bearer token (prefixed with <code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">axom-</code>). Free Sandbox tier accounts immediately receive 1,000 monthly API requests and 30 minutes of voice STT.
+                    You can generate secret API keys by registering or signing in to the official Developer Console at <a href="https://user.axomai.co.in/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-4">user.axomai.co.in</a>. Once logged in, navigate to the <strong>API Keys &amp; Credentials</strong> tab, click &quot;Create New Secret Key&quot;, and copy your cryptographically signed bearer token (prefixed with <code className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">axom-</code>). Free Sandbox tier accounts immediately receive 1,000 monthly API requests and 30 minutes of voice STT.
                   </p>
                 </div>
               </details>
@@ -1072,7 +1072,7 @@ export default async function DeveloperDocsPage() {
                 </summary>
                 <div className="mt-3.5 pt-3.5 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2">
                   <p>
-                    <strong>Yes.</strong> For enterprise clients, state government departments, banking institutions, and defense applications requiring strict data localization, Axom AI provides containerized Docker and Kubernetes on-premise appliances for Xuna, Puhor, and Xetu. On-premise deployments operate entirely offline without external internet egress, fully conforming to Indian defense-grade air-gapped security protocols. Contact <a href="mailto:contact@aiaxom.co.in" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-4">contact@aiaxom.co.in</a> for enterprise private cloud licensing.
+                    <strong>Yes.</strong> For enterprise clients, state government departments, banking institutions, and defense applications requiring strict data localization, Axom AI provides containerized Docker and Kubernetes on-premise appliances for Xuna, Puhor, and Xetu. On-premise deployments operate entirely offline without external internet egress, fully conforming to Indian defense-grade air-gapped security protocols. Contact <a href="mailto:contact@axomai.co.in" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-4">contact@axomai.co.in</a> for enterprise private cloud licensing.
                   </p>
                 </div>
               </details>

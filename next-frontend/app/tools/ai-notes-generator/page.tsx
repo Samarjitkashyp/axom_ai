@@ -53,8 +53,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'AI Notes Generator Online Free — Turn PDFs & Chapters into Study Notes | Axom AI';
   const description =
     'Turn your PDFs, textbook chapters, or study materials into structured revision notes with AI. Supports Quick Notes, Exam Points, Definitions, Flashcards, and Quizzes in English, Assamese, and Hindi.';
-  const canonicalUrl = 'https://aiaxom.co.in/tools/ai-notes-generator';
-  const ogImage = 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/tools/ai-notes-generator';
+  const ogImage = 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: pageTitle(title),
@@ -128,7 +128,7 @@ export default function AiNotesGeneratorPage() {
     '@context': 'https://schema.org',
     '@type': ['WebApplication', 'SoftwareApplication'],
     name: 'Axom AI Notes Generator',
-    url: 'https://aiaxom.co.in/tools/ai-notes-generator',
+    url: 'https://axomai.co.in/tools/ai-notes-generator',
     description:
       'Online educational AI utility to transform textbook chapters, PDFs, and study materials into clean, structured study notes, flashcards, quizzes, and mind maps.',
     applicationCategory: 'EducationalApplication, UtilitiesApplication',
@@ -198,19 +198,19 @@ export default function AiNotesGeneratorPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Tools',
-        item: 'https://aiaxom.co.in/tools',
+        item: 'https://axomai.co.in/tools',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: 'AI Notes Generator',
-        item: 'https://aiaxom.co.in/tools/ai-notes-generator',
+        item: 'https://axomai.co.in/tools/ai-notes-generator',
       },
     ],
   };

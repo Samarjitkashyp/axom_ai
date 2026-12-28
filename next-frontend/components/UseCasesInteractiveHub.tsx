@@ -70,7 +70,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     researchModel: {
       name: 'Axom AI Brain — Progya (প্ৰজ্ঞা)',
       spec: '2B Sovereign Assamese LLM • 68,096 Native Tokenizer',
-      url: 'https://aiaxom.co.in/research/axomai-brain-progya/',
+      url: 'https://axomai.co.in/research/axomai-brain-progya/',
     },
     tools: [
       { name: 'AI Notes Generator', url: '/tools/ai-notes-generator', badge: 'Word .docx Export' },
@@ -106,12 +106,12 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     researchModel: {
       name: 'Axom AI Master — XUWOR & Progya',
       spec: 'Trained on 6.19M Assamese Cultural & Historical Records',
-      url: 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/',
+      url: 'https://axomai.co.in/research/axomai-multimodal-xuwor/',
     },
     tools: [
       { name: 'AI Notes Generator', url: '/tools/ai-notes-generator', badge: 'High-Yield Points' },
       { name: 'Chat with PDF', url: '/tools/chat-with-pdf', badge: 'State Gazettes' },
-      { name: 'Assam Current Affairs', url: 'https://chat.aiaxom.co.in/', badge: 'Editorial AI' },
+      { name: 'Assam Current Affairs', url: 'https://chat.axomai.co.in/', badge: 'Editorial AI' },
     ],
     capabilities: [
       'Comprehensive Assam History, Culture & Heritage deep-dive synthesis',
@@ -122,7 +122,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     ],
     impactMetric: '3x Faster Revision for Assam General Studies',
     ctaText: 'Practice APSC Prep on Axom AI',
-    ctaUrl: 'https://chat.aiaxom.co.in/',
+    ctaUrl: 'https://chat.axomai.co.in/',
     accent: {
       badgeBg: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25',
       badgeText: 'text-amber-700 dark:text-amber-400',
@@ -178,12 +178,12 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     researchModel: {
       name: 'Axom AI Master — XUWOR (সুঁৱৰ)',
       spec: 'Full-Duplex Conversational Intelligence • Sub-0.8s Cloud Latency',
-      url: 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/',
+      url: 'https://axomai.co.in/research/axomai-multimodal-xuwor/',
     },
     tools: [
       { name: 'Excel to PDF Invoicing', url: '/tools/excel-to-pdf', badge: 'Secure Invoices' },
       { name: 'Protect & Sign PDF', url: '/tools/protect-pdf', badge: '256-Bit Encryption' },
-      { name: 'Vernacular Marketing Copy', url: 'https://chat.aiaxom.co.in/', badge: 'WhatsApp Copy' },
+      { name: 'Vernacular Marketing Copy', url: 'https://chat.axomai.co.in/', badge: 'WhatsApp Copy' },
     ],
     capabilities: [
       'Automated 24/7 customer query responses in native Assamese and English',
@@ -194,7 +194,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     ],
     impactMetric: '65% Reduction in Customer Support Response Latency',
     ctaText: 'Empower Your Business with AI',
-    ctaUrl: 'https://chat.aiaxom.co.in/',
+    ctaUrl: 'https://chat.axomai.co.in/',
     accent: {
       badgeBg: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/25',
       badgeText: 'text-blue-700 dark:text-blue-400',
@@ -214,7 +214,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     researchModel: {
       name: 'Axom AI Bridge — Xetu (সেতু)',
       spec: '38.6 BLEU Translation • 99.4% Assamese Script Purity',
-      url: 'https://aiaxom.co.in/research/axomai-trans-xetu/',
+      url: 'https://axomai.co.in/research/axomai-trans-xetu/',
     },
     tools: [
       { name: 'Chat with Land Records', url: '/tools/chat-with-pdf', badge: 'Jamabandi OCR' },
@@ -250,7 +250,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     researchModel: {
       name: 'Axom AI Voice — Puhor & Xetu',
       spec: '24kHz Flow-Matching DiT Voice • Script-Pure Medical Vocabulary',
-      url: 'https://aiaxom.co.in/research/axomai-voice-puhor/',
+      url: 'https://axomai.co.in/research/axomai-voice-puhor/',
     },
     tools: [
       { name: 'Voice Notes Generator', url: '/tools/voice-notes-generator', badge: 'Clinical Voice' },
@@ -266,7 +266,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     ],
     impactMetric: 'Zero Translation Misunderstandings for Patients',
     ctaText: 'Explore Healthcare AI Tools',
-    ctaUrl: 'https://chat.aiaxom.co.in/',
+    ctaUrl: 'https://chat.axomai.co.in/',
     accent: {
       badgeBg: 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/25',
       badgeText: 'text-rose-700 dark:text-rose-400',
@@ -286,7 +286,7 @@ export const USE_CASE_SECTORS: SectorItem[] = [
     researchModel: {
       name: 'Axom AI Voice — Puhor & FLUX Studio',
       spec: '24kHz Studio Audio Synthesis • Indigenous Cultural Prompting',
-      url: 'https://aiaxom.co.in/research/axomai-voice-puhor/',
+      url: 'https://axomai.co.in/research/axomai-voice-puhor/',
     },
     tools: [
       { name: 'AI Image Generator', url: '/tools/ai-image-generator', badge: 'FLUX 4K Art' },

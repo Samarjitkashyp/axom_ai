@@ -107,8 +107,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     cms?.meta_description ||
     'Free online Word to PDF converter. Convert Word documents (.docx, .doc) to PDF online in seconds with 100% original formatting, tables, and fonts preserved. No watermark, no software installation, completely free.';
-  const canonicalUrl = cms?.canonical_url || 'https://aiaxom.co.in/tools/word-to-pdf';
-  const ogImage = cms?.og_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = cms?.canonical_url || 'https://axomai.co.in/tools/word-to-pdf';
+  const ogImage = cms?.og_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
   const keywords = cms?.meta_keywords
     ? Array.from(new Set([...cms.meta_keywords.split(',').map((k) => k.trim()).filter(Boolean), ...TARGET_KEYWORDS]))
     : TARGET_KEYWORDS;
@@ -172,7 +172,7 @@ export default async function WordToPdfPage() {
       'Axom AI Document Converter',
       'Online Word Document to PDF Converter',
     ],
-    url: cms?.canonical_url || 'https://aiaxom.co.in/tools/word-to-pdf',
+    url: cms?.canonical_url || 'https://axomai.co.in/tools/word-to-pdf',
     description:
       cms?.meta_description ||
       'Free online Word to PDF converter utility by Axom AI to convert Microsoft Word documents (.docx, .doc) to publication-quality PDF files while preserving typography, tables, and formatting with zero watermarks.',
@@ -222,21 +222,21 @@ export default async function WordToPdfPage() {
         position: 1,
         name: 'Upload Your Word Document (.docx or .doc)',
         text: 'Drag and drop your Microsoft Word document (.docx or .doc) into the converter box above or click to browse files from your computer or phone.',
-        url: 'https://aiaxom.co.in/tools/word-to-pdf#converter',
+        url: 'https://axomai.co.in/tools/word-to-pdf#converter',
       },
       {
         '@type': 'HowToStep',
         position: 2,
         name: 'Instant High-Fidelity Conversion',
         text: 'Click Convert to PDF Now. Our high-fidelity document engine parses structures, styles, margins, and tables in 2–3 seconds without altering layouts.',
-        url: 'https://aiaxom.co.in/tools/word-to-pdf#converter',
+        url: 'https://axomai.co.in/tools/word-to-pdf#converter',
       },
       {
         '@type': 'HowToStep',
         position: 3,
         name: 'Download Your Clean PDF',
         text: 'Click Download PDF to save your publication-ready, watermark-free PDF document directly to your device.',
-        url: 'https://aiaxom.co.in/tools/word-to-pdf#converter',
+        url: 'https://axomai.co.in/tools/word-to-pdf#converter',
       },
     ],
   };
@@ -262,19 +262,19 @@ export default async function WordToPdfPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Tools',
-        item: 'https://aiaxom.co.in/tools',
+        item: 'https://axomai.co.in/tools',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: 'Word to PDF Converter',
-        item: cms?.canonical_url || 'https://aiaxom.co.in/tools/word-to-pdf',
+        item: cms?.canonical_url || 'https://axomai.co.in/tools/word-to-pdf',
       },
     ],
   };
@@ -283,8 +283,8 @@ export default async function WordToPdfPage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Axom AI',
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
     description: "Axom AI is India and Assam's leading sovereign artificial intelligence and intelligent document processing platform.",
     sameAs: [
       'https://twitter.com/axom_ai',

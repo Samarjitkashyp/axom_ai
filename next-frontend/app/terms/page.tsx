@@ -46,19 +46,19 @@ export async function generateMetadata(): Promise<Metadata> {
     'Axom AI Terms of Service: Understand our usage rules, commercial exploitation rights, AI output ownership, liability disclaimers, and subscription terms under Indian law.';
   const keywordsStr = config?.meta_keywords || DEFAULT_KEYWORDS.join(', ');
   const keywords = keywordsStr.split(',').map((k) => k.trim()).filter(Boolean);
-  const ogImage = config?.og_image || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const ogImage = config?.og_image || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title,
     description,
     keywords,
     alternates: {
-      canonical: 'https://aiaxom.co.in/terms/',
+      canonical: 'https://axomai.co.in/terms/',
     },
     openGraph: {
       title,
       description,
-      url: 'https://aiaxom.co.in/terms/',
+      url: 'https://axomai.co.in/terms/',
       siteName: 'Axom AI',
       locale: 'en_IN',
       images: [
@@ -105,7 +105,7 @@ export default async function TermsPage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: cfg?.meta_title || 'Axom AI Terms of Service — User Agreement, Commercial Rights & IP Policy',
-    url: 'https://aiaxom.co.in/terms/',
+    url: 'https://axomai.co.in/terms/',
     description:
       cfg?.meta_description ||
       'Official Terms of Service governing access, commercial rights, intellectual property ownership, and acceptable use for Axom AI.',
@@ -122,9 +122,9 @@ export default async function TermsPage() {
       '@type': 'Organization',
       name: 'Axom AI',
       alternateName: ['AI Axom', 'অসম এআই'],
-      url: 'https://aiaxom.co.in',
-      logo: 'https://aiaxom.co.in/axom-brand-logo.png',
-      email: cfg?.legal_email || 'support@aiaxom.co.in',
+      url: 'https://axomai.co.in',
+      logo: 'https://axomai.co.in/axom-brand-logo.png',
+      email: cfg?.legal_email || 'support@axomai.co.in',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Guwahati',
@@ -141,9 +141,9 @@ export default async function TermsPage() {
     '@type': 'Organization',
     name: 'Axom AI',
     alternateName: ['AI Axom', 'অসম এআই', 'Assam AI'],
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/axom-brand-logo.png',
-    email: cfg?.legal_email || 'support@aiaxom.co.in',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/axom-brand-logo.png',
+    email: cfg?.legal_email || 'support@axomai.co.in',
     founder: {
       '@type': 'Person',
       name: 'Samarjit Kashyap',
@@ -160,7 +160,7 @@ export default async function TermsPage() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'legal and commercial terms desk',
-      email: cfg?.legal_email || 'support@aiaxom.co.in',
+      email: cfg?.legal_email || 'support@axomai.co.in',
       availableLanguage: ['English', 'Assamese', 'Hindi'],
     },
   };
@@ -188,13 +188,13 @@ export default async function TermsPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Terms of Service',
-        item: 'https://aiaxom.co.in/terms/',
+        item: 'https://axomai.co.in/terms/',
       },
     ],
   };

@@ -1,305 +1,298 @@
 {% extends 'contentcms/base.html' %}
 
 {% block title %}3. Use Cases (Audience Tabs) — Axom AI CMS{% endblock %}
-{% block page_title %}3. Use Cases & Audience Tabs{% endblock %}
-{% block page_subtitle %}Controls Landing Page Section: "Use Cases — Built for Real People, Real Impact" (Students, Professionals, Businesses, etc.) (aiaxom.co.in/#usecases){% endblock %}
+{% block page_title %}3. Use Cases &amp; Audience Tabs{% endblock %}
+{% block page_subtitle %}Controls Landing Page Section: "Use Cases — Built for Real People, Real Impact" (axomai.co.in/#usecases){% endblock %}
 
 {% block content %}
-<div class="space-y-10 max-w-6xl">
+<div class="space-y-8 max-w-6xl">
 
   <!-- Section 0: Use Cases Section Header & Settings -->
-  <div class="glass-card rounded-2xl border border-slate-800/80 p-6 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-fuchsia-400"></i>
-          Use Cases Section Headline & Visibility
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-indigo-600"></i>
+          Use Cases Section Headline &amp; Visibility
         </h2>
-        <p class="text-xs text-slate-400">Configure the main section headline, badge, and visibility on the landing page</p>
+        <p class="text-xs text-slate-500">Configure the main section headline, badge, and visibility on the landing page</p>
       </div>
       <label class="relative inline-flex items-center cursor-pointer">
         <input type="checkbox" id="uc_sec_active" class="sr-only peer" {% if hero.usecases_section_active %}checked{% endif %}>
-        <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-fuchsia-600"></div>
-        <span class="ml-3 text-xs font-semibold text-slate-300">Visible on Landing Page</span>
+        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+        <span class="ml-3 text-xs font-semibold text-slate-700">Visible on Landing Page</span>
       </label>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Pill Badge</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Section Pill Badge</label>
         <input type="text" id="uc_badge" value="{{ hero.usecases_badge|default:'Use Cases' }}" placeholder="Use Cases"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading (Prefix)</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading (Prefix)</label>
         <input type="text" id="uc_prefix" value="{{ hero.usecases_title_prefix|default:'Built for' }}" placeholder="Built for"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Heading (Gradient Highlight)</label>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading (Gradient Highlight)</label>
         <input type="text" id="uc_highlight" value="{{ hero.usecases_title_highlight|default:'Real People, Real Impact' }}" placeholder="Real People, Real Impact"
-          class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-fuchsia-500">
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
       </div>
     </div>
 
     <div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1.5">Subheading Description</label>
+      <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subheading Description</label>
       <textarea id="uc_subheading" rows="2" placeholder="Whoever you are, wherever you're from — Axom AI adapts to your work."
-        class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-fuchsia-500">{{ hero.usecases_subheading|default:"Whoever you are, wherever you're from — Axom AI adapts to your work." }}</textarea>
+        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">{{ hero.usecases_subheading|default:"Whoever you are, wherever you're from — Axom AI adapts to your work." }}</textarea>
     </div>
 
-    <div class="flex flex-col sm:flex-row justify-end pt-3 border-t border-slate-800">
-      <button onclick="saveUseCasesHeader()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs transition shadow-lg shadow-fuchsia-600/20 flex items-center justify-center gap-2">
+    <div class="flex flex-col sm:flex-row justify-end pt-3 border-t border-slate-200">
+      <button type="button" onclick="saveUseCasesHeader()" class="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
         <i class="fa-solid fa-check"></i> Save Use Cases Header
       </button>
     </div>
   </div>
 
-  <!-- Section 1: Audience Tabs Grid -->
-  <div class="space-y-4">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <!-- Section 1: Audience Tabs (Separated Top Bar) -->
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-users text-indigo-400"></i>
-          Audience Tabs & Benefit Cards
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-users text-indigo-600"></i>
+          1. Audience Tabs
         </h2>
-        <p class="text-xs text-slate-400">Manage audience tab pills (Students, Devs, Business, etc.) and their 3 benefit cards</p>
+        <p class="text-xs text-slate-500">Select a tab to view/edit its 3 benefit cards below, or add/edit/delete tabs independently.</p>
       </div>
-      <button onclick="openUseCaseModal()" class="w-full sm:w-auto px-4 py-2.5 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-md shadow-fuchsia-600/20">
-        <i class="fa-solid fa-plus"></i> Add New Audience Tab
+      <button type="button" onclick="openTabModal()" class="w-full sm:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
+        <i class="fa-solid fa-plus"></i> Add Audience Tab
       </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div id="audienceTabsBar" class="flex flex-wrap items-center gap-2.5">
+      {% if usecases %}
+      <div class="uc-tab-pill inline-flex items-center rounded-xl border transition bg-white text-slate-700 border-slate-200 hover:border-indigo-300"
+           data-tab-id="all">
+        <button type="button" onclick="selectAudienceTab('all')" class="px-3.5 py-2 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-border-all"></i>
+          <span>All</span>
+        </button>
+      </div>
+      {% endif %}
       {% for u in usecases %}
-      <div class="glass-card rounded-2xl border border-slate-800/80 p-5 flex flex-col justify-between glass-card-hover transition relative">
-        <div class="space-y-4">
-          <!-- Header -->
-          <div class="flex items-center justify-between border-b border-slate-800/70 pb-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500/20 to-purple-600/20 border border-fuchsia-500/30 text-fuchsia-400 flex items-center justify-center text-base shadow-sm">
-                <i class="{{ u.icon_class|default:'fa-solid fa-graduation-cap' }}"></i>
-              </div>
-              <div>
-                <h3 class="text-base font-bold text-white">{{ u.tab_title }}</h3>
-                <div class="text-[10px] text-slate-400 uppercase font-mono">Order: {{ u.order }}</div>
-              </div>
-            </div>
-            {% if u.is_active %}
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Active</span>
-            {% else %}
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700">Disabled</span>
-            {% endif %}
-          </div>
-
-          <!-- 3 Benefit Cards Preview -->
-          <div class="space-y-2.5">
-            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/80">
-              <div class="flex items-center gap-2 mb-1">
-                <i class="{{ u.card_1_icon|default:'fa-solid fa-graduation-cap' }} text-xs text-fuchsia-400"></i>
-                <span class="text-xs font-bold text-white">{{ u.card_1_title }}</span>
-              </div>
-              <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">{{ u.card_1_desc }}</p>
-            </div>
-
-            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/80">
-              <div class="flex items-center gap-2 mb-1">
-                <i class="{{ u.card_2_icon|default:'fa-solid fa-file-pdf' }} text-xs text-purple-400"></i>
-                <span class="text-xs font-bold text-white">{{ u.card_2_title }}</span>
-              </div>
-              <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">{{ u.card_2_desc }}</p>
-            </div>
-
-            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/80">
-              <div class="flex items-center gap-2 mb-1">
-                <i class="{{ u.card_3_icon|default:'fa-solid fa-pen-nib' }} text-xs text-pink-400"></i>
-                <span class="text-xs font-bold text-white">{{ u.card_3_title }}</span>
-              </div>
-              <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">{{ u.card_3_desc }}</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-end gap-2 text-xs">
-          <button type="button"
-            data-id="{{ u.id }}"
-            data-title="{{ u.tab_title|escape }}"
-            data-icon="{{ u.icon_class|default:'fa-solid fa-graduation-cap'|escape }}"
-            data-order="{{ u.order }}"
-            data-active="{{ u.is_active|yesno:'true,false' }}"
-            data-c1-title="{{ u.card_1_title|escape }}"
-            data-c1-desc="{{ u.card_1_desc|escape }}"
-            data-c1-icon="{{ u.card_1_icon|default:'fa-solid fa-graduation-cap'|escape }}"
-            data-c1-color="{{ u.card_1_color|default:'text-fuchsia-400'|escape }}"
-            data-c2-title="{{ u.card_2_title|escape }}"
-            data-c2-desc="{{ u.card_2_desc|escape }}"
-            data-c2-icon="{{ u.card_2_icon|default:'fa-solid fa-file-pdf'|escape }}"
-            data-c2-color="{{ u.card_2_color|default:'text-purple-400'|escape }}"
-            data-c3-title="{{ u.card_3_title|escape }}"
-            data-c3-desc="{{ u.card_3_desc|escape }}"
-            data-c3-icon="{{ u.card_3_icon|default:'fa-solid fa-pen-nib'|escape }}"
-            data-c3-color="{{ u.card_3_color|default:'text-pink-400'|escape }}"
-            onclick="onEditUseCaseClick(this)"
-            class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-pen"></i> Edit Tab
+      <div class="uc-tab-pill inline-flex items-center rounded-xl border transition {% if forloop.first %}bg-indigo-600 text-white border-indigo-600 shadow-sm{% else %}bg-white text-slate-700 border-slate-200 hover:border-indigo-300{% endif %}"
+           data-tab-id="{{ u.id }}"
+           data-title="{{ u.tab_title|escape }}"
+           data-icon="{{ u.icon_class|default:'fa-solid fa-graduation-cap'|escape }}"
+           data-order="{{ u.order }}"
+           data-active="{{ u.is_active|yesno:'true,false' }}"
+           data-c1-title="{{ u.card_1_title|escape }}"
+           data-c1-desc="{{ u.card_1_desc|escape }}"
+           data-c1-icon="{{ u.card_1_icon|default:'fa-solid fa-graduation-cap'|escape }}"
+           data-c1-color="{{ u.card_1_color|default:'text-fuchsia-500'|escape }}"
+           data-c2-title="{{ u.card_2_title|escape }}"
+           data-c2-desc="{{ u.card_2_desc|escape }}"
+           data-c2-icon="{{ u.card_2_icon|default:'fa-solid fa-file-pdf'|escape }}"
+           data-c2-color="{{ u.card_2_color|default:'text-purple-500'|escape }}"
+           data-c3-title="{{ u.card_3_title|escape }}"
+           data-c3-desc="{{ u.card_3_desc|escape }}"
+           data-c3-icon="{{ u.card_3_icon|default:'fa-solid fa-pen-nib'|escape }}"
+           data-c3-color="{{ u.card_3_color|default:'text-emerald-500'|escape }}">
+        <button type="button" onclick="selectAudienceTab('{{ u.id }}')" class="px-3.5 py-2 text-xs font-semibold flex items-center gap-2">
+          <i class="{{ u.icon_class|default:'fa-solid fa-graduation-cap' }}"></i>
+          <span>{{ u.tab_title }}</span>
+          {% if not u.is_active %}
+          <span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-200 text-slate-600">Hidden</span>
+          {% endif %}
+        </button>
+        <div class="flex items-center pr-1.5 gap-1 border-l {% if forloop.first %}border-indigo-400/50{% else %}border-slate-200{% endif %} pl-1.5">
+          <button type="button" onclick="openTabModal('{{ u.id }}')" title="Edit Tab"
+            class="tab-edit-btn w-6 h-6 rounded-lg flex items-center justify-center text-[11px] {% if forloop.first %}hover:bg-indigo-500 text-white{% else %}hover:bg-slate-100 text-slate-500 hover:text-slate-800{% endif %} transition">
+            <i class="fa-solid fa-pen"></i>
           </button>
-          <button type="button" onclick="deleteUseCase({{ u.id }})"
-            class="px-2.5 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/40 rounded-lg text-xs transition">
+          <button type="button" onclick="deleteUseCase({{ u.id }})" title="Delete Tab"
+            class="tab-del-btn w-6 h-6 rounded-lg flex items-center justify-center text-[11px] {% if forloop.first %}hover:bg-rose-500 text-white{% else %}hover:bg-rose-50 text-rose-600{% endif %} transition">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
       </div>
       {% empty %}
-      <div class="col-span-3 glass-card rounded-2xl p-10 text-center text-slate-500 text-xs">
-        No audience tabs registered. Click "Add New Audience Tab" above.
+      <div class="w-full py-6 text-center text-xs text-slate-500">
+        No audience tabs found. Click "Add Audience Tab" to create one.
       </div>
       {% endfor %}
     </div>
   </div>
 
-</div>
-
-<!-- Use Case Edit Modal -->
-<div id="usecaseModal" onclick="onModalBackdropClick(event)" class="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm hidden p-3 md:p-6 flex items-center justify-center">
-  <div class="glass-card rounded-2xl border border-slate-700 w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
-    
-    <!-- Sticky Header -->
-    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4 shrink-0 bg-slate-950/80">
-      <h3 id="ucModalTitle" class="text-base font-bold text-white flex items-center gap-2">
-        <i class="fa-solid fa-users text-fuchsia-400"></i>
-        <span>Add Audience Tab</span>
-      </h3>
-      <button type="button" onclick="closeUseCaseModal()" class="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition" title="Close (Esc)">
-        <i class="fa-solid fa-xmark text-sm"></i>
+  <!-- Section 2: Benefit Cards (Outside Tab Box, Dynamic Cards Grid) -->
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-indigo-600"></i>
+          <span>2. Benefit Cards for: <span id="activeTabHeading" class="text-indigo-600">—</span></span>
+        </h2>
+        <p class="text-xs text-slate-500">Add new cards or edit/delete existing cards independently.</p>
+      </div>
+      <button type="button" onclick="openCardModal(selectedTabId, -1)" id="addCardBtn"
+        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-plus"></i> Add New Card
       </button>
     </div>
 
-    <input type="hidden" id="modal_uid">
-    
-    <!-- Scrollable Body -->
-    <div class="p-6 space-y-6 overflow-y-auto text-xs flex-1">
-      
-      <!-- Top Settings: Tab Title & Icon -->
-      <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-4">
-        <div class="text-xs font-bold text-fuchsia-300 uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-tag"></i> 1. Audience Tab Settings
-        </div>
+    <div id="benefitCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Tab Button Name <span class="text-rose-400">*</span></label>
-            <input type="text" id="modal_utitle" placeholder="e.g. Students or Developers" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Tab Icon & Preview</label>
-            <div class="flex items-center gap-2">
-              <div id="tabIconPreview" class="w-9 h-9 rounded-lg bg-fuchsia-600/20 border border-fuchsia-500/40 text-fuchsia-300 flex items-center justify-center text-sm shadow-md shrink-0">
-                <i id="tabIconPreviewI" class="fa-solid fa-graduation-cap"></i>
-              </div>
-              <input type="text" id="modal_uicon" value="fa-solid fa-graduation-cap" oninput="onTabIconChange(this.value)" placeholder="fa-solid fa-graduation-cap" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
-            </div>
-          </div>
-        </div>
+</div>
 
-        <!-- Quick Tab Icon Chips -->
-        <div>
-          <span class="block text-[10px] text-slate-400 mb-1.5 font-semibold">Quick Tab Icons:</span>
-          <div id="tabIconChips" class="flex flex-wrap gap-1.5">
-            <button type="button" data-icon="fa-solid fa-graduation-cap" onclick="selectTabIcon('fa-solid fa-graduation-cap')" class="tab-chip px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 hover:border-fuchsia-500"><i class="fa-solid fa-graduation-cap mr-1 text-fuchsia-400"></i> Students</button>
-            <button type="button" data-icon="fa-solid fa-briefcase" onclick="selectTabIcon('fa-solid fa-briefcase')" class="tab-chip px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 hover:border-fuchsia-500"><i class="fa-solid fa-briefcase mr-1 text-blue-400"></i> Professionals</button>
-            <button type="button" data-icon="fa-solid fa-building" onclick="selectTabIcon('fa-solid fa-building')" class="tab-chip px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 hover:border-fuchsia-500"><i class="fa-solid fa-building mr-1 text-amber-400"></i> Businesses</button>
-            <button type="button" data-icon="fa-solid fa-palette" onclick="selectTabIcon('fa-solid fa-palette')" class="tab-chip px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 hover:border-fuchsia-500"><i class="fa-solid fa-palette mr-1 text-pink-400"></i> Creators</button>
-            <button type="button" data-icon="fa-solid fa-magnifying-glass" onclick="selectTabIcon('fa-solid fa-magnifying-glass')" class="tab-chip px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 hover:border-fuchsia-500"><i class="fa-solid fa-magnifying-glass mr-1 text-cyan-400"></i> Researchers</button>
-            <button type="button" data-icon="fa-solid fa-code" onclick="selectTabIcon('fa-solid fa-code')" class="tab-chip px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 hover:border-fuchsia-500"><i class="fa-solid fa-code mr-1 text-indigo-400"></i> Developers</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 items-center pt-1 border-t border-slate-800/60">
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Display Order</label>
-            <input type="number" id="modal_uorder" value="0" min="0" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none">
-          </div>
-          <div class="pt-4">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" id="modal_uactive" checked class="rounded bg-slate-900 border-slate-700 text-fuchsia-600 focus:ring-0">
-              <span class="text-slate-300 font-medium">Active (Visible on Landing)</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 1 Settings -->
-      <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
-        <div class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider flex items-center justify-between">
-          <span><i class="fa-solid fa-1 mr-1"></i> Benefit Card 1</span>
-          <span class="text-[10px] text-slate-400 font-normal">Left column card</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="md:col-span-2">
-            <label class="block font-semibold text-slate-300 mb-1">Card 1 Title</label>
-            <input type="text" id="modal_c1_title" placeholder="e.g. Assignment Helper" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Icon Class</label>
-            <input type="text" id="modal_c1_icon" value="fa-solid fa-graduation-cap" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
-          </div>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">Card 1 Description</label>
-          <textarea id="modal_c1_desc" rows="2" placeholder="Explain this benefit..." class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"></textarea>
-        </div>
-      </div>
-
-      <!-- Card 2 Settings -->
-      <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
-        <div class="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center justify-between">
-          <span><i class="fa-solid fa-2 mr-1"></i> Benefit Card 2</span>
-          <span class="text-[10px] text-slate-400 font-normal">Middle column card</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="md:col-span-2">
-            <label class="block font-semibold text-slate-300 mb-1">Card 2 Title</label>
-            <input type="text" id="modal_c2_title" placeholder="e.g. Study Summaries" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Icon Class</label>
-            <input type="text" id="modal_c2_icon" value="fa-solid fa-file-pdf" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
-          </div>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">Card 2 Description</label>
-          <textarea id="modal_c2_desc" rows="2" placeholder="Explain this benefit..." class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"></textarea>
-        </div>
-      </div>
-
-      <!-- Card 3 Settings -->
-      <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
-        <div class="text-xs font-bold text-pink-400 uppercase tracking-wider flex items-center justify-between">
-          <span><i class="fa-solid fa-3 mr-1"></i> Benefit Card 3</span>
-          <span class="text-[10px] text-slate-400 font-normal">Right column card</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="md:col-span-2">
-            <label class="block font-semibold text-slate-300 mb-1">Card 3 Title</label>
-            <input type="text" id="modal_c3_title" placeholder="e.g. Essay & Report" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Icon Class</label>
-            <input type="text" id="modal_c3_icon" value="fa-solid fa-pen-nib" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
-          </div>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">Card 3 Description</label>
-          <textarea id="modal_c3_desc" rows="2" placeholder="Explain this benefit..." class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"></textarea>
-        </div>
-      </div>
-
+<!-- Modal 1: Tab-Only Editor -->
+<div id="tabModal" onclick="if(event.target===this) closeTabModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden p-4 flex items-center justify-center">
+  <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-lg shadow-2xl overflow-hidden max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 bg-slate-50 shrink-0">
+      <h3 id="tabModalTitle" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-users text-indigo-600"></i>
+        <span>Add Audience Tab</span>
+      </h3>
+      <button type="button" onclick="closeTabModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
     </div>
+    <input type="hidden" id="tm_id">
+    <div class="p-6 space-y-4 text-xs overflow-y-auto flex-1">
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1">Tab Name <span class="text-rose-600">*</span></label>
+        <input type="text" id="tm_title" placeholder="e.g. Students & Aspirants"
+          class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1">Tab Icon &amp; Preview</label>
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-base shrink-0">
+            <i id="tm_icon_preview" class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <input type="text" id="tm_icon" value="fa-solid fa-graduation-cap" oninput="document.getElementById('tm_icon_preview').className=this.value||'fa-solid fa-users'"
+            class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button type="button" onclick="setTabIcon('fa-solid fa-graduation-cap')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-graduation-cap text-indigo-600 mr-1"></i>Students</button>
+          <button type="button" onclick="setTabIcon('fa-solid fa-briefcase')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-briefcase text-indigo-600 mr-1"></i>Professionals</button>
+          <button type="button" onclick="setTabIcon('fa-solid fa-car')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-car text-indigo-600 mr-1"></i>Automotive</button>
+          <button type="button" onclick="setTabIcon('fa-solid fa-building')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-building text-indigo-600 mr-1"></i>Business</button>
+          <button type="button" onclick="setTabIcon('fa-solid fa-palette')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-palette text-indigo-600 mr-1"></i>Creators</button>
+          <button type="button" onclick="setTabIcon('fa-solid fa-code')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-code text-indigo-600 mr-1"></i>Developers</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 items-center">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Display Order</label>
+          <input type="number" id="tm_order" value="0" min="0"
+            class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+        <label class="flex items-center gap-2 pt-4 cursor-pointer">
+          <input type="checkbox" id="tm_active" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600">
+          <span class="font-semibold text-slate-700">Active (Visible)</span>
+        </label>
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 px-6 py-4 border-t border-slate-200 bg-white shrink-0">
+      <button type="button" onclick="closeTabModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Cancel</button>
+      <button type="button" onclick="saveTabOnly()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+        <i class="fa-solid fa-check"></i> Save Tab
+      </button>
+    </div>
+  </div>
+</div>
 
-    <!-- Sticky Footer -->
-    <div class="flex justify-end gap-3 px-6 py-4 border-t border-slate-800 shrink-0 bg-slate-950/80">
-      <button type="button" onclick="closeUseCaseModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition">Cancel</button>
-      <button type="button" onclick="submitUseCase()" class="px-5 py-2 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-semibold rounded-xl text-xs shadow-md shadow-fuchsia-600/20 transition flex items-center gap-1.5"><i class="fa-solid fa-check"></i> Save Audience Tab</button>
+<!-- Modal 2: Single Benefit Card Editor -->
+<div id="cardModal" onclick="if(event.target===this) closeCardModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden p-4 flex items-center justify-center">
+  <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-lg shadow-2xl overflow-hidden max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 bg-slate-50 shrink-0">
+      <h3 id="cardModalTitle" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-pen-to-square text-indigo-600"></i>
+        <span>Edit Benefit Card</span>
+      </h3>
+      <button type="button" onclick="closeCardModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+    <input type="hidden" id="cm_tab_id">
+    <input type="hidden" id="cm_card_idx">
+    <div class="p-6 space-y-4 text-xs overflow-y-auto flex-1">
+      <div id="cm_tab_select_wrap" class="hidden">
+        <label class="block font-semibold text-slate-700 mb-1">Audience Tab <span class="text-rose-600">*</span></label>
+        <select id="cm_tab_select" onchange="document.getElementById('cm_tab_id').value=this.value"
+          class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+          {% for u in usecases %}
+          <option value="{{ u.id }}">{{ u.tab_title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label class="block font-semibold text-slate-700 mb-1">Card Title <span class="text-rose-600">*</span></label>
+          <input type="text" id="cm_title" placeholder="e.g. AI Notes Generator"
+            class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Badge (Optional)</label>
+          <input type="text" id="cm_badge" placeholder="e.g. Bilingual Q&A"
+            class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1">Card Description</label>
+        <textarea id="cm_desc" rows="3" placeholder="Explain how this helps the user..."
+          class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Button Text (Optional)</label>
+          <input type="text" id="cm_action_text" placeholder="e.g. Launch Tool"
+            class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Button URL (Optional)</label>
+          <input type="text" id="cm_action_url" placeholder="e.g. /tools/ai-notes-generator"
+            class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1">Card Icon &amp; Preview</label>
+        <div class="flex items-center gap-2.5">
+          <div id="cm_icon_box" class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-base shrink-0">
+            <i id="cm_icon_preview" class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <input type="text" id="cm_icon" oninput="document.getElementById('cm_icon_preview').className=this.value||'fa-solid fa-wand-magic-sparkles'"
+            class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500">
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button type="button" onclick="setCardIcon('fa-solid fa-book-open')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-book-open text-amber-600 mr-1"></i>Notes</button>
+          <button type="button" onclick="setCardIcon('fa-solid fa-file-pdf')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i>PDF</button>
+          <button type="button" onclick="setCardIcon('fa-solid fa-microphone')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-microphone text-purple-600 mr-1"></i>Voice</button>
+          <button type="button" onclick="setCardIcon('fa-solid fa-gas-pump')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-gas-pump text-blue-600 mr-1"></i>Fuel</button>
+          <button type="button" onclick="setCardIcon('fa-solid fa-robot')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-robot text-emerald-600 mr-1"></i>AI Bot</button>
+          <button type="button" onclick="setCardIcon('fa-solid fa-code')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-[11px] text-slate-700"><i class="fa-solid fa-code text-indigo-600 mr-1"></i>Code</button>
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1.5">Accent Color</label>
+        <input type="hidden" id="cm_color" value="text-indigo-500">
+        <div id="cm_color_pills" class="grid grid-cols-3 gap-2">
+          <button type="button" data-color="text-amber-500" onclick="selectCardColor('text-amber-500')" class="cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span>Amber</button>
+          <button type="button" data-color="text-blue-500" onclick="selectCardColor('text-blue-500')" class="cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500"></span>Blue</button>
+          <button type="button" data-color="text-emerald-500" onclick="selectCardColor('text-emerald-500')" class="cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span>Emerald</button>
+          <button type="button" data-color="text-purple-500" onclick="selectCardColor('text-purple-500')" class="cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-500"></span>Purple</button>
+          <button type="button" data-color="text-fuchsia-500" onclick="selectCardColor('text-fuchsia-500')" class="cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-fuchsia-500"></span>Fuchsia</button>
+          <button type="button" data-color="text-teal-500" onclick="selectCardColor('text-teal-500')" class="cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-teal-500"></span>Teal</button>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 px-6 py-4 border-t border-slate-200 bg-white shrink-0">
+      <button type="button" onclick="closeCardModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Cancel</button>
+      <button type="button" onclick="saveCardOnly()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+        <i class="fa-solid fa-check"></i> Save Card
+      </button>
     </div>
   </div>
 </div>
@@ -307,6 +300,360 @@
 
 {% block extra_scripts %}
 <script>
+const USECASE_TABS = {
+  {% for u in usecases %}
+  "{{ u.id }}": {
+    id: "{{ u.id }}",
+    tab_title: "{{ u.tab_title|escapejs }}",
+    icon_class: "{{ u.icon_class|default:'fa-solid fa-graduation-cap'|escapejs }}",
+    order: {{ u.order|default:0 }},
+    is_active: {% if u.is_active %}true{% else %}false{% endif %},
+    cards: [
+      {% for c in u.get_cards_list %}
+      {
+        title: "{{ c.title|default:''|escapejs }}",
+        desc: "{{ c.desc|default:''|escapejs }}",
+        icon: "{{ c.icon|default:'fa-solid fa-star'|escapejs }}",
+        color: "{{ c.color|default:'text-indigo-500'|escapejs }}",
+        badge: "{{ c.badge|default:''|escapejs }}",
+        action_text: "{{ c.action_text|default:''|escapejs }}",
+        action_url: "{{ c.action_url|default:''|escapejs }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }{% if not forloop.last %},{% endif %}
+  {% endfor %}
+};
+
+let selectedTabId = null;
+
+function colorClassesFor(c) {
+  if ((c || '').includes('amber')) return 'bg-amber-50 border-amber-200 text-amber-600';
+  if ((c || '').includes('blue')) return 'bg-blue-50 border-blue-200 text-blue-600';
+  if ((c || '').includes('emerald')) return 'bg-emerald-50 border-emerald-200 text-emerald-600';
+  if ((c || '').includes('teal')) return 'bg-teal-50 border-teal-200 text-teal-600';
+  if ((c || '').includes('purple')) return 'bg-purple-50 border-purple-200 text-purple-600';
+  return 'bg-fuchsia-50 border-fuchsia-200 text-fuchsia-600';
+}
+
+function escHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function selectAudienceTab(tabId) {
+  selectedTabId = String(tabId);
+  try { sessionStorage.setItem('uc_selected_tab', selectedTabId); } catch (e) {}
+  const pills = document.querySelectorAll('#audienceTabsBar .uc-tab-pill');
+  pills.forEach((pill) => {
+    const isAct = pill.getAttribute('data-tab-id') === selectedTabId;
+    pill.className = isAct
+      ? 'uc-tab-pill inline-flex items-center rounded-xl border transition bg-indigo-600 text-white border-indigo-600 shadow-sm'
+      : 'uc-tab-pill inline-flex items-center rounded-xl border transition bg-white text-slate-700 border-slate-200 hover:border-indigo-300';
+    const editBtn = pill.querySelector('.tab-edit-btn');
+    const delBtn = pill.querySelector('.tab-del-btn');
+    const sep = pill.querySelector('.border-l');
+    if (sep) sep.className = `flex items-center pr-1.5 gap-1 border-l ${isAct ? 'border-indigo-400/50' : 'border-slate-200'} pl-1.5`;
+    if (editBtn) editBtn.className = `tab-edit-btn w-6 h-6 rounded-lg flex items-center justify-center text-[11px] ${isAct ? 'hover:bg-indigo-500 text-white' : 'hover:bg-slate-100 text-slate-500 hover:text-slate-800'} transition`;
+    if (delBtn) delBtn.className = `tab-del-btn w-6 h-6 rounded-lg flex items-center justify-center text-[11px] ${isAct ? 'hover:bg-rose-500 text-white' : 'hover:bg-rose-50 text-rose-600'} transition`;
+  });
+
+  const grid = document.getElementById('benefitCardsGrid');
+  const heading = document.getElementById('activeTabHeading');
+  const addBtn = document.getElementById('addCardBtn');
+  if (!grid) return;
+
+  if (selectedTabId === 'all') {
+    const allTabs = Object.values(USECASE_TABS);
+    const allCards = [];
+    allTabs.forEach((t) => {
+      (t.cards || []).forEach((c, idx) => {
+        allCards.push({ tab: t, card: c, idx });
+      });
+    });
+    if (addBtn) {
+      if (allTabs.length > 0) addBtn.classList.remove('hidden');
+      else addBtn.classList.add('hidden');
+    }
+    if (heading) heading.textContent = `All Audience Tabs (${allCards.length} cards)`;
+    if (allCards.length === 0) {
+      grid.innerHTML = `<div class="md:col-span-3 py-8 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">No cards yet. Click "Add New Card" to create one.</div>`;
+      return;
+    }
+    grid.innerHTML = allCards.map(({ tab, card: c, idx }) => {
+      const boxCls = colorClassesFor(c.color);
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-xl border ${boxCls} flex items-center justify-center text-lg shrink-0">
+                <i class="${escHtml(c.icon || 'fa-solid fa-star')}"></i>
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-bold text-indigo-700">${escHtml(tab.tab_title)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600 uppercase">${c.badge ? escHtml(c.badge) : 'Card ' + (idx + 1)}</span>
+              </div>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">${escHtml(c.title)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${escHtml(c.desc)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="deleteCard('${tab.id}', ${idx})" title="Delete Card"
+              class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs font-semibold transition inline-flex items-center gap-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            <button type="button" onclick="openCardModal('${tab.id}', ${idx})"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-semibold transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-pen"></i> Edit Card
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    return;
+  }
+
+  const data = USECASE_TABS[selectedTabId];
+  if (!data) {
+    if (addBtn) addBtn.classList.add('hidden');
+    return;
+  }
+  if (addBtn) addBtn.classList.remove('hidden');
+  if (heading) heading.textContent = data.tab_title;
+
+  if (!data.cards || data.cards.length === 0) {
+    grid.innerHTML = `<div class="md:col-span-3 py-8 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">No cards yet. Click "Add New Card" to create one.</div>`;
+    return;
+  }
+
+  grid.innerHTML = data.cards.map((c, idx) => {
+    const boxCls = colorClassesFor(c.color);
+    return `
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl border ${boxCls} flex items-center justify-center text-lg">
+              <i class="${escHtml(c.icon || 'fa-solid fa-star')}"></i>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600 uppercase">${c.badge ? escHtml(c.badge) : 'Card ' + (idx + 1)}</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900 mb-1.5">${escHtml(c.title)}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">${escHtml(c.desc)}</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button type="button" onclick="deleteCard('${data.id}', ${idx})" title="Delete Card"
+            class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs font-semibold transition inline-flex items-center gap-1">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+          <button type="button" onclick="openCardModal('${data.id}', ${idx})"
+            class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-semibold transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-pen"></i> Edit Card ${idx + 1}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setTabIcon(ic) {
+  document.getElementById('tm_icon').value = ic;
+  document.getElementById('tm_icon_preview').className = ic;
+}
+
+function openTabModal(tabId = null) {
+  if (tabId && USECASE_TABS[tabId]) {
+    const d = USECASE_TABS[tabId];
+    document.getElementById('tabModalTitle').innerHTML = '<i class="fa-solid fa-pen text-indigo-600"></i><span>Edit Audience Tab</span>';
+    document.getElementById('tm_id').value = d.id;
+    document.getElementById('tm_title').value = d.tab_title;
+    setTabIcon(d.icon_class);
+    document.getElementById('tm_order').value = d.order;
+    document.getElementById('tm_active').checked = d.is_active;
+  } else {
+    document.getElementById('tabModalTitle').innerHTML = '<i class="fa-solid fa-plus text-indigo-600"></i><span>Add Audience Tab</span>';
+    document.getElementById('tm_id').value = '';
+    document.getElementById('tm_title').value = '';
+    setTabIcon('fa-solid fa-graduation-cap');
+    document.getElementById('tm_order').value = '0';
+    document.getElementById('tm_active').checked = true;
+  }
+  document.getElementById('tabModal').classList.remove('hidden');
+}
+
+function closeTabModal() {
+  document.getElementById('tabModal').classList.add('hidden');
+}
+
+async function saveTabOnly() {
+  const id = document.getElementById('tm_id').value;
+  const title = document.getElementById('tm_title').value.trim();
+  if (!title) { showToast('Please enter a tab name', 'error'); return; }
+
+  const existing = id ? USECASE_TABS[id] : null;
+  const payload = {
+    id: id || null,
+    tab_title: title,
+    icon_class: document.getElementById('tm_icon').value.trim() || 'fa-solid fa-users',
+    order: parseInt(document.getElementById('tm_order').value || '0', 10),
+    is_active: document.getElementById('tm_active').checked,
+    cards: existing ? existing.cards : [
+      { title: 'Benefit Card 1', desc: 'Describe the primary benefit.', icon: 'fa-solid fa-wand-magic-sparkles', color: 'text-fuchsia-500', badge: '', action_text: '', action_url: '' },
+      { title: 'Benefit Card 2', desc: 'Describe the second benefit.', icon: 'fa-solid fa-bolt', color: 'text-purple-500', badge: '', action_text: '', action_url: '' },
+      { title: 'Benefit Card 3', desc: 'Describe the third benefit.', icon: 'fa-solid fa-shield-halved', color: 'text-emerald-500', badge: '', action_text: '', action_url: '' }
+    ]
+  };
+
+  const res = await fetch('/axomai-content/usecases/save/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
+    body: JSON.stringify(payload),
+  });
+  const d = await res.json();
+  if (d.success) {
+    showToast(d.message || 'Tab saved!', 'success');
+    closeTabModal();
+    setTimeout(() => location.reload(), 450);
+  } else {
+    showToast(d.error || 'Failed to save tab', 'error');
+  }
+}
+
+function setCardIcon(ic) {
+  document.getElementById('cm_icon').value = ic;
+  document.getElementById('cm_icon_preview').className = ic;
+}
+
+function selectCardColor(color) {
+  document.getElementById('cm_color').value = color;
+  document.querySelectorAll('#cm_color_pills .cm-cbtn').forEach((btn) => {
+    const act = btn.getAttribute('data-color') === color;
+    btn.className = act
+      ? 'cm-cbtn px-2.5 py-2 rounded-xl bg-indigo-50 border border-indigo-500 ring-1 ring-indigo-500 text-xs font-semibold text-indigo-700 flex items-center gap-2'
+      : 'cm-cbtn px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2';
+  });
+  document.getElementById('cm_icon_box').className = `w-10 h-10 rounded-xl border ${colorClassesFor(color)} flex items-center justify-center text-base shrink-0`;
+}
+
+function openCardModal(tabId, cardIdx) {
+  const wrap = document.getElementById('cm_tab_select_wrap');
+  const sel = document.getElementById('cm_tab_select');
+  let targetTabId = tabId;
+
+  if (tabId === 'all' && cardIdx === -1) {
+    const firstKey = Object.keys(USECASE_TABS)[0];
+    if (!firstKey) { showToast('Please create an audience tab first', 'error'); return; }
+    targetTabId = sel && sel.value ? sel.value : firstKey;
+    if (wrap) wrap.classList.remove('hidden');
+  } else {
+    if (wrap) wrap.classList.add('hidden');
+  }
+
+  const d = USECASE_TABS[targetTabId];
+  if (!d) { showToast('Please select an audience tab first', 'error'); return; }
+  document.getElementById('cm_tab_id').value = targetTabId;
+  document.getElementById('cm_card_idx').value = cardIdx;
+
+  if (cardIdx === -1) {
+    document.getElementById('cardModalTitle').innerHTML = `<i class="fa-solid fa-plus text-indigo-600"></i><span>Add New Card${tabId === 'all' ? '' : ' — ' + escHtml(d.tab_title)}</span>`;
+    document.getElementById('cm_title').value = '';
+    document.getElementById('cm_badge').value = '';
+    document.getElementById('cm_desc').value = '';
+    document.getElementById('cm_action_text').value = '';
+    document.getElementById('cm_action_url').value = '';
+    setCardIcon('fa-solid fa-wand-magic-sparkles');
+    selectCardColor('text-fuchsia-500');
+  } else {
+    const c = d.cards[cardIdx];
+    if (!c) return;
+    document.getElementById('cardModalTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-indigo-600"></i><span>Edit Card ${cardIdx + 1} — ${escHtml(d.tab_title)}</span>`;
+    document.getElementById('cm_title').value = c.title || '';
+    document.getElementById('cm_badge').value = c.badge || '';
+    document.getElementById('cm_desc').value = c.desc || '';
+    document.getElementById('cm_action_text').value = c.action_text || '';
+    document.getElementById('cm_action_url').value = c.action_url || '';
+    setCardIcon(c.icon || 'fa-solid fa-wand-magic-sparkles');
+    selectCardColor(c.color || 'text-fuchsia-500');
+  }
+  document.getElementById('cardModal').classList.remove('hidden');
+}
+
+function closeCardModal() {
+  document.getElementById('cardModal').classList.add('hidden');
+}
+
+async function saveCardOnly() {
+  const tabId = document.getElementById('cm_tab_id').value;
+  const cardIdx = parseInt(document.getElementById('cm_card_idx').value, 10);
+  const title = document.getElementById('cm_title').value.trim();
+  if (!title) { showToast('Please enter a card title', 'error'); return; }
+
+  const d = USECASE_TABS[tabId];
+  if (!d) return;
+  const updatedCards = [...d.cards];
+  const cardObj = {
+    title,
+    badge: document.getElementById('cm_badge').value.trim(),
+    desc: document.getElementById('cm_desc').value.trim(),
+    icon: document.getElementById('cm_icon').value.trim() || 'fa-solid fa-wand-magic-sparkles',
+    color: document.getElementById('cm_color').value,
+    action_text: document.getElementById('cm_action_text').value.trim(),
+    action_url: document.getElementById('cm_action_url').value.trim(),
+  };
+
+  if (cardIdx === -1) updatedCards.push(cardObj);
+  else updatedCards[cardIdx] = cardObj;
+
+  const res = await fetch('/axomai-content/usecases/save/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
+    body: JSON.stringify({
+      id: d.id,
+      tab_title: d.tab_title,
+      icon_class: d.icon_class,
+      order: d.order,
+      is_active: d.is_active,
+      cards: updatedCards,
+    }),
+  });
+  const resp = await res.json();
+  if (resp.success) {
+    showToast(cardIdx === -1 ? 'New card added!' : 'Benefit card updated!', 'success');
+    closeCardModal();
+    setTimeout(() => location.reload(), 450);
+  } else {
+    showToast(resp.error || 'Failed to save card', 'error');
+  }
+}
+
+async function deleteCard(tabId, cardIdx) {
+  const d = USECASE_TABS[tabId];
+  if (!d) return;
+  if (d.cards.length <= 1) {
+    showToast('At least one card is required per tab.', 'error');
+    return;
+  }
+  if (!confirm(`Delete "${d.cards[cardIdx].title}"?`)) return;
+  const updatedCards = d.cards.filter((_, i) => i !== cardIdx);
+  const res = await fetch('/axomai-content/usecases/save/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
+    body: JSON.stringify({
+      id: d.id,
+      tab_title: d.tab_title,
+      icon_class: d.icon_class,
+      order: d.order,
+      is_active: d.is_active,
+      cards: updatedCards,
+    }),
+  });
+  const resp = await res.json();
+  if (resp.success) {
+    showToast('Card deleted.', 'success');
+    setTimeout(() => location.reload(), 450);
+  } else {
+    showToast(resp.error || 'Failed to delete card', 'error');
+  }
+}
+
 async function saveUseCasesHeader() {
   const payload = {
     usecases_badge: document.getElementById('uc_badge').value,
@@ -315,7 +662,6 @@ async function saveUseCasesHeader() {
     usecases_subheading: document.getElementById('uc_subheading').value,
     usecases_section_active: document.getElementById('uc_sec_active').checked
   };
-
   try {
     const res = await fetch('/axomai-content/usecases/header/save/', {
       method: 'POST',
@@ -323,157 +669,10 @@ async function saveUseCasesHeader() {
       body: JSON.stringify(payload)
     });
     const data = await res.json();
-    if (data.success) {
-      showToast(data.message, 'success');
-    } else {
-      showToast(data.error || 'Failed to save header', 'error');
-    }
+    if (data.success) showToast(data.message, 'success');
+    else showToast(data.error || 'Failed to save header', 'error');
   } catch (err) {
     showToast('Network error while saving header', 'error');
-  }
-}
-
-function syncTabIcon(iconClass) {
-  const clean = (iconClass || 'fa-solid fa-graduation-cap').trim();
-  document.getElementById('modal_uicon').value = clean;
-  const iconEl = document.getElementById('tabIconPreviewI');
-  if (iconEl) iconEl.className = clean;
-  
-  document.querySelectorAll('#tabIconChips .tab-chip').forEach(chip => {
-    if (chip.getAttribute('data-icon') === clean) {
-      chip.classList.add('bg-fuchsia-600/30', 'border-fuchsia-500', 'text-fuchsia-200', 'ring-1', 'ring-fuchsia-500');
-      chip.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-300');
-    } else {
-      chip.classList.remove('bg-fuchsia-600/30', 'border-fuchsia-500', 'text-fuchsia-200', 'ring-1', 'ring-fuchsia-500');
-      chip.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-300');
-    }
-  });
-}
-
-function selectTabIcon(iconClass) {
-  syncTabIcon(iconClass);
-}
-
-function onTabIconChange(val) {
-  syncTabIcon(val);
-}
-
-function openUseCaseModal() {
-  document.getElementById('ucModalTitle').innerHTML = '<i class="fa-solid fa-plus text-fuchsia-400"></i> <span>Add Audience Tab</span>';
-  document.getElementById('modal_uid').value = '';
-  document.getElementById('modal_utitle').value = '';
-  syncTabIcon('fa-solid fa-graduation-cap');
-  document.getElementById('modal_uorder').value = '0';
-  document.getElementById('modal_uactive').checked = true;
-
-  document.getElementById('modal_c1_title').value = '';
-  document.getElementById('modal_c1_desc').value = '';
-  document.getElementById('modal_c1_icon').value = 'fa-solid fa-graduation-cap';
-
-  document.getElementById('modal_c2_title').value = '';
-  document.getElementById('modal_c2_desc').value = '';
-  document.getElementById('modal_c2_icon').value = 'fa-solid fa-file-pdf';
-
-  document.getElementById('modal_c3_title').value = '';
-  document.getElementById('modal_c3_desc').value = '';
-  document.getElementById('modal_c3_icon').value = 'fa-solid fa-pen-nib';
-
-  document.body.style.overflow = 'hidden';
-  document.getElementById('usecaseModal').classList.remove('hidden');
-}
-
-function onEditUseCaseClick(btn) {
-  const id = btn.getAttribute('data-id');
-  const title = btn.getAttribute('data-title') || '';
-  const icon = btn.getAttribute('data-icon') || 'fa-solid fa-graduation-cap';
-  const order = parseInt(btn.getAttribute('data-order')) || 0;
-  const active = btn.getAttribute('data-active') === 'true';
-
-  document.getElementById('ucModalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-fuchsia-400"></i> <span>Edit Audience Tab</span>';
-  document.getElementById('modal_uid').value = id;
-  document.getElementById('modal_utitle').value = title;
-  syncTabIcon(icon);
-  document.getElementById('modal_uorder').value = order;
-  document.getElementById('modal_uactive').checked = active;
-
-  document.getElementById('modal_c1_title').value = btn.getAttribute('data-c1-title') || '';
-  document.getElementById('modal_c1_desc').value = btn.getAttribute('data-c1-desc') || '';
-  document.getElementById('modal_c1_icon').value = btn.getAttribute('data-c1-icon') || 'fa-solid fa-graduation-cap';
-
-  document.getElementById('modal_c2_title').value = btn.getAttribute('data-c2-title') || '';
-  document.getElementById('modal_c2_desc').value = btn.getAttribute('data-c2-desc') || '';
-  document.getElementById('modal_c2_icon').value = btn.getAttribute('data-c2-icon') || 'fa-solid fa-file-pdf';
-
-  document.getElementById('modal_c3_title').value = btn.getAttribute('data-c3-title') || '';
-  document.getElementById('modal_c3_desc').value = btn.getAttribute('data-c3-desc') || '';
-  document.getElementById('modal_c3_icon').value = btn.getAttribute('data-c3-icon') || 'fa-solid fa-pen-nib';
-
-  document.body.style.overflow = 'hidden';
-  document.getElementById('usecaseModal').classList.remove('hidden');
-}
-
-function closeUseCaseModal() {
-  document.body.style.overflow = '';
-  document.getElementById('usecaseModal').classList.add('hidden');
-}
-
-function onModalBackdropClick(e) {
-  if (e.target && e.target.id === 'usecaseModal') {
-    closeUseCaseModal();
-  }
-}
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    closeUseCaseModal();
-  }
-});
-
-async function submitUseCase() {
-  const title = document.getElementById('modal_utitle').value.trim();
-  if (!title) {
-    showToast('Please enter an audience tab title (e.g. Students)', 'error');
-    return;
-  }
-
-  const payload = {
-    id: document.getElementById('modal_uid').value || null,
-    tab_title: title,
-    icon_class: document.getElementById('modal_uicon').value.trim() || 'fa-solid fa-graduation-cap',
-    order: parseInt(document.getElementById('modal_uorder').value || 0),
-    is_active: document.getElementById('modal_uactive').checked,
-
-    card_1_title: document.getElementById('modal_c1_title').value.trim(),
-    card_1_desc: document.getElementById('modal_c1_desc').value.trim(),
-    card_1_icon: document.getElementById('modal_c1_icon').value.trim() || 'fa-solid fa-graduation-cap',
-    card_1_color: 'text-fuchsia-400',
-
-    card_2_title: document.getElementById('modal_c2_title').value.trim(),
-    card_2_desc: document.getElementById('modal_c2_desc').value.trim(),
-    card_2_icon: document.getElementById('modal_c2_icon').value.trim() || 'fa-solid fa-file-pdf',
-    card_2_color: 'text-purple-400',
-
-    card_3_title: document.getElementById('modal_c3_title').value.trim(),
-    card_3_desc: document.getElementById('modal_c3_desc').value.trim(),
-    card_3_icon: document.getElementById('modal_c3_icon').value.trim() || 'fa-solid fa-pen-nib',
-    card_3_color: 'text-pink-400'
-  };
-
-  try {
-    const res = await fetch('/axomai-content/usecases/save/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (data.success) {
-      showToast(data.message, 'success');
-      setTimeout(() => location.reload(), 450);
-    } else {
-      showToast(data.error || 'Failed to save', 'error');
-    }
-  } catch (err) {
-    showToast('Network error', 'error');
   }
 }
 
@@ -495,5 +694,18 @@ async function deleteUseCase(id) {
     showToast('Error deleting audience tab', 'error');
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  let initialId = null;
+  try {
+    const saved = sessionStorage.getItem('uc_selected_tab');
+    if (saved === 'all' || (saved && USECASE_TABS[saved])) initialId = saved;
+  } catch (e) {}
+  if (!initialId) {
+    const firstPill = document.querySelector('#audienceTabsBar .uc-tab-pill');
+    if (firstPill) initialId = firstPill.getAttribute('data-tab-id');
+  }
+  if (initialId) selectAudienceTab(initialId);
+});
 </script>
 {% endblock %}

@@ -23,9 +23,9 @@ export const PRIVACY_POLICY_METADATA = {
   organization: 'Axom AI (AI Axom)',
   entityType: 'Data Fiduciary under India Digital Personal Data Protection (DPDP) Act 2023',
   headquarters: 'Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001)',
-  dpoEmail: 'support@aiaxom.co.in',
+  dpoEmail: 'support@axomai.co.in',
   grievanceOfficer: 'Samarjit Kashyap',
-  grievanceEmail: 'samarjitkashyp@aiaxom.co.in',
+  grievanceEmail: 'samarjitkashyp@axomai.co.in',
 };
 
 export const PRIVACY_SECTIONS: PrivacySection[] = [
@@ -34,7 +34,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     title: '1. Introduction & Scope',
     shortTitle: 'Introduction',
     content: [
-      'Welcome to Axom AI ("Axom AI", "we", "us", or "our"), Assam’s premier indigenous Artificial Intelligence platform, accessible via https://aiaxom.co.in and https://chat.aiaxom.co.in. We are deeply committed to safeguarding the privacy, confidentiality, and fundamental data rights of every user who accesses our web applications, AI chat assistants, neural translation systems, and document processing utilities.',
+      'Welcome to Axom AI ("Axom AI", "we", "us", or "our"), Assam’s premier indigenous Artificial Intelligence platform, accessible via https://axomai.co.in and https://chat.axomai.co.in. We are deeply committed to safeguarding the privacy, confidentiality, and fundamental data rights of every user who accesses our web applications, AI chat assistants, neural translation systems, and document processing utilities.',
       'This Privacy Policy transparently sets forth the categories of personal and non-personal data we collect, how that data is processed, the technical measures we employ to secure it, and how you may exercise your statutory rights under the Digital Personal Data Protection (DPDP) Act 2023 of India, the Information Technology Act 2000, and applicable global privacy frameworks.',
       'By creating an account, browsing our website, uploading files, or engaging in conversations with our AI models, you acknowledge having read and understood the practices described herein.',
     ],
@@ -53,8 +53,8 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
         paragraphs: [
           'Organization: Axom AI (AI Axom)',
           'Physical Address: Guwahati, Kamrup Metropolitan, Assam, India — PIN 781001',
-          'Data Protection Officer Email: support@aiaxom.co.in',
-          'Grievance Redressal Officer: Samarjit Kashyap (samarjitkashyp@aiaxom.co.in)',
+          'Data Protection Officer Email: support@axomai.co.in',
+          'Grievance Redressal Officer: Samarjit Kashyap (samarjitkashyp@axomai.co.in)',
           'Statutory Response SLA: Within 48 hours acknowledging receipt; full resolution within 15 business days.',
         ],
       },
@@ -217,7 +217,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
           'Right to Erasure / Deletion: You can request the complete deletion of your account, chat logs, and personal profile data.',
           'Right of Grievance Redressal: You have the right to register a grievance with our Data Protection Officer regarding the processing of your data.',
           'Right to Nominate: In the event of death or incapacity, you may nominate an individual to exercise your data rights.',
-          'How to Exercise: Submit your request directly to support@aiaxom.co.in or use the Data Deletion form on this page. We process verified requests within statutory time limits without fee.',
+          'How to Exercise: Submit your request directly to support@axomai.co.in or use the Data Deletion form on this page. We process verified requests within statutory time limits without fee.',
         ],
       },
     ],
@@ -247,7 +247,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     shortTitle: "Children's Privacy",
     content: [
       'Axom AI is designed for students, professionals, writers, and businesses. We do not knowingly collect personal data from children under the age of 18 without verifiable parental or institutional consent, in strict compliance with Section 9 of India’s DPDP Act 2023.',
-      'If you believe that a minor has provided us with personal data without proper consent, please notify support@aiaxom.co.in immediately and we will promptly take steps to delete such records.',
+      'If you believe that a minor has provided us with personal data without proper consent, please notify support@axomai.co.in immediately and we will promptly take steps to delete such records.',
     ],
   },
   {
@@ -275,8 +275,8 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
       'If you have any questions, clarifications, or complaints regarding this Privacy Policy or wish to lodge a formal grievance under the DPDP Act 2023, please reach out to:',
       'Data Protection & Grievance Desk, Axom AI',
       'Address: Guwahati, Kamrup Metropolitan, Assam, India — PIN 781001',
-      'Email: support@aiaxom.co.in',
-      'Escalations: samarjitkashyp@aiaxom.co.in (Founder & Lead Engineer)',
+      'Email: support@axomai.co.in',
+      'Escalations: samarjitkashyp@axomai.co.in (Founder & Lead Engineer)',
       'We pledge to respond to all inquiries within 48 hours and work with you to resolve any privacy concerns promptly.',
     ],
   },
@@ -317,7 +317,7 @@ export const PRIVACY_FAQS: PrivacyFaq[] = [
     id: 'how-to-delete-data',
     question: 'Can I delete my Axom AI data or request account erasure?',
     answer:
-      'Yes. You have full control over your data. You can delete individual chat conversations directly from the chat sidebar, or submit an account deletion request by emailing support@aiaxom.co.in or using the Data Deletion request form on this page. All personal identifiers will be permanently removed.',
+      'Yes. You have full control over your data. You can delete individual chat conversations directly from the chat sidebar, or submit an account deletion request by emailing support@axomai.co.in or using the Data Deletion request form on this page. All personal identifiers will be permanently removed.',
   },
   {
     id: 'third-party-sharing',
@@ -341,6 +341,6 @@ export const PRIVACY_FAQS: PrivacyFaq[] = [
     id: 'how-to-contact-privacy',
     question: 'How can I contact Axom AI regarding privacy concerns or grievances?',
     answer:
-      'You can reach our Data Protection & Grievance Desk by emailing support@aiaxom.co.in or contacting Grievance Officer Samarjit Kashyap at samarjitkashyp@aiaxom.co.in. We acknowledge grievances within 48 hours and provide resolution within statutory timelines.',
+      'You can reach our Data Protection & Grievance Desk by emailing support@axomai.co.in or contacting Grievance Officer Samarjit Kashyap at samarjitkashyp@axomai.co.in. We acknowledge grievances within 48 hours and provide resolution within statutory timelines.',
   },
 ];

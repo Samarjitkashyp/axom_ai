@@ -13,11 +13,11 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='aboutpageconfig',
             name='og_image_url',
-            field=models.CharField(default='https://aiaxom.co.in/static/dist/hero/assam.avif', max_length=500),
+            field=models.CharField(default='https://axomai.co.in/static/dist/hero/assam.avif', max_length=500),
         ),
         migrations.AddField(
             model_name='faqpageconfig',
             name='og_image_url',
-            field=models.CharField(default='https://aiaxom.co.in/static/dist/hero/assam.avif', max_length=500),
+            field=models.CharField(default='https://axomai.co.in/static/dist/hero/assam.avif', max_length=500),
         ),
     ]

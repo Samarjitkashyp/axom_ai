@@ -6,7 +6,7 @@ export const toolData: ToolPageData = {
   slug: 'chat-with-pdf',
   metaTitle: 'Chat with PDF - Ask Questions & Get AI Answers from Any PDF | Axom AI',
   metaDescription: 'Chat with any PDF document using AI. Ask questions, get instant answers, summarize content, and extract insights. Supports English, Assamese & Hindi. Free, no signup.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/chat-with-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/chat-with-pdf',
   keywords: [
     'chat with pdf', 'ask questions from pdf', 'pdf ai chat', 'pdf question answering',
     'talk to pdf', 'ai pdf reader', 'pdf chatbot', 'chat with document', 'pdf qa tool',

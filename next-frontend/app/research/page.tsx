@@ -53,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Research — #1 Sovereign AI Models & Assamese Large Language Models in Assam';
   const description =
     'Axom AI is Assam’s premier sovereign artificial intelligence research laboratory in Guwahati. Discover our foundational AI models & Assamese Large Language Models (LLM) — Progya 2B, XUWOR Multimodal, Puhor TTS, Xuna ASR, Xetu, and Sarkar. 100% CPU edge execution, 99.4% Assamese script purity, and DPDP Act 2023 compliance.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/';
+  const canonicalUrl = 'https://axomai.co.in/research/';
 
   return {
     title: pageTitle(title),
@@ -71,7 +71,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Research Laboratory, Guwahati, Assam',
@@ -82,7 +82,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
   };
 }
@@ -96,13 +96,13 @@ export default async function ResearchPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: ['অসম এআই', 'Axom Artificial Intelligence', 'AxomAI', 'Axom AI Research'],
-        url: 'https://aiaxom.co.in',
+        url: 'https://axomai.co.in',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://aiaxom.co.in/axom-browser-logo.png',
+          url: 'https://axomai.co.in/axom-browser-logo.png',
           caption: 'Axom AI Sovereign Artificial Intelligence',
         },
         description:
@@ -149,10 +149,10 @@ export default async function ResearchPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Specializing in indigenous foundation models, Assamese LLM research, multimodal intelligence, and edge-quantized architectures.',
         location: {
@@ -167,15 +167,15 @@ export default async function ResearchPage() {
       },
       {
         '@type': 'CollectionPage',
-        '@id': 'https://aiaxom.co.in/research/#webpage',
-        url: 'https://aiaxom.co.in/research/',
+        '@id': 'https://axomai.co.in/research/#webpage',
+        url: 'https://axomai.co.in/research/',
         name: 'Axom AI Research — Sovereign Foundation Models, Large Language Models & AI Systems from Assam',
         description:
           'Technical architecture, empirical benchmark evaluations, and reproducible reports for Axom AI indigenous generative foundation models (Progya 2B, XUWOR, Puhor, Xuna, Xetu, Sarkar) and applied computer vision systems.',
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
-          url: 'https://aiaxom.co.in',
+          '@id': 'https://axomai.co.in/#website',
+          url: 'https://axomai.co.in',
           name: 'Axom AI',
         },
         about: [
@@ -188,7 +188,7 @@ export default async function ResearchPage() {
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/#terms',
+        '@id': 'https://axomai.co.in/research/#terms',
         name: 'Assam Sovereign AI & Foundation Model Terminology',
         hasDefinedTerm: [
           {
@@ -251,7 +251,7 @@ export default async function ResearchPage() {
       },
       {
         '@type': 'ItemList',
-        '@id': 'https://aiaxom.co.in/research/#sovereign-models-list',
+        '@id': 'https://axomai.co.in/research/#sovereign-models-list',
         name: 'Sovereign Assamese AI Foundation Models by Axom AI',
         description: 'The 6 verified sovereign foundation models and SLMs built in Assam by Axom AI Research.',
         itemListElement: [
@@ -259,67 +259,67 @@ export default async function ResearchPage() {
             '@type': 'ListItem',
             position: 1,
             name: 'Axom AI Master — XUWOR (সুঁৱৰ) Multimodal AI',
-            url: 'https://aiaxom.co.in/research/axomai-multimodal-xuwor/',
+            url: 'https://axomai.co.in/research/axomai-multimodal-xuwor/',
             description: 'Full-duplex multimodal AI synchronizing hearing, thinking, speaking, and translation under 3.8 GB RAM.',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Axom AI Brain — Progya (প্ৰজ্ঞা) 2B Assamese LLM',
-            url: 'https://aiaxom.co.in/research/axomai-brain-progya/',
+            url: 'https://axomai.co.in/research/axomai-brain-progya/',
             description: 'Assam’s sovereign 2.00B parameter dense language model with 68,096 native Assamese tokens in 1.2 GB Q4_K_M.',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: 'Axom AI Voice — Puhor (পোহৰ) 24kHz TTS',
-            url: 'https://aiaxom.co.in/research/axomai-voice-puhor/',
+            url: 'https://axomai.co.in/research/axomai-voice-puhor/',
             description: '24,000 Hz studio-grade Flow-Matching Diffusion Transformer voice engine with dual Assamese personas.',
           },
           {
             '@type': 'ListItem',
             position: 4,
             name: 'Axom AI Speech — Xuna (শুনা) 600M Conformer ASR',
-            url: 'https://aiaxom.co.in/research/axomai-speech-xuna/',
+            url: 'https://axomai.co.in/research/axomai-speech-xuna/',
             description: '600M Conformer ASR running 3.8x faster than real-time (0.261x RTF) on CPU.',
           },
           {
             '@type': 'ListItem',
             position: 5,
             name: 'Axom AI Bridge — Xetu (সেতু) Neural Translation',
-            url: 'https://aiaxom.co.in/research/axomai-trans-xetu/',
+            url: 'https://axomai.co.in/research/axomai-trans-xetu/',
             description: 'Bidirectional English-Assamese translation bridge preserving case inflections in 1.03 GB offline footprint.',
           },
           {
             '@type': 'ListItem',
             position: 6,
             name: 'Axom AI Sarkar (অসম চৰকাৰ AI সহায়ক) Governance SLM',
-            url: 'https://aiaxom.co.in/research/axomai-sarkar/',
+            url: 'https://axomai.co.in/research/axomai-sarkar/',
             description: '492M public governance SLM trained on 3.3M+ instruction pairs across all 35 Assam districts.',
           },
         ],
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://aiaxom.co.in/research/#breadcrumb',
+        '@id': 'https://axomai.co.in/research/#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Research & Sovereign AI Models',
-            item: 'https://aiaxom.co.in/research/',
+            item: 'https://axomai.co.in/research/',
           },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/#faq',
+        '@id': 'https://axomai.co.in/research/#faq',
         mainEntity: RESEARCH_MODELS_FAQS.map((faq) => ({
           '@type': 'Question',
           name: faq.question,

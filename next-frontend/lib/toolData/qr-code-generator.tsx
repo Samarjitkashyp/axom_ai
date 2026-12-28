@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'QR Code Generator Free — URL, WiFi, UPI, vCard, WhatsApp QR Maker | Axom AI',
   metaDescription:
     'Generate QR codes from URLs, text, WiFi, UPI, vCard, WhatsApp — customize colors, add logos, download PNG/SVG. Free, no signup. Powered by Axom AI — India\'s sovereign AI platform.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/qr-code-generator',
+  canonicalUrl: 'https://axomai.co.in/tools/qr-code-generator',
   keywords: [
     'qr code generator', 'free qr code maker', 'qr code creator', 'create qr code online',
     'qr code generator free', 'custom qr code', 'qr code with logo', 'qr code with color',

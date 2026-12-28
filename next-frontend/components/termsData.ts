@@ -23,9 +23,9 @@ export const TERMS_METADATA = {
   organization: 'Axom AI (AI Axom)',
   entityType: 'Indian Artificial Intelligence & Document Processing Platform',
   headquarters: 'Guwahati, Kamrup Metropolitan, Assam, India (PIN 781001)',
-  legalEmail: 'support@aiaxom.co.in',
+  legalEmail: 'support@axomai.co.in',
   grievanceOfficer: 'Samarjit Kashyap',
-  grievanceEmail: 'samarjitkashyp@aiaxom.co.in',
+  grievanceEmail: 'samarjitkashyp@axomai.co.in',
 };
 
 export const TERMS_SECTIONS: TermsSection[] = [
@@ -34,7 +34,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     title: '1. Acceptance of Terms & Legal Binding',
     shortTitle: 'Acceptance of Terms',
     content: [
-      'Welcome to Axom AI ("Axom AI", "Platform", "we", "us", or "our"), Assam’s premier sovereign Artificial Intelligence and intelligent document processing platform, accessible via https://aiaxom.co.in and https://chat.aiaxom.co.in.',
+      'Welcome to Axom AI ("Axom AI", "Platform", "we", "us", or "our"), Assam’s premier sovereign Artificial Intelligence and intelligent document processing platform, accessible via https://axomai.co.in and https://chat.axomai.co.in.',
       'These Terms of Service ("Terms", "Agreement") constitute a legally binding agreement between you ("User", "you", or "your") and Axom AI regarding your access to and use of our web applications, generative AI chat assistants, neural translation systems, OCR pipelines, REST APIs, and document conversion utilities.',
       'By creating an account, browsing our website, uploading files, or submitting prompts to our AI models, you unequivocally agree to be bound by these Terms, our Privacy Policy, and all applicable statutory regulations under the laws of India. If you do not agree to these Terms, you must immediately discontinue using all Axom AI services.',
     ],
@@ -69,7 +69,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     content: [
       'You are solely responsible for maintaining the confidentiality and security of your account credentials, including passwords, session tokens, and authorized third-party OAuth permissions.',
       'You accept full accountability for all activities, prompts submitted, file uploads, and commercial actions that take place under your account credentials.',
-      'If you suspect any unauthorized access, security breach, or compromised credentials, you must notify Axom AI immediately at support@aiaxom.co.in. Axom AI is not liable for losses or damages arising from your failure to safeguard your account credentials.',
+      'If you suspect any unauthorized access, security breach, or compromised credentials, you must notify Axom AI immediately at support@axomai.co.in. Axom AI is not liable for losses or damages arising from your failure to safeguard your account credentials.',
     ],
   },
   {
@@ -181,7 +181,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
       {
         subtitle: 'A. Transparent Pricing & Indian Rupee (INR ₹) Billing',
         paragraphs: [
-          'All published prices are denominated in Indian Rupees (INR ₹) and clearly displayed on our dedicated Pricing Page (https://aiaxom.co.in/pricing).',
+          'All published prices are denominated in Indian Rupees (INR ₹) and clearly displayed on our dedicated Pricing Page (https://axomai.co.in/pricing).',
           'Payments are securely processed via Razorpay (PCI-DSS Level 1 compliant). We support UPI (Google Pay, PhonePe, Paytm, BHIM), RuPay, Visa, MasterCard, and NetBanking across 50+ Indian banks.',
         ],
       },
@@ -204,14 +204,14 @@ export const TERMS_SECTIONS: TermsSection[] = [
       {
         subtitle: 'A. Self-Serve Subscription Cancellation',
         paragraphs: [
-          'You may cancel recurring subscriptions at any time directly through your account dashboard or by emailing support@aiaxom.co.in. Upon cancellation, your account retains premium privileges until the conclusion of the active prepaid billing cycle, after which it smoothly reverts to the Free tier.',
+          'You may cancel recurring subscriptions at any time directly through your account dashboard or by emailing support@axomai.co.in. Upon cancellation, your account retains premium privileges until the conclusion of the active prepaid billing cycle, after which it smoothly reverts to the Free tier.',
         ],
       },
       {
         subtitle: 'B. Refund Policy',
         paragraphs: [
           'Because Axom AI incurs real-time compute GPU and LLM token processing costs upon usage, payments are generally non-refundable once model tokens or conversion tools have been substantially consumed.',
-          'However, if you experience billing errors, double-charges, or catastrophic platform outages preventing usage within 48 hours of subscription renewal, contact support@aiaxom.co.in for an expedited review and refund resolution.',
+          'However, if you experience billing errors, double-charges, or catastrophic platform outages preventing usage within 48 hours of subscription renewal, contact support@axomai.co.in for an expedited review and refund resolution.',
         ],
       },
     ],
@@ -267,7 +267,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     content: [
       'These Terms of Service and any contractual or non-contractual disputes arising out of or related to your use of Axom AI shall be governed by and construed in accordance with the laws of India, including the Information Technology Act 2000 and the Digital Personal Data Protection (DPDP) Act 2023.',
       'Exclusive Legal Jurisdiction: You agree that any legal suit, claim, or proceeding arising out of or relating to this Agreement shall be instituted exclusively in the competent courts located in Guwahati, Kamrup Metropolitan, Assam, India. Both parties irrevocably submit to the exclusive personal jurisdiction of such courts.',
-      'Informal Dispute Resolution: Before initiating formal legal arbitration or court proceedings, you agree to engage in good-faith informal negotiations by delivering written notice to our Grievance Desk at support@aiaxom.co.in.',
+      'Informal Dispute Resolution: Before initiating formal legal arbitration or court proceedings, you agree to engage in good-faith informal negotiations by delivering written notice to our Grievance Desk at support@axomai.co.in.',
     ],
   },
 ];

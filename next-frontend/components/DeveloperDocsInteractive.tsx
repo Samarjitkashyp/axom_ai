@@ -512,7 +512,7 @@ import os
 
 # 1. Point standard OpenAI client to Axom AI Inference Gateway
 client = OpenAI(
-    base_url="https://aiaxom.co.in/v1",
+    base_url="https://axomai.co.in/v1",
     api_key=os.environ.get("AXOM_API_KEY", "${activeKeyForSnippets}")
 )
 
@@ -533,7 +533,7 @@ import os
 
 # 1. Point standard OpenAI client to Axom AI Gateway
 client = OpenAI(
-    base_url="https://aiaxom.co.in/v1",
+    base_url="https://axomai.co.in/v1",
     api_key=os.environ.get("AXOM_API_KEY", "${activeKeyForSnippets}")
 )
 
@@ -552,7 +552,7 @@ print("Assamese speech synthesized successfully!")`;
 import os
 
 # 1. Translate English to natural Assamese using Xetu 200M Neural Bridge
-url = "https://aiaxom.co.in/v1/translate"
+url = "https://axomai.co.in/v1/translate"
 headers = {
     "Content-Type": "application/json",
     "Authorization": f"Bearer {os.environ.get('AXOM_API_KEY', '${activeKeyForSnippets}')}"
@@ -572,7 +572,7 @@ import os
 
 # Official Axom AI Sovereign SDK Setup
 client = OpenAI(
-    base_url="https://aiaxom.co.in/v1",
+    base_url="https://axomai.co.in/v1",
     api_key=os.environ.get("AXOM_API_KEY", "${activeKeyForSnippets}")
 )
 
@@ -599,7 +599,7 @@ import fs from 'fs';
 
 // Point standard OpenAI SDK to Axom AI
 const openai = new OpenAI({
-  baseURL: 'https://aiaxom.co.in/v1',
+  baseURL: 'https://axomai.co.in/v1',
   apiKey: process.env.AXOM_API_KEY || '${activeKeyForSnippets}',
 });
 
@@ -625,21 +625,21 @@ async function main() {
 main();`;
 
   const curlSnippet = `# 1. Speech-to-Text via Xuna (POST /v1/audio/transcriptions)
-curl -X POST https://aiaxom.co.in/v1/audio/transcriptions \\
+curl -X POST https://axomai.co.in/v1/audio/transcriptions \\
   -H "Authorization: Bearer ${activeKeyForSnippets}" \\
   -F file=@speech.mp3 \\
   -F model="axomai-speech-xuna" \\
   -F language="as"
 
 # 2. Text-to-Speech via Puhor (POST /v1/audio/speech)
-curl -X POST https://aiaxom.co.in/v1/audio/speech \\
+curl -X POST https://axomai.co.in/v1/audio/speech \\
   -H "Authorization: Bearer ${activeKeyForSnippets}" \\
   -H "Content-Type: application/json" \\
   -d '{"model":"axomai-voice-puhor","input":"নমস্কাৰ অসম!","voice":"male"}' \\
   --output puhor_speech.mp3
 
 # 3. Neural Translation via Xetu (POST /v1/translate)
-curl -X POST https://aiaxom.co.in/v1/translate \\
+curl -X POST https://axomai.co.in/v1/translate \\
   -H "Authorization: Bearer ${activeKeyForSnippets}" \\
   -H "Content-Type: application/json" \\
   -d '{"model":"axomai-trans-xetu","text":"Good morning Guwahati","source_lang":"en","target_lang":"as"}'`;
@@ -680,7 +680,7 @@ import { NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  baseURL: 'https://aiaxom.co.in/v1',
+  baseURL: 'https://axomai.co.in/v1',
   apiKey: process.env.AXOM_API_KEY, // Stored safely in .env.local
 });
 
@@ -711,7 +711,7 @@ export async function POST(req: Request) {
 // PHP / Laravel / WordPress Backend Integration
 // Uses cURL to query Axom Neural Translation Bridge (Xetu)
 $apiKey = getenv('AXOM_API_KEY') ?: '${activeKeyForSnippets}';
-$apiUrl = 'https://aiaxom.co.in/v1/translate';
+$apiUrl = 'https://axomai.co.in/v1/translate';
 
 $payload = json_encode([
     'text' => 'Artificial Intelligence is revolutionizing education in Assam.',
@@ -744,7 +744,7 @@ import os
 app = FastAPI()
 
 client = OpenAI(
-    base_url="https://aiaxom.co.in/v1",
+    base_url="https://axomai.co.in/v1",
     api_key=os.environ.get("AXOM_API_KEY") # Safe backend environment
 )
 
@@ -772,7 +772,7 @@ const app = express();
 app.use(express.json());
 
 const client = new OpenAI({
-  baseURL: 'https://aiaxom.co.in/v1',
+  baseURL: 'https://axomai.co.in/v1',
   apiKey: process.env.AXOM_API_KEY, // Stored safely on server
 });
 
@@ -864,7 +864,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
                   Official Developer Console
                 </div>
                 <div className="text-xl sm:text-2xl font-black text-white">
-                  user.aiaxom.co.in
+                  user.axomai.co.in
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
                   Sign in with your developer account to generate new secret keys, monitor real-time monthly usage quotas, set burst rate limits, and instantly revoke compromised keys.
@@ -872,7 +872,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
               </div>
 
               <a
-                href="https://user.aiaxom.co.in/"
+                href="https://user.axomai.co.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white font-bold text-sm shadow-xl shadow-indigo-500/25 transition-all transform active:scale-95 shrink-0"
@@ -887,7 +887,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
                 <div className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold flex items-center justify-center text-xs mb-2">1</div>
                 <div className="font-bold text-slate-900 dark:text-white text-sm">Sign In or Register</div>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">Authenticate at user.aiaxom.co.in to protect your account quota.</p>
+                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">Authenticate at user.axomai.co.in to protect your account quota.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
@@ -972,7 +972,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <strong>Demo Key Active:</strong> Strictly rate-limited to <strong>5 requests per minute per IP</strong>.
                   </span>
-                  <a href="https://user.aiaxom.co.in" target="_blank" className="font-bold underline text-indigo-600 dark:text-indigo-400 hover:text-indigo-700">
+                  <a href="https://user.axomai.co.in" target="_blank" className="font-bold underline text-indigo-600 dark:text-indigo-400 hover:text-indigo-700">
                     Get 1K Free Personal Key →
                   </a>
                 </div>
@@ -1106,7 +1106,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
 
                 <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                   <a
-                    href="https://user.aiaxom.co.in/signup/"
+                    href="https://user.axomai.co.in/signup/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-xs transition gap-2"
@@ -1186,7 +1186,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
 
                 <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                   <a
-                    href="https://user.aiaxom.co.in/login/?next=/subscription/"
+                    href="https://user.axomai.co.in/login/?next=/subscription/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition gap-2"
@@ -1271,7 +1271,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
 
                 <div className="mt-6 pt-4 border-t border-indigo-200 dark:border-indigo-800/60">
                   <a
-                    href="https://user.aiaxom.co.in/login/?next=/subscription/"
+                    href="https://user.axomai.co.in/login/?next=/subscription/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs shadow-md shadow-indigo-500/25 transition gap-2"
@@ -1351,7 +1351,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
 
                 <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                   <a
-                    href="https://user.aiaxom.co.in/login/?next=/subscription/"
+                    href="https://user.axomai.co.in/login/?next=/subscription/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition gap-2"
@@ -1381,7 +1381,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
               </div>
               <div className="flex items-center gap-2.5 shrink-0">
                 <a
-                  href="https://user.aiaxom.co.in/login/?next=/subscription/"
+                  href="https://user.axomai.co.in/login/?next=/subscription/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
@@ -1390,7 +1390,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
                   <ExternalLink size={12} />
                 </a>
                 <a
-                  href="https://user.aiaxom.co.in/signup/?next=/subscription/"
+                  href="https://user.axomai.co.in/signup/?next=/subscription/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-xs border border-slate-300 dark:border-slate-700 transition flex items-center gap-1.5"
@@ -1675,7 +1675,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
               <div className="flex items-start gap-3 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
                 <Zap size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Python FastAPI &amp; Django:</strong> Leverage the official <code className="font-mono">openai</code> Python library as a drop-in replacement. Set <code className="font-mono">base_url=&quot;https://aiaxom.co.in/v1&quot;</code> and run asynchronous inference pipelines.
+                  <strong>Python FastAPI &amp; Django:</strong> Leverage the official <code className="font-mono">openai</code> Python library as a drop-in replacement. Set <code className="font-mono">base_url=&quot;https://axomai.co.in/v1&quot;</code> and run asynchronous inference pipelines.
                 </div>
               </div>
 
@@ -2566,7 +2566,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
                   POST
                 </span>
                 <code className="text-sm sm:text-base md:text-lg font-mono font-bold text-slate-900 dark:text-white break-all">
-                  https://aiaxom.co.in/v1/audio/speech
+                  https://axomai.co.in/v1/audio/speech
                 </code>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -2635,7 +2635,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
                   POST
                 </span>
                 <code className="text-sm sm:text-base md:text-lg font-mono font-bold text-slate-900 dark:text-white break-all">
-                  https://aiaxom.co.in/v1/audio/transcriptions
+                  https://axomai.co.in/v1/audio/transcriptions
                 </code>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -2736,7 +2736,7 @@ app.listen(3000, () => console.log('Server running on port 3000'));`;
                   POST
                 </span>
                 <code className="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white break-all">
-                  https://aiaxom.co.in/v1/translate
+                  https://axomai.co.in/v1/translate
                 </code>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300">

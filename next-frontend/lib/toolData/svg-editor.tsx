@@ -20,7 +20,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'SVG Editor Online Free — Create & Edit Vector Graphics | Axom AI',
   metaDescription:
     'Free online SVG editor. Create and edit vector graphics with shapes, text, freehand drawing, layers, zoom, grid snapping. Export as SVG, PNG, or JPG. No signup required.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/svg-editor',
+  canonicalUrl: 'https://axomai.co.in/tools/svg-editor',
   keywords: [
     'svg editor',
     'svg editor online',

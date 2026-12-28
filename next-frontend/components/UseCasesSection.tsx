@@ -109,7 +109,7 @@ const DEFAULT_PERSONAS: PersonaTab[] = [
         badge: '99.4% Script Purity',
         desc: 'Draft executive briefings, commercial tenders, and official administrative correspondence in authentic Assamese and English with zero script distortion.',
         icon: Bot,
-        action_url: 'https://chat.aiaxom.co.in/',
+        action_url: 'https://chat.axomai.co.in/',
         action_text: 'Draft Formal Memos',
         accent: 'from-fuchsia-500/20 to-pink-500/10 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/30',
       },
@@ -163,7 +163,7 @@ const DEFAULT_PERSONAS: PersonaTab[] = [
         badge: 'Autonomous AI',
         desc: 'Deploy conversational AI support bots that understand colloquial Assamese phrases and English inquiries 24/7 without embarrassing linguistic confusion.',
         icon: Bot,
-        action_url: 'https://chat.aiaxom.co.in/',
+        action_url: 'https://chat.axomai.co.in/',
         action_text: 'Deploy Support Bot',
         accent: 'from-blue-500/20 to-indigo-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30',
       },
@@ -181,7 +181,7 @@ const DEFAULT_PERSONAS: PersonaTab[] = [
         badge: 'Cultural Copywriting',
         desc: 'Create high-converting Assamese social media advertisements, festival promotional banners, and WhatsApp marketing campaigns tailored to local sentiments.',
         icon: Sparkles,
-        action_url: 'https://chat.aiaxom.co.in/',
+        action_url: 'https://chat.axomai.co.in/',
         action_text: 'Generate Marketing Copy',
         accent: 'from-fuchsia-500/20 to-pink-500/10 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/30',
       },
@@ -253,7 +253,7 @@ const DEFAULT_PERSONAS: PersonaTab[] = [
         badge: '68K Token Vocab',
         desc: 'Access the 68,096-token Assamese vocabulary and lightweight Progya / XUWOR endpoints directly via Python SDK and standard HTTP client libraries.',
         icon: Bot,
-        action_url: 'https://chat.aiaxom.co.in/',
+        action_url: 'https://chat.axomai.co.in/',
         action_text: 'Get API Credentials',
         accent: 'from-indigo-500/20 to-purple-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
       },
@@ -272,10 +272,49 @@ interface UseCasesSectionProps {
   };
 }
 
+function accentFromColor(colorStr?: string): string {
+  const c = colorStr || '';
+  if (c.includes('amber') || c.includes('orange')) return 'from-amber-500/20 to-orange-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30';
+  if (c.includes('blue') || c.includes('cyan') || c.includes('sky')) return 'from-blue-500/20 to-cyan-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30';
+  if (c.includes('emerald') || c.includes('green')) return 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+  if (c.includes('teal')) return 'from-teal-500/20 to-emerald-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30';
+  if (c.includes('purple') || c.includes('indigo')) return 'from-purple-500/20 to-indigo-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30';
+  return 'from-fuchsia-500/20 to-pink-500/10 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/30';
+}
+
 export default function UseCasesSection({ header }: UseCasesSectionProps) {
   const [activeTab, setActiveTab] = useState(0);
 
-  const current = DEFAULT_PERSONAS[activeTab] || DEFAULT_PERSONAS[0];
+  if (header && header.active === false) return null;
+
+  const cmsTabs: any[] = Array.isArray((header as any)?.tabs) && (header as any).tabs.length > 0
+    ? (header as any).tabs.map((t: any, ti: number) => {
+        const defTab = DEFAULT_PERSONAS.find((d) => d.id === t.audience_key || d.title === t.tab_title) || DEFAULT_PERSONAS[ti % DEFAULT_PERSONAS.length];
+        return {
+          id: String(t.id || t.audience_key || ti),
+          title: t.tab_title || defTab.title,
+          headline: t.headline || defTab.headline,
+          subheading: t.description || defTab.subheading,
+          icon_class: t.icon_class || '',
+          icon: defTab.icon,
+          cards: (Array.isArray(t.cards) && t.cards.length > 0 ? t.cards : defTab.cards).map((c: any, ci: number) => {
+            const defCard = defTab.cards.find((dc) => dc.title === c.title) || defTab.cards[ci % defTab.cards.length];
+            return {
+              title: c.title || defCard.title,
+              badge: c.badge || defCard?.badge || '',
+              desc: c.desc || defCard?.desc || '',
+              icon_class: c.icon || '',
+              icon: defCard?.icon || Sparkles,
+              action_url: c.action_url || defCard?.action_url || t.cta_url || '/use-cases',
+              action_text: c.action_text || defCard?.action_text || t.cta_text || 'Explore Tool',
+              accent: c.accent || (c.color ? accentFromColor(c.color) : defCard?.accent || accentFromColor('')),
+            };
+          }),
+        };
+      })
+    : DEFAULT_PERSONAS;
+
+  const current = cmsTabs[activeTab] || cmsTabs[0];
 
   return (
     <section id="usecases" className="py-20 md:py-28 relative border-t border-emerald-900/10 dark:border-white/5 bg-[#f0fdf4] dark:bg-[#0b1220]">
@@ -297,7 +336,7 @@ export default function UseCasesSection({ header }: UseCasesSectionProps) {
 
         {/* 6 Audience Persona Tab Buttons */}
         <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mb-10 sm:mb-12">
-          {DEFAULT_PERSONAS.map((tab, i) => {
+          {cmsTabs.map((tab: any, i: number) => {
             const Icon = tab.icon;
             const isActive = activeTab === i;
             return (
@@ -310,7 +349,7 @@ export default function UseCasesSection({ header }: UseCasesSectionProps) {
                     : 'bg-white/80 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-gray-300 border border-slate-300 dark:border-white/10'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                {tab.icon_class ? <i className={`${tab.icon_class} text-sm`} /> : <Icon className="w-4 h-4" />}
                 <span>{tab.title}</span>
               </button>
             );
@@ -321,7 +360,7 @@ export default function UseCasesSection({ header }: UseCasesSectionProps) {
 
         {/* 3 High-Impact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in">
-          {current.cards.map((card, idx) => {
+          {current.cards.map((card: any, idx: number) => {
             const Icon = card.icon;
             const isExternal = card.action_url.startsWith('http');
             return (
@@ -332,7 +371,7 @@ export default function UseCasesSection({ header }: UseCasesSectionProps) {
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.accent} border grid place-items-center`}>
-                      <Icon className="w-6 h-6" />
+                      {card.icon_class ? <i className={`${card.icon_class} text-lg`} /> : <Icon className="w-6 h-6" />}
                     </div>
                     {card.badge && (
                       <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[10px] uppercase font-bold tracking-wider text-slate-700 dark:text-slate-300">

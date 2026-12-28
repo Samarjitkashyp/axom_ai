@@ -112,9 +112,9 @@ export async function generateMetadata(): Promise<Metadata> {
     faqPage?.meta_description ||
     faqPage?.subheading ||
     'Get instant answers to all questions about Axom AI (Assam AI): Assamese language accuracy, AI models (Gemini, Claude, FLUX), pricing plans, UPI payments, PDF OCR, security & DPDP compliance.';
-  const canonicalUrl = 'https://aiaxom.co.in/faq/';
+  const canonicalUrl = 'https://axomai.co.in/faq/';
   const ogImage =
-    faqPage?.og_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+    faqPage?.og_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title: pageTitle(title),
@@ -197,13 +197,13 @@ export default async function FAQPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://aiaxom.co.in/',
+        item: 'https://axomai.co.in/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'FAQ',
-        item: 'https://aiaxom.co.in/faq/',
+        item: 'https://axomai.co.in/faq/',
       },
     ],
   };
@@ -214,8 +214,8 @@ export default async function FAQPage() {
     '@type': 'Organization',
     name: 'Axom AI',
     alternateName: ['AI Axom', 'Assam AI', 'অসম এআই', 'AxomAI'],
-    url: 'https://aiaxom.co.in',
-    logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+    url: 'https://axomai.co.in',
+    logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Guwahati',
@@ -226,7 +226,7 @@ export default async function FAQPage() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Support',
-      email: 'support@aiaxom.co.in',
+      email: 'support@axomai.co.in',
       availableLanguage: ['Assamese', 'English', 'Hindi'],
     },
   };

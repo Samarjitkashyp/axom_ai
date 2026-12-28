@@ -256,7 +256,7 @@
       const data = await res.json();
       if (data.success) {
         showToast(data.message, 'success');
-        result.innerHTML = `<span class="text-emerald-400">✓ ${data.message}</span> <a href="https://aiaxom.co.in/sitemap.xml" target="_blank" class="text-indigo-400 underline ml-2">View Sitemap</a>`;
+        result.innerHTML = `<span class="text-emerald-400">✓ ${data.message}</span> <a href="https://axomai.co.in/sitemap.xml" target="_blank" class="text-indigo-400 underline ml-2">View Sitemap</a>`;
       } else {
         showToast(data.error || 'Failed', 'error');
         result.innerHTML = `<span class="text-rose-400">✗ ${data.error}</span>`;

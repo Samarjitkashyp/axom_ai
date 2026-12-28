@@ -6,7 +6,7 @@ export const toolData: ToolPageData = {
   slug: 'ai-image-finder',
   metaTitle: 'AI Image Finder - Search & Download Free 4K Stock Photos | Pexels Powered | Axom AI',
   metaDescription: 'Search and download millions of free high-quality 4K stock photos powered by Pexels. No attribution required for most uses. Free, fast, no signup. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/ai-image-finder',
+  canonicalUrl: 'https://axomai.co.in/tools/ai-image-finder',
   keywords: [
     'ai image finder', 'free stock photos', 'free 4k images', 'stock photo search',
     'pexels image search', 'free images download', 'royalty free images',

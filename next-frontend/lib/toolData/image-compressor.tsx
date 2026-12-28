@@ -7,7 +7,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Image Compressor Online Free — Reduce JPG, PNG, WebP Size to 20KB, 50KB, 100KB | Axom AI',
   metaDescription:
     'Compress JPG, PNG and WebP images online for free. Reduce a photo to 20 KB, 50 KB or 100 KB for forms and portals, compress many pictures at once and download a ZIP. Pictures never leave your device. Powered by Axom AI.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/image-compressor',
+  canonicalUrl: 'https://axomai.co.in/tools/image-compressor',
   keywords: [
     'image compressor', 'compress image online', 'reduce image size', 'compress jpg', 'compress png', 'compress webp',
     'image compressor free', 'photo compressor', 'reduce photo size in kb', 'compress image to 20kb', 'compress image to 50kb',

@@ -158,14 +158,14 @@ urlpatterns = [
     # Razorpay payments
     path('api/', include('payments.urls')),
 
-    # New: Super Admin panel  (admin.aiaxom.co.in  ->  /axomai-admin/ via middleware)
+    # New: Super Admin panel  (admin.axomai.co.in  ->  /axomai-admin/ via middleware)
     path('axomai-admin/', include('superadmin.urls')),
     path('axomai-admin/models/', include('model_router.urls')),
 
-    # New: User Account panel  (user.aiaxom.co.in  ->  /axomai-user/ via middleware)
+    # New: User Account panel  (user.axomai.co.in  ->  /axomai-user/ via middleware)
     path('axomai-user/', include('userpanel.urls')),
 
-    # New: Content CMS panel  (content.aiaxom.co.in  ->  /axomai-content/ via middleware)
+    # New: Content CMS panel  (content.axomai.co.in  ->  /axomai-content/ via middleware)
     path('axomai-content/', include('contentcms.urls')),
 
     # Direct email verification fallback

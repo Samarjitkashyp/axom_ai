@@ -20,7 +20,7 @@ export const toolData: ToolPageData = {
   metaTitle: 'Sign PDF Online Free — Draw or Insert Electronic Signature | Axom AI',
   metaDescription:
     'Free online PDF signing tool. Draw or insert your electronic signature and place it anywhere on a PDF document. No signup, no watermark, privacy-first.',
-  canonicalUrl: 'https://aiaxom.co.in/tools/sign-pdf',
+  canonicalUrl: 'https://axomai.co.in/tools/sign-pdf',
   keywords: [
     'sign pdf',
     'sign pdf online',

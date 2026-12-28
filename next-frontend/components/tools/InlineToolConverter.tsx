@@ -273,7 +273,7 @@ export default function InlineToolConverter({
                   <Zap size={13} className="text-purple-400" />
                   <span>Free: <strong className="text-white">{remainingFree}/{FREE_DAILY_LIMIT}</strong> remaining today</span>
                   <span className="text-slate-500">•</span>
-                  <a href="https://chat.aiaxom.co.in/subscription" className="text-fuchsia-400 hover:text-fuchsia-300 underline font-medium flex items-center gap-1 transition">
+                  <a href="https://chat.axomai.co.in/subscription" className="text-fuchsia-400 hover:text-fuchsia-300 underline font-medium flex items-center gap-1 transition">
                     <span>Upgrade</span><ArrowRight size={11} />
                   </a>
                 </div>
@@ -310,7 +310,7 @@ export default function InlineToolConverter({
                 <AlertCircle size={18} className="text-amber-400 shrink-0" />
                 <span><strong>Daily limit reached.</strong> Upgrade for unlimited access.</span>
               </div>
-              <a href="https://chat.aiaxom.co.in/subscription" className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-fuchsia-600 text-white font-bold text-xs whitespace-nowrap shadow-md hover:scale-105 transition">
+              <a href="https://chat.axomai.co.in/subscription" className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-fuchsia-600 text-white font-bold text-xs whitespace-nowrap shadow-md hover:scale-105 transition">
                 Upgrade
               </a>
             </div>
@@ -493,7 +493,7 @@ export default function InlineToolConverter({
                 <div key={i} className="flex items-center gap-2 text-slate-300"><CheckCircle2 size={14} className="text-emerald-400 shrink-0" /><span>{t}</span></div>
               ))}
             </div>
-            <a href="https://chat.aiaxom.co.in/subscription" className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-fuchsia-600 to-purple-600 text-white font-bold text-sm shadow-xl hover:scale-[1.02] transition flex items-center justify-center gap-2">
+            <a href="https://chat.axomai.co.in/subscription" className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-fuchsia-600 to-purple-600 text-white font-bold text-sm shadow-xl hover:scale-[1.02] transition flex items-center justify-center gap-2">
               <Crown size={16} /><span>Upgrade to Premium</span>
             </a>
             <button onClick={() => setShowUpgradeModal(false)} className="w-full py-2.5 mt-2 text-xs text-slate-400 hover:text-slate-200 transition">Continue with Free</button>

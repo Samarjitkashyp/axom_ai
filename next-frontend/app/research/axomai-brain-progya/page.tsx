@@ -80,7 +80,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = 'Axom AI Progya — Sovereign 2B Assamese Large Language Model | Assam AI';
   const description =
     'Explore Axom AI Progya (প্ৰজ্ঞা), Assam\'s sovereign 2.00 Billion parameter dense Large Language Model with 68,096 native Assamese tokens trained on 6.19M verified records in 1.62 GB RAM on CPU.';
-  const canonicalUrl = 'https://aiaxom.co.in/research/axomai-brain-progya/';
+  const canonicalUrl = 'https://axomai.co.in/research/axomai-brain-progya/';
 
   return {
     title: pageTitle(title),
@@ -107,7 +107,7 @@ export async function generateMetadata(): Promise<Metadata> {
       section: 'Research',
       images: [
         {
-          url: 'https://aiaxom.co.in/research/assets/og-helmet-detection.jpg',
+          url: 'https://axomai.co.in/research/assets/og-helmet-detection.jpg',
           width: 1200,
           height: 630,
           alt: 'Axom AI Progya Sovereign Assamese Large Language Model',
@@ -118,7 +118,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://aiaxom.co.in/research/assets/og-helmet-detection.jpg'],
+      images: ['https://axomai.co.in/research/assets/og-helmet-detection.jpg'],
     },
   };
 }
@@ -185,7 +185,7 @@ export default async function AxomAiBrainProgyaPage() {
     '@graph': [
       {
         '@type': ['Organization', 'Corporation'],
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         alternateName: [
           'AxomAI',
@@ -194,9 +194,9 @@ export default async function AxomAiBrainProgyaPage() {
           'Axom AI Technologies',
           'Axom AI Assam',
         ],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/axom-browser-logo.png',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/axom-browser-logo.png',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description:
           "Axom AI is Assam's first and leading indigenous artificial intelligence company and sovereign foundation research laboratory headquartered in Guwahati. Engineering sovereign foundation models, Assamese Large Language Models (LLMs), Conformer speech recognition, DiT voice synthesis, and edge neural translation systems.",
         disambiguatingDescription:
@@ -265,10 +265,10 @@ export default async function AxomAiBrainProgyaPage() {
       },
       {
         '@type': 'ResearchOrganization',
-        '@id': 'https://aiaxom.co.in/research/#research-lab',
+        '@id': 'https://axomai.co.in/research/#research-lab',
         name: 'Axom AI Research Laboratory',
-        parentOrganization: { '@id': 'https://aiaxom.co.in/#organization' },
-        url: 'https://aiaxom.co.in/research/',
+        parentOrganization: { '@id': 'https://axomai.co.in/#organization' },
+        url: 'https://axomai.co.in/research/',
         description:
           'Official research and development laboratory of Axom AI in Guwahati, Assam. Engineering sovereign foundation models, Assamese Large Language Models, and edge architectures.',
         location: {
@@ -283,7 +283,7 @@ export default async function AxomAiBrainProgyaPage() {
       },
       {
         '@type': 'SoftwareApplication',
-        '@id': 'https://aiaxom.co.in/research/axomai-brain-progya/#software',
+        '@id': 'https://axomai.co.in/research/axomai-brain-progya/#software',
         name: 'Axom AI Brain - Progya (প্ৰজ্ঞা)',
         applicationCategory: 'NLPApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, Edge CPU, Server',
@@ -294,7 +294,7 @@ export default async function AxomAiBrainProgyaPage() {
         description:
           'Sovereign 2.00 Billion parameter dense autoregressive Large Language Model for Assam, featuring 68,096 native Assamese tokens and an 8,192 context window.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         offers: {
           '@type': 'Offer',
@@ -304,24 +304,24 @@ export default async function AxomAiBrainProgyaPage() {
       },
       {
         '@type': 'Dataset',
-        '@id': 'https://aiaxom.co.in/research/axomai-brain-progya/#dataset',
+        '@id': 'https://axomai.co.in/research/axomai-brain-progya/#dataset',
         name: 'custom-assamese-corpus',
         description:
           'Authoritative curated Assamese training corpus encompassing 6,193,137 verified records across Ahom Buranjis, Srimanta Sankardeva literature, Assam Gazette notifications, and regional agricultural circulars.',
         creator: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         inLanguage: ['as', 'en'],
         license: 'Axom AI Sovereign Proprietary License',
       },
       {
         '@type': 'TechArticle',
-        '@id': 'https://aiaxom.co.in/research/axomai-brain-progya/#article',
+        '@id': 'https://axomai.co.in/research/axomai-brain-progya/#article',
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
+          '@id': 'https://axomai.co.in/#website',
           name: 'Axom AI',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         headline:
           'Axom AI Progya — Sovereign 2B Assamese Large Language Model Built for Assam',
@@ -330,16 +330,16 @@ export default async function AxomAiBrainProgyaPage() {
         description:
           'Technical architecture, tokenizer compression benchmarks, and local CPU deployment guide for Axom AI Progya, a 2.00B parameter sovereign Assamese Large Language Model.',
         inLanguage: ['en-IN', 'as'],
-        mainEntityOfPage: 'https://aiaxom.co.in/research/axomai-brain-progya/',
+        mainEntityOfPage: 'https://axomai.co.in/research/axomai-brain-progya/',
         datePublished: '2026-11-02',
         dateModified: '2026-11-06',
         author: {
           '@type': 'Organization',
           name: 'Axom AI Team',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         publisher: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -380,7 +380,7 @@ export default async function AxomAiBrainProgyaPage() {
       },
       {
         '@type': 'DefinedTermSet',
-        '@id': 'https://aiaxom.co.in/research/axomai-brain-progya/#terms',
+        '@id': 'https://axomai.co.in/research/axomai-brain-progya/#terms',
         name: 'Assam Sovereign Large Language Model Terminology',
         hasDefinedTerm: [
           {
@@ -408,7 +408,7 @@ export default async function AxomAiBrainProgyaPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://aiaxom.co.in/research/axomai-brain-progya/#faq',
+        '@id': 'https://axomai.co.in/research/axomai-brain-progya/#faq',
         mainEntity: FAQS_DATA.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -1250,7 +1250,7 @@ export default async function AxomAiBrainProgyaPage() {
             supportTitle="Direct Support from Axom AI Research Team"
             supportDescription="Have technical questions about evaluating or fine-tuning Axom AI Progya for your organization? Our engineering team in Guwahati is here to assist."
             chatButtonText="Ask Axom AI Assistant Free"
-            chatButtonUrl="https://chat.aiaxom.co.in/"
+            chatButtonUrl="https://chat.axomai.co.in/"
             className="!py-6 sm:!py-10 !bg-transparent"
           />
 

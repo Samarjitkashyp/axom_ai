@@ -14,7 +14,7 @@
 
 <style>
   /* =========================================================
-     Modern Light Theme Styling matching aiaxom.co.in
+     Modern Light Theme Styling matching axomai.co.in
      ========================================================= */
   .light-content-card {
     background: #ffffff !important;
@@ -63,18 +63,18 @@
   }
   .flatpickr-current-month input.cur-year {
     font-weight: 700 !important;
-    color: #7c3aed !important;
+    color: #4f46e5 !important;
   }
   .flatpickr-months .flatpickr-prev-month, 
   .flatpickr-months .flatpickr-next-month {
-    fill: #7c3aed !important;
-    color: #7c3aed !important;
+    fill: #4f46e5 !important;
+    color: #4f46e5 !important;
     padding: 4px 8px !important;
     top: 4px !important;
   }
   .flatpickr-months .flatpickr-prev-month:hover svg, 
   .flatpickr-months .flatpickr-next-month:hover svg {
-    fill: #9333ea !important;
+    fill: #4338ca !important;
   }
   .flatpickr-weekdays {
     background: transparent !important;
@@ -82,7 +82,7 @@
     margin-bottom: 4px !important;
   }
   .flatpickr-weekday {
-    color: #9333ea !important;
+    color: #4f46e5 !important;
     font-weight: 700 !important;
     font-size: 10px !important;
     text-transform: uppercase !important;
@@ -110,20 +110,20 @@
     transition: all 0.15s ease !important;
   }
   .flatpickr-day:hover, .flatpickr-day:focus {
-    background: #f3e8ff !important;
-    border-color: #d8b4fe !important;
-    color: #7e22ce !important;
+    background: #eef2ff !important;
+    border-color: #c7d2fe !important;
+    color: #4338ca !important;
   }
   .flatpickr-day.selected, .flatpickr-day.selected:hover {
-    background: linear-gradient(135deg, #9333ea, #c026d3) !important;
-    border-color: #9333ea !important;
+    background: #4f46e5 !important;
+    border-color: #4f46e5 !important;
     color: #ffffff !important;
     font-weight: 700 !important;
-    box-shadow: 0 4px 14px rgba(147, 51, 234, 0.4) !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35) !important;
   }
   .flatpickr-day.today {
-    border-color: #7c3aed !important;
-    color: #7c3aed !important;
+    border-color: #4f46e5 !important;
+    color: #4f46e5 !important;
   }
   .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay {
     color: #cbd5e1 !important;
@@ -144,8 +144,8 @@
     transition: all 0.2s ease !important;
   }
   .tox-tinymce:focus-within {
-    border-color: #9333ea !important;
-    box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.12), 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12), 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important;
   }
   .tox .tox-menubar {
     background: #f8fafc !important;
@@ -173,9 +173,9 @@
     color: #0f172a !important;
   }
   .tox .tox-tbtn--enabled, .tox .tox-tbtn--active {
-    background: #f3e8ff !important;
-    color: #7e22ce !important;
-    border: 1px solid #d8b4fe !important;
+    background: #eef2ff !important;
+    color: #4338ca !important;
+    border: 1px solid #c7d2fe !important;
   }
   .tox .tox-tbtn svg {
     fill: currentColor !important;
@@ -207,7 +207,7 @@
     border-radius: 8px !important;
   }
   .tox .tox-button--primary {
-    background: linear-gradient(135deg, #9333ea, #c026d3) !important;
+    background: #4f46e5 !important;
     border: none !important;
     color: #ffffff !important;
   }
@@ -222,8 +222,8 @@
     border-radius: 6px !important;
   }
   .tox .tox-collection__item:hover, .tox .tox-collection__item--active {
-    background: #f3e8ff !important;
-    color: #7e22ce !important;
+    background: #eef2ff !important;
+    color: #4338ca !important;
   }
   .tox .tox-textfield, .tox .tox-selectfield {
     background: #ffffff !important;
@@ -239,12 +239,12 @@
 
   <!-- Top Navigation & Timestamps -->
   <div class="flex items-center justify-between">
-    <a href="/axomai-content/articles/" class="text-xs text-slate-400 hover:text-purple-400 flex items-center gap-1.5 font-semibold transition">
+    <a href="/axomai-content/articles/" class="text-xs text-slate-500 hover:text-purple-700 flex items-center gap-1.5 font-semibold transition">
       <i class="fa-solid fa-arrow-left"></i> Back to Articles List
     </a>
     {% if article %}
-    <div class="text-xs text-slate-400">
-      Last edited: <strong class="text-slate-200">{{ article.updated_at|date:"M d, Y H:i" }}</strong>
+    <div class="text-xs text-slate-500">
+      Last edited: <strong class="text-slate-800">{{ article.updated_at|date:"M d, Y H:i" }}</strong>
     </div>
     {% endif %}
   </div>
@@ -262,7 +262,7 @@
         </label>
         <input type="text" id="art_title" value="{{ article.title|default:'' }}" required placeholder="e.g., How Axom AI Powers Multilingual Learning in Assam..."
           oninput="handleTitleChange(this.value)"
-          class="w-full px-4 py-3.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-base text-slate-900 font-semibold placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 transition shadow-sm">
+          class="w-full px-4 py-3.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-base text-slate-900 font-semibold placeholder:text-slate-500 placeholder:font-normal focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 transition shadow-sm">
       </div>
 
       <!-- Editable Permalink / URL Slug -->
@@ -271,14 +271,14 @@
           <span class="font-bold text-slate-800 shrink-0 flex items-center gap-1.5">
             <i class="fa-solid fa-link text-purple-600"></i> Permalink:
           </span>
-          <span class="text-slate-400 font-mono text-[11px] shrink-0">https://aiaxom.co.in/blog/</span>
+          <span class="text-slate-500 font-mono text-[11px] shrink-0">https://axomai.co.in/blog/</span>
           <input type="text" id="art_slug" value="{{ article.slug|default:'' }}" placeholder="article-url-slug"
             oninput="handleSlugInput(this.value)"
             class="flex-1 min-w-[140px] px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-mono text-purple-700 font-semibold focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-500/20 transition shadow-sm">
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a id="art_live_link" href="https://aiaxom.co.in/blog/{{ article.slug|default:'' }}/" target="_blank"
+          <a id="art_live_link" href="https://axomai.co.in/blog/{{ article.slug|default:'' }}/" target="_blank"
             class="text-xs text-purple-600 hover:text-purple-700 font-bold flex items-center gap-1.5 transition {% if not article.slug %}hidden{% endif %}">
             <span>View Live Post</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -345,7 +345,7 @@
         <div class="relative">
           <input type="text" id="art_read_time" value="{{ article.read_time|default:'4 min read' }}" placeholder="4 min read"
             class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-semibold focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 transition shadow-sm">
-          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
             <i class="fa-solid fa-stopwatch text-xs"></i>
           </div>
         </div>
@@ -356,11 +356,11 @@
     <div>
       <div class="flex items-center justify-between mb-1.5">
         <label class="block text-xs font-bold text-slate-800">Card Excerpt / Summary (20-30 words)</label>
-        <span id="excerpt_counter" class="text-[11px] font-medium text-slate-400">0 chars</span>
+        <span id="excerpt_counter" class="text-[11px] font-medium text-slate-500">0 chars</span>
       </div>
       <textarea id="art_excerpt" rows="2" placeholder="Brief 1-2 sentence preview that appears on the landing page card..."
         oninput="document.getElementById('excerpt_counter').innerText = `${this.value.length} chars`"
-        class="w-full px-4 py-3 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 transition leading-relaxed shadow-sm">{{ article.excerpt|default:'' }}</textarea>
+        class="w-full px-4 py-3 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 transition leading-relaxed shadow-sm">{{ article.excerpt|default:'' }}</textarea>
     </div>
 
     <!-- Featured Cover Image & Banner Media (Full Width Card) -->
@@ -383,13 +383,13 @@
           <img id="featured_img_preview" src="{{ article.cover_image_url|default:'' }}" alt="Featured Cover" class="w-full h-full object-cover">
           
           <!-- Hover actions overlay -->
-          <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-3 p-4 z-10">
+          <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-3 p-4 z-10">
             <button type="button" onclick="document.getElementById('featured_image_input').click()" 
-              class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold shadow-lg shadow-purple-600/30 flex items-center gap-2 transition">
+              class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-lg flex items-center gap-2 transition">
               <i class="fa-solid fa-arrow-up-from-bracket text-xs"></i> Change Image
             </button>
             <button type="button" onclick="removeFeaturedImage()" 
-              class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-semibold shadow-lg shadow-rose-600/30 flex items-center gap-2 transition">
+              class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold shadow-lg flex items-center gap-2 transition">
               <i class="fa-solid fa-trash-can text-xs"></i> Remove Image
             </button>
           </div>
@@ -426,7 +426,7 @@
             <input type="text" id="art_cover_url_input" value="{{ article.cover_image_url|default:'' }}" placeholder="https://images.unsplash.com/..." 
               oninput="handleCoverUrlInput(this.value)"
               class="w-full pl-8 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-500/15 transition shadow-sm">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400">
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-500">
               <i class="fa-solid fa-link text-xs"></i>
             </div>
           </div>
@@ -455,7 +455,7 @@
       <div class="relative">
         <input type="text" id="art_link" value="{{ article.external_link|default:'' }}" placeholder="https://..."
           class="w-full pl-9 pr-4 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-medium focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 transition shadow-sm">
-        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
           <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
         </div>
       </div>
@@ -486,8 +486,8 @@
         <!-- Dynamically rendered FAQ cards -->
       </div>
 
-      <div id="faqs_empty" class="hidden text-center py-7 px-4 border-2 border-dashed border-slate-300 rounded-xl bg-white text-slate-400 text-xs">
-        <i class="fa-regular fa-comments text-2xl text-purple-400 mb-1.5 block"></i>
+      <div id="faqs_empty" class="hidden text-center py-7 px-4 border-2 border-dashed border-slate-300 rounded-xl bg-white text-slate-500 text-xs">
+        <i class="fa-regular fa-comments text-2xl text-purple-700 mb-1.5 block"></i>
         <span class="text-slate-600 font-medium">No FAQs added for this article yet.</span>
         <div class="mt-1">Click below to add your first question and answer.</div>
       </div>
@@ -509,7 +509,7 @@
         <span class="ml-3 text-xs font-bold text-slate-800">Publish Live on Landing & Blog Page</span>
       </label>
 
-      <button onclick="saveArticle()" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold rounded-xl text-xs shadow-lg shadow-purple-600/25 hover:shadow-purple-600/40 active:scale-[0.98] transition flex items-center justify-center gap-2">
+      <button type="button" onclick="saveArticle()" class="w-full sm:w-auto px-7 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
         <i class="fa-solid fa-floppy-disk text-sm"></i>
         <span>Save Article</span>
       </button>
@@ -1067,10 +1067,10 @@ function renderFaqs() {
           <span class="text-xs font-bold text-slate-800">FAQ Question #${idx + 1}</span>
         </div>
         <div class="flex items-center gap-1">
-          <button type="button" onclick="moveFaq(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg text-slate-400 hover:text-purple-600 hover:bg-purple-50 disabled:opacity-30 disabled:hover:bg-transparent grid place-items-center transition text-xs" title="Move Up">
+          <button type="button" onclick="moveFaq(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-purple-50 disabled:opacity-30 disabled:hover:bg-transparent grid place-items-center transition text-xs" title="Move Up">
             <i class="fa-solid fa-chevron-up"></i>
           </button>
-          <button type="button" onclick="moveFaq(${idx}, 1)" ${idx === faqsList.length - 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg text-slate-400 hover:text-purple-600 hover:bg-purple-50 disabled:opacity-30 disabled:hover:bg-transparent grid place-items-center transition text-xs" title="Move Down">
+          <button type="button" onclick="moveFaq(${idx}, 1)" ${idx === faqsList.length - 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-purple-50 disabled:opacity-30 disabled:hover:bg-transparent grid place-items-center transition text-xs" title="Move Down">
             <i class="fa-solid fa-chevron-down"></i>
           </button>
           <button type="button" onclick="removeFaqRow(${idx})" class="w-7 h-7 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 grid place-items-center transition text-xs ml-1" title="Delete FAQ">
@@ -1134,7 +1134,7 @@ function formatFaqAnswer(idx, action) {
   } else if (action === 'italic') {
     replacement = `<em>${selected || 'italic text'}</em>`;
   } else if (action === 'link') {
-    const url = prompt('Enter link URL (e.g., https://aiaxom.co.in/tools):', 'https://');
+    const url = prompt('Enter link URL (e.g., https://axomai.co.in/tools):', 'https://');
     if (!url) return;
     replacement = `<a href="${url}" target="_blank" rel="noopener noreferrer">${selected || 'click here'}</a>`;
   } else if (action === 'bullet') {
@@ -1233,7 +1233,7 @@ function handleTitleChange(title) {
     const slug = slugifyText(title);
     slugInput.value = slug;
     if (slug) {
-      liveLink.href = `https://aiaxom.co.in/blog/${slug}/`;
+      liveLink.href = `https://axomai.co.in/blog/${slug}/`;
       liveLink.classList.remove('hidden');
     } else {
       liveLink.classList.add('hidden');
@@ -1247,7 +1247,7 @@ function handleSlugInput(val) {
   document.getElementById('art_slug').value = clean;
   const liveLink = document.getElementById('art_live_link');
   if (clean) {
-    liveLink.href = `https://aiaxom.co.in/blog/${clean}/`;
+    liveLink.href = `https://axomai.co.in/blog/${clean}/`;
     liveLink.classList.remove('hidden');
   } else {
     liveLink.classList.add('hidden');

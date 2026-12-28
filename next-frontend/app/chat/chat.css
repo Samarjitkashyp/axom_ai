@@ -1,7 +1,7 @@
 /* Axom AI Design System & Modern UI Stylesheet */
 
 :root {
-    /* Color Palette - Matched with aiaxom.co.in */
+    /* Color Palette - Matched with axomai.co.in */
     --bg-main: #0b1220;
     --bg-sidebar-left: #090a14;
     --bg-sidebar-right: #090a14;
@@ -17,7 +17,7 @@
     --text-muted: #64748b;
     --text-dim: #475569;
     
-    /* Accent & Gradients - Matched with aiaxom.co.in */
+    /* Accent & Gradients - Matched with axomai.co.in */
     --accent-purple: #34d399;
     --accent-pink: #fbbf24;
     --accent-violet: #10b981;
@@ -32,7 +32,7 @@
     --border-focus: rgba(52, 211, 153, 0.5);
     --border-glow: rgba(52, 211, 153, 0.3);
 
-    /* Typography - Matched with aiaxom.co.in */
+    /* Typography - Matched with axomai.co.in */
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     
     /* Layout Dimensions */

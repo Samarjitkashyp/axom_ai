@@ -1,0 +1,205 @@
+{% extends 'contentcms/base.html' %}
+
+{% block title %}Research Models — Axom AI Content CMS{% endblock %}
+{% block page_title %}Proprietary Research Models{% endblock %}
+{% block page_subtitle %}Manage the Foundation Models section and research cards on axomai.co.in{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Section Header & Settings -->
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-microchip text-indigo-600"></i>
+          Section Header &amp; Visibility
+        </h2>
+        <p class="text-xs text-slate-500">Controls the "Proprietary AI Models Engineered in Assam" section on the homepage.</p>
+      </div>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" id="research_section_active" class="sr-only peer" {% if hero.research_section_active %}checked{% endif %}>
+        <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+        <span class="ml-2 text-xs font-semibold text-slate-700">Show Section</span>
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Top Badge Text</label>
+        <input type="text" id="research_badge" value="{{ hero.research_badge|default:'Core Foundation Models • Axom AI Research Lab' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Prefix</label>
+        <input type="text" id="research_title_prefix" value="{{ hero.research_title_prefix|default:'Proprietary AI Models Engineered in' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Heading Highlight</label>
+        <input type="text" id="research_title_highlight" value="{{ hero.research_title_highlight|default:'Assam' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subtitle</label>
+      <textarea id="research_subtitle" rows="2"
+        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">{{ hero.research_subtitle|default:'Explore the foundation language models, full-duplex conversational agents, and vernacular speech engines developed in Guwahati for Northeast India.' }}</textarea>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Bottom CTA Button Text</label>
+        <input type="text" id="research_cta_text" value="{{ hero.research_cta_text|default:'Explore All Research & Model Papers' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Bottom CTA Button URL</label>
+        <input type="text" id="research_cta_url" value="{{ hero.research_cta_url|default:'https://axomai.co.in/research/' }}"
+          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+      </div>
+    </div>
+  </div>
+
+  <!-- Model Cards Manager -->
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Research Model Cards</h2>
+        <p class="text-xs text-slate-500">Add, edit, or remove model cards displayed in the 3-column grid.</p>
+      </div>
+      <button type="button" onclick="addModelCard()"
+        class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add Model Card</span>
+      </button>
+    </div>
+
+    <div id="models_container" class="space-y-4"></div>
+
+    <div class="flex justify-end pt-4 border-t border-slate-200">
+      <button type="button" onclick="saveResearchModels()"
+        class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm shadow-md transition inline-flex items-center gap-2">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span>Save Research Models</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const initialModels = {{ research_models_json|safe }};
+
+function addModelCard(item = {}) {
+  const c = document.getElementById('models_container');
+  const card = document.createElement('div');
+  card.className = 'model-card p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3';
+  card.innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Model Card</span>
+      <button type="button" onclick="this.closest('.model-card').remove()"
+        class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition inline-flex items-center gap-1">
+        <i class="fa-solid fa-trash"></i>
+        <span>Remove</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Badge</label>
+        <input type="text" class="m-badge w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="e.g. 2B Foundation LLM">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Title</label>
+        <input type="text" class="m-title w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Model title">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Icon</label>
+        <select class="m-icon w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
+          <option value="cpu">CPU / Foundation LLM</option>
+          <option value="layers">Layers / Multimodal</option>
+          <option value="languages">Languages / Speech & Translation</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Subtitle</label>
+      <input type="text" class="m-subtitle w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Short technical subtitle">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+      <textarea rows="3" class="m-desc w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Model overview..."></textarea>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Link Text</label>
+        <input type="text" class="m-link-text w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="Read Model Research">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Link URL</label>
+        <input type="text" class="m-link-url w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-500" placeholder="https://axomai.co.in/research/...">
+      </div>
+    </div>
+  `;
+  card.querySelector('.m-badge').value = item.badge || '';
+  card.querySelector('.m-title').value = item.title || '';
+  card.querySelector('.m-icon').value = item.icon || 'cpu';
+  card.querySelector('.m-subtitle').value = item.subtitle || '';
+  card.querySelector('.m-desc').value = item.description || '';
+  card.querySelector('.m-link-text').value = item.link_text || 'Read Model Research';
+  card.querySelector('.m-link-url').value = item.link_url || 'https://axomai.co.in/research/';
+  c.appendChild(card);
+}
+
+function collectModels() {
+  const out = [];
+  document.querySelectorAll('#models_container .model-card').forEach((card) => {
+    const title = card.querySelector('.m-title').value.trim();
+    if (!title) return;
+    out.push({
+      badge: card.querySelector('.m-badge').value.trim(),
+      title,
+      icon: card.querySelector('.m-icon').value,
+      subtitle: card.querySelector('.m-subtitle').value.trim(),
+      description: card.querySelector('.m-desc').value.trim(),
+      link_text: card.querySelector('.m-link-text').value.trim() || 'Read Model Research',
+      link_url: card.querySelector('.m-link-url').value.trim() || 'https://axomai.co.in/research/',
+    });
+  });
+  return out;
+}
+
+async function saveResearchModels() {
+  const payload = {
+    research_section_active: document.getElementById('research_section_active').checked,
+    research_badge: document.getElementById('research_badge').value,
+    research_title_prefix: document.getElementById('research_title_prefix').value,
+    research_title_highlight: document.getElementById('research_title_highlight').value,
+    research_subtitle: document.getElementById('research_subtitle').value,
+    research_cta_text: document.getElementById('research_cta_text').value,
+    research_cta_url: document.getElementById('research_cta_url').value,
+    items: collectModels(),
+  };
+  try {
+    const res = await fetch('/axomai-content/research-models/save/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
+      body: JSON.stringify(payload),
+    });
+    const d = await res.json();
+    if (d.success) {
+      showToast(d.message || 'Saved!', 'success');
+    } else {
+      showToast(d.error || 'Failed to save.', 'error');
+    }
+  } catch (e) {
+    showToast('Save error: ' + e.message, 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  (initialModels || []).forEach((m) => addModelCard(m));
+});
+</script>
+{% endblock %}

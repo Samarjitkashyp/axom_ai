@@ -418,10 +418,10 @@ export default function TermsInteractiveContent({ cmsData }: TermsInteractiveCon
               <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 <span>Direct legal counsel:</span>
                 <a
-                  href={`mailto:${cmsData?.config?.legal_email || 'support@aiaxom.co.in'}?subject=Terms%20%26%20Commercial%20Inquiry%20-%20Axom%20AI`}
+                  href={`mailto:${cmsData?.config?.legal_email || 'support@axomai.co.in'}?subject=Terms%20%26%20Commercial%20Inquiry%20-%20Axom%20AI`}
                   className="text-fuchsia-700 dark:text-fuchsia-400 hover:text-emerald-950 dark:hover:text-white font-mono font-medium underline inline-flex items-center gap-1"
                 >
-                  <Mail className="w-3.5 h-3.5" /> {cmsData?.config?.legal_email || 'support@aiaxom.co.in'}
+                  <Mail className="w-3.5 h-3.5" /> {cmsData?.config?.legal_email || 'support@axomai.co.in'}
                 </a>
               </div>
             </div>

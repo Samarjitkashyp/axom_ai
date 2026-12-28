@@ -21,7 +21,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': '40% Time Saved in Study Preparation',
         'cta_text': 'Start Studying with AI Tutor',
-        'cta_url': 'https://chat.aiaxom.co.in/',
+        'cta_url': 'https://chat.axomai.co.in/',
         'order': 1,
     },
     {
@@ -44,7 +44,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': '3x Faster General Studies Revision',
         'cta_text': 'Practice APSC Prep on Axom AI',
-        'cta_url': 'https://chat.aiaxom.co.in/',
+        'cta_url': 'https://chat.axomai.co.in/',
         'order': 2,
     },
     {
@@ -67,7 +67,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': '65% Reduction in Customer Support Response Latency',
         'cta_text': 'Empower Your Business with AI',
-        'cta_url': 'https://chat.aiaxom.co.in/',
+        'cta_url': 'https://chat.axomai.co.in/',
         'order': 3,
     },
     {
@@ -90,7 +90,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': '100% Confidentiality & Data Sovereignty',
         'cta_text': 'Analyze Legal Documents',
-        'cta_url': 'https://aiaxom.co.in/tools',
+        'cta_url': 'https://axomai.co.in/tools',
         'order': 4,
     },
     {
@@ -113,7 +113,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': 'Zero Translation Misunderstandings',
         'cta_text': 'Explore Healthcare AI Tools',
-        'cta_url': 'https://chat.aiaxom.co.in/',
+        'cta_url': 'https://chat.axomai.co.in/',
         'order': 5,
     },
     {
@@ -136,7 +136,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': '5x Increase in Publishing Cadence',
         'cta_text': 'Generate Assamese Content',
-        'cta_url': 'https://chat.aiaxom.co.in/',
+        'cta_url': 'https://chat.axomai.co.in/',
         'order': 6,
     },
     {
@@ -159,7 +159,7 @@ DEFAULT_SECTORS = [
         ),
         'impact_metric': '<0.8s Cloud Execution Latency',
         'cta_text': 'Launch Code Assistant',
-        'cta_url': 'https://aiaxom.co.in/tools',
+        'cta_url': 'https://axomai.co.in/tools',
         'order': 7,
     },
 ]

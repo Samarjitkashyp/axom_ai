@@ -38,7 +38,7 @@ export const PPT_TO_PDF_FAQS: FaqItem[] = [
   },
   {
     q: 'Can I convert PPT to PDF on mobile (Android and iPhone)?',
-    a: 'Yes. Axom AI PPT to PDF Converter is 100% mobile-friendly. You can open https://aiaxom.co.in/tools/ppt-to-pdf on Chrome, Safari, or any mobile browser on your Android smartphone, tablet, iPhone, or iPad, upload PowerPoint files from your device or cloud storage, and download PDF files immediately.',
+    a: 'Yes. Axom AI PPT to PDF Converter is 100% mobile-friendly. You can open https://axomai.co.in/tools/ppt-to-pdf on Chrome, Safari, or any mobile browser on your Android smartphone, tablet, iPhone, or iPad, upload PowerPoint files from your device or cloud storage, and download PDF files immediately.',
   },
   {
     q: 'Is it safe to convert confidential presentations to PDF?',

@@ -22,12 +22,12 @@ declare global {
 }
 
 const CATEGORIES = [
-  { id: 'general', label: 'General Inquiry / Feedback', email: 'support@aiaxom.co.in' },
-  { id: 'support', label: 'Technical & Account Support', email: 'support@aiaxom.co.in' },
-  { id: 'bug', label: 'Bug Report / Translation Correction', email: 'support@aiaxom.co.in' },
-  { id: 'business', label: 'Business & Enterprise Partnership', email: 'support@aiaxom.co.in' },
-  { id: 'api', label: 'API & Developer Integration', email: 'support@aiaxom.co.in' },
-  { id: 'student', label: 'Student / Academic Subsidy', email: 'support@aiaxom.co.in' },
+  { id: 'general', label: 'General Inquiry / Feedback', email: 'support@axomai.co.in' },
+  { id: 'support', label: 'Technical & Account Support', email: 'support@axomai.co.in' },
+  { id: 'bug', label: 'Bug Report / Translation Correction', email: 'support@axomai.co.in' },
+  { id: 'business', label: 'Business & Enterprise Partnership', email: 'support@axomai.co.in' },
+  { id: 'api', label: 'API & Developer Integration', email: 'support@axomai.co.in' },
+  { id: 'student', label: 'Student / Academic Subsidy', email: 'support@axomai.co.in' },
 ];
 
 export default function ContactFormInteractive() {

@@ -314,7 +314,7 @@ export default function LoginModal({
               src="/axom-browser-logo.png"
               alt="Axom AI Official Logo"
               style={{ height: '34px', width: 'auto', objectFit: 'contain' }}
-              onError={(e) => { e.currentTarget.src = 'https://aiaxom.co.in/axom-browser-logo.png'; }}
+              onError={(e) => { e.currentTarget.src = 'https://axomai.co.in/axom-browser-logo.png'; }}
             />
           </div>
 

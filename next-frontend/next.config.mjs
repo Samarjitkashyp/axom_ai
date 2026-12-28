@@ -6,15 +6,15 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'aiaxom.co.in',
+        hostname: 'axomai.co.in',
       },
       {
         protocol: 'https',
-        hostname: 'chat.aiaxom.co.in',
+        hostname: 'chat.axomai.co.in',
       },
       {
         protocol: 'https',
-        hostname: 'user.aiaxom.co.in',
+        hostname: 'user.axomai.co.in',
       },
       {
         protocol: 'https',

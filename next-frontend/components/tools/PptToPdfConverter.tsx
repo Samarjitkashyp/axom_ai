@@ -278,7 +278,7 @@ export default function PptToPdfConverter({
                   </span>
                   <span className="text-slate-500">|</span>
                   <a
-                    href="https://chat.aiaxom.co.in/subscription"
+                    href="https://chat.axomai.co.in/subscription"
                     className="text-red-400 hover:text-red-300 underline font-medium flex items-center gap-1 transition"
                   >
                     <span>Upgrade for Unlimited</span>
@@ -345,7 +345,7 @@ export default function PptToPdfConverter({
                 </div>
               </div>
               <a
-                href="https://chat.aiaxom.co.in/subscription"
+                href="https://chat.axomai.co.in/subscription"
                 className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 text-white font-bold text-xs whitespace-nowrap shadow-md shadow-amber-500/20 hover:scale-105 transition"
               >
                 Upgrade to Premium
@@ -620,7 +620,7 @@ export default function PptToPdfConverter({
 
             <div className="flex flex-col gap-2.5">
               <a
-                href="https://chat.aiaxom.co.in/subscription"
+                href="https://chat.axomai.co.in/subscription"
                 className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-red-600 to-orange-600 text-white font-bold text-sm shadow-xl shadow-red-600/30 hover:scale-[1.02] transition flex items-center justify-center gap-2"
               >
                 <Crown size={16} />

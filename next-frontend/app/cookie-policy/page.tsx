@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Cookie Policy — Cookies and Local Storage on Axom AI (DPDP Act 2023)',
   description:
     'Which cookies Axom AI uses, why, how long they last, and how to accept, refuse or withdraw your choice. Written for India: DPDP Act 2023 and the Information Technology Act 2000.',
-  alternates: { canonical: 'https://aiaxom.co.in/cookie-policy/' },
+  alternates: { canonical: 'https://axomai.co.in/cookie-policy/' },
   robots: { index: true, follow: true },
 };
 
@@ -45,10 +45,10 @@ export default async function CookiePolicyPage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: 'Axom AI Cookie Policy',
-    url: 'https://aiaxom.co.in/cookie-policy/',
+    url: 'https://axomai.co.in/cookie-policy/',
     dateModified: '2026-10-13',
     inLanguage: ['en-IN', 'as-IN'],
-    publisher: { '@type': 'Organization', name: 'Axom AI', url: 'https://aiaxom.co.in' },
+    publisher: { '@type': 'Organization', name: 'Axom AI', url: 'https://axomai.co.in' },
   };
 
   return (
@@ -81,7 +81,7 @@ export default async function CookiePolicyPage() {
               <li><strong>Google Analytics</strong> কুকী কেৱল আপুনি “Accept all” বা অনুমতি দিলেহে চলে। আপুনি অস্বীকাৰ কৰিলেও আপোনাৰ কোনো সুবিধা কমি নাযায়।</li>
               <li>আমি বিজ্ঞাপনৰ কুকী ব্যৱহাৰ নকৰোঁ আৰু আপোনাৰ তথ্য বিক্ৰী নকৰোঁ।</li>
               <li>যিকোনো সময়ত পৃষ্ঠাৰ তলৰ “Cookie Settings” টিপি আপোনাৰ পছন্দ সলনি কৰিব বা প্ৰত্যাহাৰ কৰিব পাৰে।</li>
-              <li>প্ৰশ্ন বা অভিযোগৰ বাবে: support@aiaxom.co.in</li>
+              <li>প্ৰশ্ন বা অভিযোগৰ বাবে: support@axomai.co.in</li>
             </ul>
           </section>
 
@@ -154,7 +154,7 @@ export default async function CookiePolicyPage() {
 
           <h2 className={H2}>7. Contact and grievances</h2>
           <p className={P}>
-            Questions, requests to withdraw consent or complaints: <a className="underline text-emerald-700 dark:text-emerald-400" href="mailto:support@aiaxom.co.in">support@aiaxom.co.in</a>.
+            Questions, requests to withdraw consent or complaints: <a className="underline text-emerald-700 dark:text-emerald-400" href="mailto:support@axomai.co.in">support@axomai.co.in</a>.
             Grievance Redressal Officer: Samarjit Kashyap, Axom AI, Guwahati, Assam, India (PIN 781001). We acknowledge within 48 hours. More about your rights:
             see our <a className="underline text-emerald-700 dark:text-emerald-400" href="/privacy">Privacy Policy</a>.
           </p>

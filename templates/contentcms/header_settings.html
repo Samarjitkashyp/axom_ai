@@ -7,6 +7,22 @@
 {% block extra_head %}
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 <style>
+  .cms-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1rem 1.1rem;
+    padding-right: 2.25rem !important;
+    cursor: pointer;
+  }
+  .cms-select option {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
   .menu-ghost {
     opacity: 0.4;
     background: rgba(217, 70, 239, 0.12) !important;
@@ -59,14 +75,14 @@
 <div class="space-y-10 max-w-6xl pb-16">
 
   <!-- Section 1: Brand Logo & Header Actions -->
-  <div class="glass-card rounded-2xl border border-slate-800/80 p-6 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-gem text-fuchsia-400"></i>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-gem text-fuchsia-600"></i>
           Brand Logo &amp; Top Actions
         </h2>
-        <p class="text-xs text-slate-400">Upload primary brand logo and configure navbar dimensions</p>
+        <p class="text-xs text-slate-600">Upload primary brand logo and configure navbar dimensions</p>
       </div>
       <button onclick="saveHeaderGeneralSettings()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-fuchsia-600/20 transition">
         <i class="fa-solid fa-floppy-disk"></i>
@@ -75,15 +91,15 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-      <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center justify-center text-center space-y-3">
-        <div class="text-xs font-semibold text-slate-300">Logo Live Preview</div>
-        <div class="h-24 w-full flex items-center justify-center p-3 rounded-lg bg-slate-950/80 border border-slate-800 overflow-hidden">
+      <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center text-center space-y-3">
+        <div class="text-xs font-semibold text-slate-700">Logo Live Preview</div>
+        <div class="h-24 w-full flex items-center justify-center p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-hidden">
           <img id="header_logo_preview" src="{{ header.logo_image_url|default:'/axom-logo.png' }}" alt="Logo Preview"
             style="width: {{ header.logo_width|default:'180px' }}; height: {{ header.logo_height|default:'auto' }}; object-fit: {{ header.logo_fit|default:'contain' }}; max-width: 100%; max-height: 80px;">
         </div>
         <div class="w-full">
-          <label class="w-full cursor-pointer px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center justify-center gap-2 border border-slate-700 transition">
-            <i class="fa-solid fa-cloud-arrow-up text-fuchsia-400"></i>
+          <label class="w-full cursor-pointer px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-800 flex items-center justify-center gap-2 border border-slate-300 transition">
+            <i class="fa-solid fa-cloud-arrow-up text-fuchsia-600"></i>
             <span>Upload New Logo</span>
             <input type="file" id="logo_file_input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="uploadBrandLogo(this)">
           </label>
@@ -93,32 +109,32 @@
 
       <div class="md:col-span-2 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Logo Image URL / Path</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Logo Image URL / Path</label>
           <input type="text" id="header_logo_url" value="{{ header.logo_image_url|default:'/axom-logo.png' }}" placeholder="/axom-logo.png or https://..."
             oninput="updateLogoLivePreview()"
-            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-white focus:outline-none focus:border-fuchsia-500 font-mono text-xs">
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:border-fuchsia-500 font-mono text-xs">
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Logo Width (px) <span class="text-[10px] text-slate-400 font-normal ml-1">(e.g. 180px)</span>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Logo Width (px) <span class="text-[10px] text-slate-600 font-normal ml-1">(e.g. 180px)</span>
             </label>
             <input type="text" id="header_logo_width" value="{{ header.logo_width|default:'180px' }}" placeholder="180px"
               oninput="updateLogoLivePreview()"
-              class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500 font-mono">
+              class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500 font-mono">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Logo Height <span class="text-[10px] text-slate-400 font-normal ml-1">(auto / px)</span>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Logo Height <span class="text-[10px] text-slate-600 font-normal ml-1">(auto / px)</span>
             </label>
             <input type="text" id="header_logo_height" value="{{ header.logo_height|default:'auto' }}" placeholder="auto"
               oninput="updateLogoLivePreview()"
-              class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500 font-mono">
+              class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-fuchsia-500 font-mono">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Object Fit / Scaling</label>
-            <select id="header_logo_fit" onchange="updateLogoLivePreview()" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-fuchsia-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Object Fit / Scaling</label>
+            <select id="header_logo_fit" onchange="updateLogoLivePreview()" class="cms-select w-full px-3.5 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
               <option value="contain" {% if header.logo_fit == 'contain' or not header.logo_fit %}selected{% endif %}>contain (Keep Aspect Ratio)</option>
               <option value="cover" {% if header.logo_fit == 'cover' %}selected{% endif %}>cover (Fill &amp; Crop)</option>
               <option value="fill" {% if header.logo_fit == 'fill' %}selected{% endif %}>fill (Stretch)</option>
@@ -129,28 +145,28 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Logo Alt Text</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Logo Alt Text</label>
           <input type="text" id="header_logo_alt" value="{{ header.logo_alt_text|default:'Axom AI — Smart. Assamese. AI For All.' }}" placeholder="Axom AI"
-            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-fuchsia-500">
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-fuchsia-500">
         </div>
       </div>
     </div>
   </div>
 
   <!-- Section 2: Top Navbar Links (Drag & Drop + Optional Multilevel) -->
-  <div class="glass-card rounded-2xl border border-slate-800/80 p-6 space-y-5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
         <div class="flex items-center gap-2.5">
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-compass text-fuchsia-400"></i>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-compass text-fuchsia-600"></i>
             Top Navbar Menu Links (<span id="navCountBadge">{{ nav_items|length }}</span>)
           </h2>
-          <span id="navSyncBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span id="navSyncBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
             Drag &amp; Drop Live Sync
           </span>
         </div>
-        <p class="text-xs text-slate-400 mt-1">Drag <i class="fa-solid fa-grip-vertical text-slate-500 mx-0.5"></i> to reorder top header links left-to-right on <span class="text-emerald-400 font-mono">aiaxom.co.in</span>, or nest sub-links underneath any item.</p>
+        <p class="text-xs text-slate-600 mt-1">Drag <i class="fa-solid fa-grip-vertical text-slate-500 mx-0.5"></i> to reorder top header links left-to-right on <span class="text-emerald-600 font-mono">axomai.co.in</span>, or nest sub-links underneath any item.</p>
       </div>
       <button onclick="openNavModal(null)" class="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-fuchsia-600/20 transition shrink-0">
         <i class="fa-solid fa-plus"></i>
@@ -162,30 +178,30 @@
   </div>
 
   <!-- Section 3: AI Tools Multilevel Dropdown Menu Builder (Drag & Drop) -->
-  <div class="glass-card rounded-2xl border border-slate-800/80 p-6 space-y-5">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+  <div class="glass-card rounded-2xl border border-slate-200 p-6 space-y-5">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
       <div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-sitemap text-fuchsia-400"></i>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-sitemap text-fuchsia-600"></i>
             AI Tools Multilevel Dropdown Menu (<span id="megaCountBadge">{{ mega_items|length }}</span>)
           </h2>
-          <span id="megaSyncBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span id="megaSyncBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
             Drag &amp; Drop Live Sync
           </span>
         </div>
-        <p class="text-xs text-slate-400 mt-1">
-          Build normal cascading multilevel dropdown menus (Level 1 &rarr; Level 2 &rarr; Level 3). Drag any item into another item's nested slot or use <strong class="text-slate-200">↳ Nest</strong> / <strong class="text-slate-200">↰ Out</strong> to align tools your way.
+        <p class="text-xs text-slate-600 mt-1">
+          Build normal cascading multilevel dropdown menus (Level 1 &rarr; Level 2 &rarr; Level 3). Drag any item into another item's nested slot or use <strong class="text-slate-800">↳ Nest</strong> / <strong class="text-slate-800">↰ Out</strong> to align tools your way.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <button type="button" onclick="toggleMegaPreview()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold rounded-xl text-xs flex items-center gap-2 transition">
-          <i class="fa-solid fa-eye text-emerald-400"></i>
+        <button type="button" onclick="toggleMegaPreview()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 transition">
+          <i class="fa-solid fa-eye text-emerald-600"></i>
           <span id="previewBtnLabel">Show Dropdown Preview</span>
         </button>
-        <button type="button" onclick="openMegaCategoryModal(null)" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-purple-500/30 text-purple-300 font-semibold rounded-xl text-xs flex items-center gap-2 transition">
-          <i class="fa-solid fa-folder-plus text-purple-400"></i>
+        <button type="button" onclick="openMegaCategoryModal(null)" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 border border-purple-300 text-purple-700 font-semibold rounded-xl text-xs flex items-center gap-2 transition">
+          <i class="fa-solid fa-folder-plus text-purple-600"></i>
           + Category Folder
         </button>
         <button type="button" onclick="openMegaModal(null)" class="px-4 py-2.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 shadow-md shadow-fuchsia-600/20 transition">
@@ -196,25 +212,25 @@
     </div>
 
     <!-- Helpful usage legend -->
-    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-300">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[11px] text-slate-700">
       <div class="flex flex-wrap items-center gap-4">
-        <span class="flex items-center gap-1.5"><i class="fa-solid fa-grip-vertical text-fuchsia-400"></i> Grab handle to reorder or drop inside any card</span>
-        <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-bold">↳ Nest</span> Make submenu of item above</span>
-        <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-bold">↰ Out</span> Promote one level up</span>
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-grip-vertical text-fuchsia-600"></i> Grab handle to reorder or drop inside any card</span>
+        <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-bold">↳ Nest</span> Make submenu of item above</span>
+        <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-bold">↰ Out</span> Promote one level up</span>
       </div>
-      <span class="text-emerald-400 font-medium flex items-center gap-1">
-        <i class="fa-solid fa-bolt text-[10px]"></i> Auto-saves immediately to aiaxom.co.in
+      <span class="text-emerald-600 font-medium flex items-center gap-1">
+        <i class="fa-solid fa-bolt text-[10px]"></i> Auto-saves immediately to axomai.co.in
       </span>
     </div>
 
     <!-- Collapsible Live Dropdown Simulator Preview -->
-    <div id="megaPreviewPanel" class="hidden rounded-2xl bg-slate-950/90 border border-emerald-500/30 p-5 space-y-3">
+    <div id="megaPreviewPanel" class="hidden rounded-2xl bg-slate-50 border border-emerald-300 p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <div class="text-xs font-bold text-emerald-400 flex items-center gap-2">
+        <div class="text-xs font-bold text-emerald-600 flex items-center gap-2">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
           Live Multilevel Dropdown Preview (Hover items with <i class="fa-solid fa-chevron-right text-[9px]"></i> to test submenus)
         </div>
-        <span class="text-[10px] text-slate-400">Only Active items are shown here</span>
+        <span class="text-[10px] text-slate-600">Only Active items are shown here</span>
       </div>
       <div class="p-4 rounded-xl bg-[#f0fdf4] border border-[#cfe9dc] min-h-[220px] flex items-start">
         <div class="relative inline-block">
@@ -234,56 +250,56 @@
 </div>
 
 <!-- Modal 1: Navbar Link Add/Edit -->
-<div id="navModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden p-4" onclick="if(event.target===this) closeNavModal()">
-  <div class="glass-card rounded-2xl border border-slate-700 w-full max-w-lg shadow-2xl relative overflow-hidden" onclick="event.stopPropagation()">
-    <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
-      <h3 id="navModalTitle" class="text-base font-bold text-white">Add Navbar Link</h3>
-      <button onclick="closeNavModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+<div id="navModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-md hidden p-4" onclick="if(event.target===this) closeNavModal()">
+  <div class="glass-card rounded-2xl border border-slate-300 w-full max-w-lg shadow-2xl relative overflow-hidden" onclick="event.stopPropagation()">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white">
+      <h3 id="navModalTitle" class="text-base font-bold text-slate-900">Add Navbar Link</h3>
+      <button onclick="closeNavModal()" class="text-slate-600 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
     </div>
     <div class="p-6 space-y-4 text-xs">
       <input type="hidden" id="nav_id">
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">Parent Navbar Item (Optional — for Submenus)</label>
-        <select id="nav_parent_id" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+        <label class="block font-semibold text-slate-700 mb-1.5">Parent Navbar Item (Optional — for Submenus)</label>
+        <select id="nav_parent_id" class="cms-select w-full px-3.5 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-slate-900 text-xs font-medium focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
           <option value="">None (Top-Level Header Link)</option>
         </select>
       </div>
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">Menu Title *</label>
-        <input type="text" id="nav_title" placeholder="AI Tools / Use Cases / Pricing / FAQ / Blog" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+        <label class="block font-semibold text-slate-700 mb-1">Menu Title *</label>
+        <input type="text" id="nav_title" placeholder="AI Tools / Use Cases / Pricing / FAQ / Blog" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-fuchsia-500">
       </div>
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">Target URL <span class="text-slate-500 font-normal">(Leave # if this item only opens a submenu)</span></label>
-        <input type="text" id="nav_url" placeholder="/tools or /pricing or #" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-fuchsia-500">
+        <label class="block font-semibold text-slate-700 mb-1">Target URL <span class="text-slate-500 font-normal">(Leave # if this item only opens a submenu)</span></label>
+        <input type="text" id="nav_url" placeholder="/tools or /pricing or #" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs font-mono focus:outline-none focus:border-fuchsia-500">
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block font-semibold text-slate-300 mb-1">Order</label>
-          <input type="number" id="nav_order" min="0" value="" placeholder="Auto" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+          <label class="block font-semibold text-slate-700 mb-1">Order</label>
+          <input type="number" id="nav_order" min="0" value="" placeholder="Auto" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-fuchsia-500">
         </div>
         <div class="flex items-center pt-6">
           <label class="inline-flex items-center cursor-pointer gap-2">
-            <input type="checkbox" id="nav_active" class="w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-500" checked>
-            <span class="font-semibold text-emerald-400 text-xs">Active / Visible</span>
+            <input type="checkbox" id="nav_active" class="w-4 h-4 rounded text-emerald-500 bg-slate-100 border-slate-300 focus:ring-emerald-500" checked>
+            <span class="font-semibold text-emerald-600 text-xs">Active / Visible</span>
           </label>
         </div>
       </div>
     </div>
-    <div class="px-6 py-3.5 border-t border-slate-800 flex items-center justify-end gap-3 bg-slate-900/90">
-      <button onclick="closeNavModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold transition text-xs">Cancel</button>
+    <div class="px-6 py-3.5 border-t border-slate-200 flex items-center justify-end gap-3 bg-white">
+      <button onclick="closeNavModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold transition text-xs">Cancel</button>
       <button onclick="submitNavItem()" class="px-5 py-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs shadow-md shadow-fuchsia-600/20 transition">Save Navbar Item</button>
     </div>
   </div>
 </div>
 
 <!-- Modal 2: AI Tools Dropdown Item / Category Add/Edit -->
-<div id="megaModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden p-4" onclick="if(event.target===this) closeMegaModal()">
-  <div class="glass-card rounded-2xl border border-slate-700 w-full max-w-xl shadow-2xl relative overflow-hidden" onclick="event.stopPropagation()">
-    <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
-      <h3 id="megaModalTitle" class="text-base font-bold text-white">Add Dropdown Menu Item</h3>
-      <button onclick="closeMegaModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+<div id="megaModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-md hidden p-4" onclick="if(event.target===this) closeMegaModal()">
+  <div class="glass-card rounded-2xl border border-slate-300 w-full max-w-xl shadow-2xl relative overflow-hidden" onclick="event.stopPropagation()">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white">
+      <h3 id="megaModalTitle" class="text-base font-bold text-slate-900">Add Dropdown Menu Item</h3>
+      <button onclick="closeMegaModal()" class="text-slate-600 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
     </div>
@@ -291,32 +307,32 @@
       <input type="hidden" id="mega_id">
 
       <!-- Quick Pick from Live Axom Tools -->
-      <div class="p-3 rounded-xl bg-fuchsia-500/5 border border-fuchsia-500/20 space-y-2">
-        <label class="block font-bold text-fuchsia-300 flex items-center gap-1.5">
+      <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+        <label class="block font-bold text-indigo-700 flex items-center gap-1.5">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
           Quick Fill from Existing Axom AI Tools (Optional)
         </label>
-        <select id="mega_quick_pick" onchange="applyQuickToolPreset(this.value)" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs focus:outline-none focus:border-fuchsia-500">
+        <select id="mega_quick_pick" onchange="applyQuickToolPreset(this.value)" class="cms-select w-full px-3.5 py-2.5 bg-white border border-indigo-200 hover:border-indigo-300 rounded-xl text-slate-800 text-xs font-medium focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
           <option value="">— Pick a live tool to auto-fill Title &amp; URL —</option>
         </select>
       </div>
 
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">Parent Menu (Level / Hierarchy)</label>
-        <select id="mega_parent_id" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+        <label class="block font-semibold text-slate-700 mb-1.5">Parent Menu (Level / Hierarchy)</label>
+        <select id="mega_parent_id" class="cms-select w-full px-3.5 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-xl text-slate-900 text-xs font-medium focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
           <option value="">Top Level (Directly inside "AI Tools" dropdown)</option>
         </select>
         <p class="text-[10px] text-slate-500 mt-1">Select a parent folder to nest this item as Level 2, Level 3, etc. (You can also drag &amp; drop anytime).</p>
       </div>
 
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">Menu / Tool Title *</label>
-        <input type="text" id="mega_title" placeholder="e.g. PDF Tools or Merge PDF or Axom AI Chat" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+        <label class="block font-semibold text-slate-700 mb-1">Menu / Tool Title *</label>
+        <input type="text" id="mega_title" placeholder="e.g. PDF Tools or Merge PDF or Axom AI Chat" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-fuchsia-500">
       </div>
 
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">Short Description <span class="text-slate-500 font-normal">(Optional)</span></label>
-        <input type="text" id="mega_desc" placeholder="Short subtitle shown below title (keep empty for clean compact menu)" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+        <label class="block font-semibold text-slate-700 mb-1">Short Description <span class="text-slate-500 font-normal">(Optional)</span></label>
+        <input type="text" id="mega_desc" placeholder="Short subtitle shown below title (keep empty for clean compact menu)" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-fuchsia-500">
       </div>
 
       <!-- Icon & Color Class hidden: dropdown menu displays clean text without icons -->
@@ -324,28 +340,28 @@
       <input type="hidden" id="mega_color" value="text-fuchsia-400">
 
       <div>
-        <label class="block font-semibold text-slate-300 mb-1">
+        <label class="block font-semibold text-slate-700 mb-1">
           Target URL
           <span class="text-slate-500 font-normal ml-1">(Leave empty or <code>#</code> if this is a Category Folder for submenus)</span>
         </label>
-        <input type="text" id="mega_url" placeholder="https://aiaxom.co.in/tools/merge-pdf or #" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-fuchsia-500">
+        <input type="text" id="mega_url" placeholder="https://axomai.co.in/tools/merge-pdf or #" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs font-mono focus:outline-none focus:border-fuchsia-500">
       </div>
 
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block font-semibold text-slate-300 mb-1">Order</label>
-          <input type="number" id="mega_order" min="0" value="" placeholder="Auto" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-fuchsia-500">
+          <label class="block font-semibold text-slate-700 mb-1">Order</label>
+          <input type="number" id="mega_order" min="0" value="" placeholder="Auto" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-fuchsia-500">
         </div>
         <div class="flex items-center pt-6">
           <label class="inline-flex items-center cursor-pointer gap-2">
-            <input type="checkbox" id="mega_active" class="w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-500" checked>
-            <span class="font-semibold text-emerald-400 text-xs">Active / Visible</span>
+            <input type="checkbox" id="mega_active" class="w-4 h-4 rounded text-emerald-500 bg-slate-100 border-slate-300 focus:ring-emerald-500" checked>
+            <span class="font-semibold text-emerald-600 text-xs">Active / Visible</span>
           </label>
         </div>
       </div>
     </div>
-    <div class="px-6 py-3.5 border-t border-slate-800 flex items-center justify-end gap-3 bg-slate-900/90">
-      <button onclick="closeMegaModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold transition text-xs">Cancel</button>
+    <div class="px-6 py-3.5 border-t border-slate-200 flex items-center justify-end gap-3 bg-white">
+      <button onclick="closeMegaModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold transition text-xs">Cancel</button>
       <button onclick="submitMegaItem()" class="px-5 py-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs shadow-md shadow-fuchsia-600/20 transition">Save Item</button>
     </div>
   </div>
@@ -423,13 +439,13 @@ function setSyncBadge(kind, state) {
   const el = document.getElementById(kind === 'nav' ? 'navSyncBadge' : 'megaSyncBadge');
   if (!el) return;
   if (state === 'saving') {
-    el.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+    el.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
     el.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Saving...';
   } else if (state === 'error') {
-    el.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
+    el.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
     el.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Save Failed';
   } else {
-    el.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+    el.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
     el.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Synced Live';
   }
 }
@@ -452,41 +468,41 @@ function createTreeLiElement(node, depth, indexInSiblings, kind) {
   const isAiToolsNav = isNav && (node.title.toLowerCase().includes('tool') || node.url === '/#tools');
   const levelLabel = depth === 0 ? 'Level 1' : `Level ${depth + 1}`;
   const levelBadgeClass = depth === 0
-    ? 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/25'
+    ? 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200'
     : depth === 1
-      ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25'
-      : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/25';
+      ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+      : 'bg-cyan-50 text-cyan-700 border-cyan-200';
 
   const card = document.createElement('div');
-  card.className = `menu-card rounded-xl bg-slate-900/90 border ${node.is_active ? 'border-slate-800 hover:border-slate-700' : 'border-slate-800/50 opacity-60'} px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition`;
+  card.className = `menu-card rounded-xl bg-white border ${node.is_active ? 'border-slate-200 hover:border-slate-300' : 'border-slate-200/80 opacity-60'} px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition`;
 
   const iconHtml = isNav
-    ? `<div class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-xs text-fuchsia-400 shrink-0">
+    ? `<div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center text-xs text-fuchsia-600 shrink-0">
          <i class="fa-solid ${hasChildren ? 'fa-folder-tree' : 'fa-link'}"></i>
        </div>`
     : '';
 
   const metaUrlHtml = isCategory
-    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/25">Submenu Folder</span>`
-    : `<span class="text-[11px] font-mono text-slate-400 truncate max-w-[240px]">${escapeHtml(node.url)}</span>`;
+    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-700 border border-purple-200">Submenu Folder</span>`
+    : `<span class="text-[11px] font-mono text-slate-600 truncate max-w-[240px]">${escapeHtml(node.url)}</span>`;
 
   const extraNavNote = isAiToolsNav
-    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">↓ Uses AI Tools Dropdown Tree</span>`
+    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">↓ Uses AI Tools Dropdown Tree</span>`
     : '';
 
   const childBadge = hasChildren
-    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${node.children.length} sub</span>`
+    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">${node.children.length} sub</span>`
     : '';
 
   card.innerHTML = `
     <div class="flex items-center gap-3 min-w-0 flex-1">
-      <button type="button" title="Drag to reorder or nest" class="drag-handle w-7 h-8 rounded-lg bg-slate-950/60 hover:bg-slate-800 border border-slate-800 text-slate-500 hover:text-fuchsia-400 flex items-center justify-center cursor-grab active:cursor-grabbing shrink-0 transition">
+      <button type="button" title="Drag to reorder or nest" class="drag-handle w-7 h-8 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-fuchsia-600 flex items-center justify-center cursor-grab active:cursor-grabbing shrink-0 transition">
         <i class="fa-solid fa-grip-vertical text-xs"></i>
       </button>
       ${iconHtml}
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-bold text-white text-xs sm:text-sm truncate">${escapeHtml(node.title)}</span>
+          <span class="font-bold text-slate-900 text-xs sm:text-sm truncate">${escapeHtml(node.title)}</span>
           <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${levelBadgeClass}">${levelLabel}</span>
           ${childBadge}
           ${extraNavNote}
@@ -499,23 +515,23 @@ function createTreeLiElement(node, depth, indexInSiblings, kind) {
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5 justify-end shrink-0">
-      <button type="button" onclick="indentMenuNode('${kind}', ${node.id})" ${indexInSiblings === 0 ? 'disabled' : ''} title="Indent / Make Submenu of item above" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${indexInSiblings === 0 ? 'bg-slate-900/40 border-slate-800/50 text-slate-600 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-300 hover:text-white'}">
+      <button type="button" onclick="indentMenuNode('${kind}', ${node.id})" ${indexInSiblings === 0 ? 'disabled' : ''} title="Indent / Make Submenu of item above" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${indexInSiblings === 0 ? 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed' : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-900'}">
         ↳ Nest
       </button>
-      <button type="button" onclick="outdentMenuNode('${kind}', ${node.id})" ${depth === 0 ? 'disabled' : ''} title="Move Out one level" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${depth === 0 ? 'bg-slate-900/40 border-slate-800/50 text-slate-600 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-300 hover:text-white'}">
+      <button type="button" onclick="outdentMenuNode('${kind}', ${node.id})" ${depth === 0 ? 'disabled' : ''} title="Move Out one level" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${depth === 0 ? 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed' : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-900'}">
         ↰ Out
       </button>
-      <button type="button" onclick="${isNav ? `openNavModal(${node.id})` : `openMegaModal(${node.id})`}" title="Add Sub-item inside '${escapeHtml(node.title)}'" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 transition">
+      <button type="button" onclick="${isNav ? `openNavModal(${node.id})` : `openMegaModal(${node.id})`}" title="Add Sub-item inside '${escapeHtml(node.title)}'" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
         + Sub
       </button>
       <label class="relative inline-flex items-center cursor-pointer mx-1" title="Show/Hide on website">
         <input type="checkbox" class="sr-only peer" ${node.is_active ? 'checked' : ''} onchange="${isNav ? `toggleNavItem(${node.id}, this)` : `toggleMegaItem(${node.id}, this)`}">
-        <div class="w-8 h-4 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500"></div>
+        <div class="w-8 h-4 bg-slate-100 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500"></div>
       </label>
-      <button type="button" onclick="${isNav ? `openEditNavModal(${node.id})` : `openEditMegaModal(${node.id})`}" title="Edit item" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-fuchsia-400 flex items-center justify-center transition">
+      <button type="button" onclick="${isNav ? `openEditNavModal(${node.id})` : `openEditMegaModal(${node.id})`}" title="Edit item" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-fuchsia-600 flex items-center justify-center transition">
         <i class="fa-solid fa-pen text-[11px]"></i>
       </button>
-      <button type="button" onclick="${isNav ? `deleteNavItem(${node.id})` : `deleteMegaItem(${node.id})`}" title="Delete item" class="w-7 h-7 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/20 text-rose-300 flex items-center justify-center transition">
+      <button type="button" onclick="${isNav ? `deleteNavItem(${node.id})` : `deleteMegaItem(${node.id})`}" title="Delete item" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 flex items-center justify-center transition">
         <i class="fa-solid fa-trash text-[11px]"></i>
       </button>
     </div>
@@ -673,7 +689,7 @@ function renderTree(kind) {
 
   if (!nodes || nodes.length === 0) {
     rootEl.innerHTML = `
-      <li class="rounded-xl border border-dashed border-slate-700 p-8 text-center text-xs text-slate-400">
+      <li class="rounded-xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-600">
         No items yet. Click the Add button above to create items and drag to arrange them.
       </li>
     `;
@@ -968,7 +984,7 @@ function openMegaModal(presetParentId) {
   document.getElementById('mega_desc').value = '';
   document.getElementById('mega_icon').value = 'fa-solid fa-brain';
   document.getElementById('mega_color').value = 'text-fuchsia-400';
-  document.getElementById('mega_url').value = 'https://aiaxom.co.in/tools';
+  document.getElementById('mega_url').value = 'https://axomai.co.in/tools';
   document.getElementById('mega_order').value = '';
   document.getElementById('mega_active').checked = true;
   populateParentSelect('mega_parent_id', 'mega', null, presetParentId || null);

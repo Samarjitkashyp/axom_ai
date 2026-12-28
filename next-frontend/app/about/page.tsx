@@ -158,8 +158,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     about?.meta_description ||
     "Discover Axom AI (AI Axom / অসম এআই) — Assam's flagship indigenous Artificial Intelligence platform headquartered in Guwahati. Native Assamese LLMs, OCR tools, founder Samarjit Kashyap, and sovereign AI infrastructure.";
-  const canonicalUrl = 'https://aiaxom.co.in/about/';
-  const ogImage = about?.og_image_url || 'https://aiaxom.co.in/static/dist/hero/assam.avif';
+  const canonicalUrl = 'https://axomai.co.in/about/';
+  const ogImage = about?.og_image_url || 'https://axomai.co.in/static/dist/hero/assam.avif';
 
   return {
     title,
@@ -231,7 +231,7 @@ export default async function AboutPage() {
     "অসমীয়া ভাষা, সংস্কৃতি আৰু বৌদ্ধিক ঐতিহ্যক কৃত্ৰিম বুদ্ধিমত্তাৰ বিশ্ব মানচিত্ৰত প্ৰতিষ্ঠা কৰাৰ এক ঐতিহাসিক পদক্ষেপ।";
 
   const ctaPrimaryText = aboutData?.cta_primary_text || "Experience Axom AI Free";
-  const ctaPrimaryUrl = aboutData?.cta_primary_url || "https://chat.aiaxom.co.in";
+  const ctaPrimaryUrl = aboutData?.cta_primary_url || "https://chat.axomai.co.in";
 
   const entityTitle = aboutData?.entity_title || "What is Axom AI? (Assam AI Definition & Overview)";
   const entityDef =
@@ -239,7 +239,7 @@ export default async function AboutPage() {
     "Axom AI (stylized as AI Axom, Assamese: অসম এআই) is Assam's flagship indigenous artificial intelligence platform headquartered in Guwahati, Assam, India. Founded and architected by researcher Samarjit Kashyap, the platform delivers native Assamese Large Language Model (LLM) computing, document OCR, generative image synthesis, and real-time Assamese search synthesis for individuals, students, creators, and enterprises across Northeast India.";
 
   const factEntityName = aboutData?.fact_entity_name || "Axom AI (AI Axom / Assam AI / অসম এআই)";
-  const factOfficialUrl = aboutData?.fact_official_url || "https://aiaxom.co.in";
+  const factOfficialUrl = aboutData?.fact_official_url || "https://axomai.co.in";
   const factHeadquarters =
     aboutData?.fact_headquarters ||
     "Guwahati, Assam, India (PIN: 781001, Geo: 26.1445° N, 91.7362° E)";
@@ -278,7 +278,7 @@ export default async function AboutPage() {
   const founderEmail =
     aboutData?.founder_email && !aboutData.founder_email.includes('gmail.com')
       ? aboutData.founder_email
-      : "samarjitkashyp@aiaxom.co.in";
+      : "samarjitkashyp@axomai.co.in";
 
   // Benchmarks list for modern grid layout
   const BENCHMARKS = [
@@ -344,13 +344,13 @@ export default async function AboutPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://aiaxom.co.in/#organization',
+        '@id': 'https://axomai.co.in/#organization',
         name: 'Axom AI',
         legalName: 'Axom AI Technologies',
         alternateName: ['AI Axom', 'Assam AI', 'অসম এআই', 'AxomAI'],
-        url: 'https://aiaxom.co.in',
-        logo: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
-        image: 'https://aiaxom.co.in/static/dist/hero/assam.avif',
+        url: 'https://axomai.co.in',
+        logo: 'https://axomai.co.in/static/dist/hero/assam.avif',
+        image: 'https://axomai.co.in/static/dist/hero/assam.avif',
         description: entityDef,
         foundingDate: '2024',
         foundingLocation: {
@@ -371,16 +371,16 @@ export default async function AboutPage() {
         },
         founder: {
           '@type': 'Person',
-          '@id': 'https://aiaxom.co.in/about/#founder',
+          '@id': 'https://axomai.co.in/about/#founder',
           name: founderName,
           jobTitle: founderTitle,
-          email: 'mailto:samarjitkashyp@aiaxom.co.in',
-          url: 'https://aiaxom.co.in/about/',
+          email: 'mailto:samarjitkashyp@axomai.co.in',
+          url: 'https://axomai.co.in/about/',
         },
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'Customer Support',
-          email: 'samarjitkashyp@aiaxom.co.in',
+          email: 'samarjitkashyp@axomai.co.in',
           availableLanguage: ['Assamese', 'English', 'Hindi'],
         },
         knowsLanguage: ['as', 'en', 'hi'],
@@ -402,52 +402,52 @@ export default async function AboutPage() {
       },
       {
         '@type': 'Person',
-        '@id': 'https://aiaxom.co.in/about/#founder',
+        '@id': 'https://axomai.co.in/about/#founder',
         name: founderName,
         jobTitle: founderTitle,
-        email: 'mailto:samarjitkashyp@aiaxom.co.in',
+        email: 'mailto:samarjitkashyp@axomai.co.in',
         worksFor: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
-        url: 'https://aiaxom.co.in/about/',
+        url: 'https://axomai.co.in/about/',
         description:
           'Founder & Lead AI Architect of Axom AI, architecting Assam\'s premier indigenous Artificial Intelligence and regional language computing ecosystem.',
         sameAs: [
-          'https://aiaxom.co.in',
-          'https://aiaxom.co.in/about',
+          'https://axomai.co.in',
+          'https://axomai.co.in/about',
           'https://github.com/Samarjitkashyp',
         ],
       },
       {
         '@type': 'AboutPage',
-        '@id': 'https://aiaxom.co.in/about/#webpage',
-        url: 'https://aiaxom.co.in/about/',
+        '@id': 'https://axomai.co.in/about/#webpage',
+        url: 'https://axomai.co.in/about/',
         name: "About Axom AI — Assam's Premier Indigenous AI Platform & LLM Ecosystem",
         isPartOf: {
           '@type': 'WebSite',
-          '@id': 'https://aiaxom.co.in/#website',
+          '@id': 'https://axomai.co.in/#website',
           name: 'Axom AI',
-          url: 'https://aiaxom.co.in',
+          url: 'https://axomai.co.in',
         },
         mainEntity: {
-          '@id': 'https://aiaxom.co.in/#organization',
+          '@id': 'https://axomai.co.in/#organization',
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://aiaxom.co.in/about/#breadcrumb',
+        '@id': 'https://axomai.co.in/about/#breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://aiaxom.co.in/',
+            item: 'https://axomai.co.in/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'About',
-            item: 'https://aiaxom.co.in/about/',
+            item: 'https://axomai.co.in/about/',
           },
         ],
       },
